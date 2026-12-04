@@ -321,8 +321,8 @@
 <!-- ═══════════════ DISCOVERY ═══════════════ -->
 <section class="s s-alt" id="discovery" data-cs-section="01 · Discovery">
   <p class="s-label">01 · Discovery</p>
-  <h2 class="s-h2" style="max-width:700px;">I spent two weeks not designing anything. Just watching.</h2>
-  <p class="s-body">Before touching Figma, I needed to understand the actual work — what decisions analysts make, in what order, with what information, and where they fail. Just as important: which parts were judgement, and which were simply labour an agent could take on. The first day told me a lot: alerts landed with no context, RFIs were managed through email chains, and analysts were spending more time chasing context than resolving cases. Desk research on KYC regulation was table stakes. The real insight came from sitting next to analysts while they worked.</p>
+  <h2 class="s-h2" style="max-width:700px;">Before designing the interface, I needed to understand the work.</h2>
+  <p class="s-body">The challenge was not simply understanding how analysts interacted with the existing platform. It was understanding how compliance decisions were made. I approached discovery through four dimensions: the analyst's mental model, operational dependencies, regulatory requirements and opportunities for automation. The objective was to distinguish tasks that required human judgement from repetitive activities that could be delegated to AI agents — without compromising accountability or trust.</p>
   <div class="methods-grid">
     <div class="method-card">
       <div class="method-num">01</div>
@@ -356,36 +356,36 @@
     <div class="insight">
       <div class="insight-n">01</div>
       <div>
-        <div class="insight-title">Every investigation started from scratch.</div>
-        <div class="insight-body">Seven disconnected tools. No shared context between them. An analyst opening a new case had to rebuild the picture every time — pulling sanctions data from one tool, identity documents from another, risk policies from a third. The gap between detecting a risk and resolving it was where all the cost lived.</div>
+        <div class="insight-title">Fragmented information and evidence</div>
+        <div class="insight-body">A unified workspace with shared customer context</div>
       </div>
     </div>
     <div class="insight">
       <div class="insight-n">02</div>
       <div>
-        <div class="insight-title">The tools were built for the regulator, not the analyst.</div>
-        <div class="insight-body">Every compliance product in the ecosystem was designed to satisfy audit requirements — checkbox fields, mandatory form submissions, structured exports. None of it was built for the person doing the daily work. Analysts were spending more time feeding the system than resolving cases.</div>
+        <div class="insight-title">Administrative work overshadowed decision-making</div>
+        <div class="insight-body">Prioritise actions and automate repetitive tasks</div>
       </div>
     </div>
     <div class="insight">
       <div class="insight-n">03</div>
       <div>
-        <div class="insight-title">Each client's compliance process was different.</div>
-        <div class="insight-body">Onboarding steps varied by client. Risk scoring fundamentals differed based on each organisation's CDD and EDD methods. A one-size-fits-all workflow couldn't serve three clients, let alone thirty. The jobs the system needed to run had to come from each client's own regulatory policy document.</div>
+        <div class="insight-title">Different compliance policies across clients</div>
+        <div class="insight-body">Configurable, policy-driven workflow architecture</div>
       </div>
     </div>
     <div class="insight">
       <div class="insight-n">04</div>
       <div>
-        <div class="insight-title">The audit trail was retrospective, not concurrent.</div>
-        <div class="insight-body">Analysts completed a review, then logged their reasoning separately. Reasoning was reconstructed post-hoc, not captured in the moment. The audit trail was technically present but evidentially weak — a quarterly scramble to prove decisions had been made properly. Auditors had flagged this repeatedly.</div>
+        <div class="insight-title">Retrospective audit documentation</div>
+        <div class="insight-body">Capture evidence and reasoning within the workflow</div>
       </div>
     </div>
     <div class="insight">
       <div class="insight-n">05</div>
       <div>
-        <div class="insight-title">Automation without transparency would make it worse.</div>
-        <div class="insight-body">The instinct was to automate everything. But after 40 cases, pattern recognition kicks in and anomalies get glossed over. Add an AI agent that looks reliable, and the risk grows: the more the agent handles, the less the analyst questions. Any automation had to keep the human visibly in the loop — not just in control, but able to see exactly what the agent did and why.</div>
+        <div class="insight-title">Automation introduces new trust risks</div>
+        <div class="insight-body">Transparent agents with human oversight</div>
       </div>
     </div>
   </div>
@@ -487,9 +487,9 @@
     <div class="decision">
       <div class="dec-l">
         <div class="dec-num">Decision 01</div>
-        <div class="dec-q">One workspace, not eight tools</div>
+        <div class="dec-q">Unify the context, not the complexity.</div>
         <div class="dec-label">The tension</div>
-        <div class="dec-why">The existing workflow spread compliance work across eight disconnected tools — each built for a different stage. Integrating them into a single view was technically possible but risked information overload. <strong>The question wasn't whether to unify — it was how much to show at once.</strong></div>
+        <div class="dec-why">The existing workflow spread compliance work across seven disconnected tools — each built for a different stage. Integrating them into a single view was technically possible but risked information overload. <strong>The question wasn't whether to unify — it was how much to show at once.</strong></div>
       </div>
       <div class="dec-r">
         <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
