@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Onboarding Flow — Yuvrajsinh Jadeja</title>
+  <meta name="description" content="Redesigning the compliance review experience for a regtech platform — from eight disconnected tools to one workbook where agents run and analysts decide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#F5F0E8;--bg2:#EDE8DC;--bg3:#E3DDD0;
+      --ink:#1A1208;--ink2:#3D3629;--muted:#8A7E6E;
+      --accent:#D94F1E;--border:rgba(26,18,8,.10);
+      --f-display:'Space Grotesk',Georgia,serif;
+      --f-body:'DM Sans',system-ui,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;overflow-x:hidden;cursor:none;}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+
+    /* CURSOR */
+    #cur{position:fixed;width:9px;height:9px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s;}
+    #cur.big{width:44px;height:44px;background:transparent;border:1.5px solid var(--accent);}
+    #curf{position:fixed;width:32px;height:32px;border:1px solid rgba(217,79,30,.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+    /* LOADER */
+    #loader{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;align-items:center;justify-content:center;}
+    #loader.out{opacity:0;pointer-events:none;transition:opacity .7s var(--ease);}
+    .loader-word{font-family:var(--f-display);font-size:clamp(36px,7vw,80px);font-weight:300;font-style:italic;color:var(--bg);letter-spacing:-.04em;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border-color .4s;}
+    nav.scrolled{background:rgba(245,240,232,.93);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:var(--f-display);font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--bg);transition:color .3s;}
+    nav.scrolled .nav-logo{color:var(--ink);}
+    .nav-back{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(245,240,232,.65);transition:color .2s,gap .2s var(--ease);}
+    nav.scrolled .nav-back{color:var(--muted);}
+    .nav-back::before{content:'←';}
+    .nav-back:hover{color:var(--accent);gap:14px;}
+
+    /* HERO */
+    .hero{min-height:100svh;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 56px 72px;position:relative;overflow:hidden;}
+    .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(245,240,232,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,232,.03) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
+    .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 20%,rgba(217,79,30,.12) 0%,transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(217,79,30,.06) 0%,transparent 50%);}
+    .hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+    .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
+    .hero-h1{font-family:var(--f-display);font-size:clamp(60px,9vw,136px);font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--bg);margin-bottom:48px;max-width:1100px;}
+    .hero-h1 em{font-style:italic;color:var(--accent);}
+    .hero-meta-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(245,240,232,.1);border-radius:4px;overflow:hidden;max-width:920px;}
+    .hm{padding:18px 22px;border-right:1px solid rgba(245,240,232,.08);}
+    .hm:last-child{border-right:none;}
+    .hm-l{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:5px;}
+    .hm-v{font-size:13.5px;font-weight:500;color:rgba(245,240,232,.8);}
+    .hero-cover{margin-top:56px;border-radius:6px;overflow:hidden;border:1px solid rgba(245,240,232,.08);}
+    .hero-cover img{width:100%;max-height:560px;object-fit:cover;object-position:top;}
+
+    /* SECTION SHELL */
+    .s{padding:96px 56px;}
+    .s-alt{background:var(--bg2);}
+    .s-dark{background:var(--ink);color:var(--bg);}
+    .s-label{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+    .s-label-inv{color:rgba(245,240,232,.38);}
+    .s-h2{font-family:var(--f-display);font-size:clamp(34px,4.5vw,58px);font-weight:400;line-height:1.05;letter-spacing:-.025em;margin-bottom:28px;}
+    .s-h2 em{font-style:italic;color:var(--accent);}
+    .s-h2-inv{color:var(--bg);}
+    .s-h2-inv em{color:#F5A87F;}
+    .s-body{font-size:16px;line-height:1.82;color:var(--ink2);max-width:640px;}
+    .s-body strong{color:var(--ink);font-weight:600;}
+    .s-body-inv{color:rgba(245,240,232,.6);}
+    .s-body-inv strong{color:var(--bg);}
+    .divider{width:36px;height:1px;background:var(--accent);margin:28px 0;}
+
+    /* LAYOUT */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+    .two-col-3-2{grid-template-columns:3fr 2fr;}
+
+    /* PROBLEM SIGNALS CARD */
+    .signals-card{background:var(--bg2);border-radius:6px;padding:36px;border:1px solid var(--border);}
+    .signals-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+    .signal{margin-bottom:28px;}
+    .signal:last-child{margin-bottom:0;}
+    .signal-num{font-family:var(--f-display);font-size:44px;font-weight:300;color:var(--accent);line-height:1;}
+    .signal-desc{font-size:13px;color:var(--muted);margin-top:4px;}
+    .signal-sep{height:1px;background:var(--border);margin:20px 0;}
+
+    /* METHOD CARDS */
+    .methods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:48px;}
+    .method-card{padding:36px 32px;background:var(--bg3);border-radius:3px;}
+    .method-num{font-family:var(--f-display);font-size:48px;font-weight:300;color:rgba(26,18,8,.1);line-height:1;margin-bottom:16px;}
+    .method-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;}
+    .method-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+    /* INSIGHT CARDS */
+    .insights-list{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
+    .insight{display:grid;grid-template-columns:52px 1fr;gap:24px;align-items:start;padding:32px;background:var(--bg2);border-radius:3px;border-left:3px solid transparent;transition:border-color .25s,background .25s;}
+    .insight:hover{border-left-color:var(--accent);background:rgba(217,79,30,.03);}
+    .insight-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(26,18,8,.14);line-height:1;padding-top:4px;}
+    .insight-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
+    .insight-body{font-size:14px;color:var(--muted);line-height:1.68;}
+
+    /* PULL QUOTE */
+    .pullquote{padding:72px 56px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .pullquote blockquote{font-family:var(--f-display);font-size:clamp(24px,3.5vw,48px);font-weight:300;line-height:1.25;letter-spacing:-.025em;max-width:920px;}
+    .pullquote blockquote em{font-style:italic;color:var(--accent);}
+    .pullquote cite{display:block;margin-top:24px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal;}
+
+    /* HMW */
+    .hmw-list{display:flex;flex-direction:column;gap:12px;margin-top:40px;}
+    .hmw{padding:24px 32px;border:1px solid var(--border);border-radius:4px;display:flex;gap:20px;align-items:flex-start;transition:border-color .25s,background .25s;}
+    .hmw:hover{border-color:var(--accent);background:rgba(217,79,30,.03);}
+    .hmw-q{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);flex-shrink:0;padding-top:5px;white-space:nowrap;}
+    .hmw-text{font-family:var(--f-display);font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.01em;}
+
+    /* IDEATION */
+    .ideation-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+    .ideo-row{display:flex;align-items:center;gap:12px;font-size:14px;}
+    .ideo-x{color:var(--accent);font-weight:700;font-size:16px;flex-shrink:0;}
+    .ideo-check{color:#4CAF50;font-weight:700;font-size:16px;flex-shrink:0;}
+    .ideo-pass{color:var(--muted);}
+    .ideo-pass strong{color:var(--ink);font-weight:600;}
+    figure img{transition:transform .5s var(--ease);}
+    figure:hover img{transform:scale(1.01);}
+
+    /* PROCESS FLOW */
+    .process-flow{display:flex;gap:3px;margin-top:48px;overflow-x:auto;}
+    .pf-step{flex:1;min-width:160px;padding:32px 26px;background:var(--bg2);border-radius:3px;position:relative;}
+    .pf-step::after{content:'→';position:absolute;right:-16px;top:32px;font-size:16px;color:var(--muted);z-index:2;}
+    .pf-step:last-child::after{display:none;}
+    .pf-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(26,18,8,.1);line-height:1;margin-bottom:14px;}
+    .pf-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
+    .pf-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
+
+    /* DECISIONS */
+    .decisions{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
+    .decision{display:grid;grid-template-columns:1fr 1fr;border-radius:4px;overflow:hidden;}
+    .dec-l{padding:40px;background:var(--bg2);}
+    .dec-r{padding:40px;background:var(--bg3);}
+    .dec-num{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+    .dec-q{font-family:var(--f-display);font-size:25px;font-weight:400;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px;}
+    .dec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+    .dec-why{font-size:14.5px;line-height:1.72;color:var(--muted);}
+    .dec-why strong{color:var(--ink);font-weight:600;}
+
+    /* HAIRLINE FIGURES */
+    .hl-figure{margin-top:48px;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:#08090a;position:relative;z-index:450;}
+    .hl-figure iframe{display:block;width:100%;aspect-ratio:5/4;border:none;}
+    .hl-caption{padding:10px 18px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg2);border-top:1px solid var(--border);}
+    @media(max-width:768px){.hl-figure iframe{aspect-ratio:4/3;}}
+
+    /* SCREENS */
+    .screens-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:48px;}
+    .screen-item{background:var(--bg3);border-radius:4px;overflow:hidden;}
+    .screen-item img{width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;}
+    .screen-cap{padding:20px 24px;background:var(--bg2);}
+    .screen-cap-title{font-size:14px;font-weight:600;margin-bottom:4px;}
+    .screen-cap-desc{font-size:12.5px;color:var(--muted);line-height:1.55;}
+    .screen-placeholder{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-bottom:1px solid var(--border);}
+    .screen-placeholder svg{opacity:.2;}
+    .screen-placeholder p{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+
+    /* OUTCOMES */
+    .outcomes-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:48px;}
+    .outcome-card-v2{padding:40px 32px;background:rgba(245,240,232,.07);border-radius:4px;}
+    .outcome-tag{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+    .outcome-before{font-family:var(--f-display);font-size:18px;font-weight:300;color:rgba(245,240,232,.3);text-decoration:line-through;margin-bottom:6px;}
+    .outcome-arrow{font-size:16px;color:var(--accent);margin-bottom:6px;}
+    .outcome-after{font-family:var(--f-display);font-size:clamp(22px,2.8vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.02em;color:var(--bg);margin-bottom:14px;}
+    .outcome-desc{font-size:13px;color:rgba(245,240,232,.45);line-height:1.6;}
+
+    /* REFLECTION */
+    .refl-list{display:flex;flex-direction:column;margin-top:48px;}
+    .refl{padding:28px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:200px 1fr;gap:40px;}
+    .refl:first-child{border-top:1px solid var(--border);}
+    .refl-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px;}
+    .refl-text{font-size:15.5px;line-height:1.8;color:var(--muted);}
+    .refl-text strong{color:var(--ink);font-weight:600;}
+
+    /* NEXT PROJECT */
+    .next-section{padding:96px 56px;background:var(--bg2);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .next-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+    .next-title{font-family:var(--f-display);font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.03em;margin-bottom:28px;}
+    .next-title em{font-style:italic;color:var(--accent);}
+    .next-sub{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:32px;}
+    .next-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border:1.5px solid var(--border);border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,gap .25s var(--ease);}
+    .next-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent);gap:16px;}
+    .next-img{border-radius:6px;overflow:hidden;}
+    .next-img img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.85);}
+
+    /* GRAIN */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;}
+
+    /* ════ CS SECTION NAV (reusable drop-in) ════ */
+    #cs-nav{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+    #cs-nav::before{content:'';position:absolute;right:2px;top:10px;bottom:10px;width:1px;background:var(--border);pointer-events:none;}
+    .cs-nav-item{display:flex;align-items:center;gap:10px;cursor:pointer;padding:5px 0;text-decoration:none;color:inherit;}
+    .cs-nav-label{font-size:9px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s,color .2s;white-space:nowrap;pointer-events:none;}
+    .cs-nav-dot{width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(138,126,110,.38);background:transparent;flex-shrink:0;transition:background .25s,border-color .25s,transform .2s;}
+    .cs-nav-item:hover .cs-nav-label,.cs-nav-item.active .cs-nav-label{opacity:1;transform:translateX(0);}
+    .cs-nav-item:hover .cs-nav-dot{border-color:var(--ink2);}
+    .cs-nav-item.active .cs-nav-dot{background:var(--accent);border-color:var(--accent);transform:scale(1.6);}
+    .cs-nav-item.active .cs-nav-label{color:var(--accent);}
+
+    /* Mobile pill */
+    #cs-nav-pill{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:400;background:rgba(245,240,232,.96);border:1px solid var(--border);border-radius:100px;padding:10px 18px;align-items:center;gap:10px;cursor:pointer;backdrop-filter:blur(24px);box-shadow:0 4px 28px rgba(26,18,8,.10);max-width:calc(100vw - 48px);}
+    #cs-pill-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
+    #cs-pill-icon{font-size:11px;color:var(--muted);flex-shrink:0;line-height:1;}
+
+    /* Mobile drawer */
+    #cs-drawer{position:fixed;inset:0;z-index:600;background:rgba(26,18,8,.42);backdrop-filter:blur(6px);display:none;align-items:flex-end;}
+    #cs-drawer.open{display:flex;}
+    .cs-drawer-panel{background:var(--bg);border-radius:20px 20px 0 0;width:100%;padding:20px 20px 44px;border-top:1px solid var(--border);max-height:85svh;overflow-y:auto;}
+    .cs-drawer-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px;}
+    .cs-drawer-title{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding:0 4px;}
+    .cs-drawer-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s;}
+    .cs-drawer-item:hover{background:var(--bg2);color:var(--ink);}
+    .cs-drawer-item.active{background:rgba(217,79,30,.07);color:var(--accent);font-weight:600;}
+    .cs-drawer-dot{width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(138,126,110,.4);background:transparent;flex-shrink:0;}
+    .cs-drawer-item.active .cs-drawer-dot{background:var(--accent);border-color:var(--accent);}
+
+    @media(max-width:1100px){#cs-nav{display:none;}#cs-nav-pill{display:flex;}}
+
+    /* RESPONSIVE */
+    @media(max-width:960px){
+      nav,.hero,.s,.pullquote,.next-section{padding-left:28px;padding-right:28px;}
+      .hero-meta-grid{grid-template-columns:repeat(3,1fr);}
+      .two-col,.two-col-3-2{grid-template-columns:1fr;gap:48px;}
+      .methods-grid,.screens-grid,.outcomes-row{grid-template-columns:1fr;}
+      .decision{grid-template-columns:1fr;}
+      .refl{grid-template-columns:1fr;gap:8px;}
+      .next-section{grid-template-columns:1fr;}
+      .process-flow{gap:3px;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curf"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <span class="loader-word">Loading…</span>
+</div>
+
+<!-- ════ CS SECTION NAV (desktop dots + mobile pill/drawer) ════ -->
+<nav id="cs-nav" aria-label="Case study sections"></nav>
+
+<button id="cs-nav-pill" aria-label="Navigate case study sections">
+  <span id="cs-pill-label">The Brief</span>
+  <span id="cs-pill-icon">&#9776;</span>
+</button>
+
+<div id="cs-drawer" role="dialog" aria-label="Case study navigation">
+  <div class="cs-drawer-panel">
+    <div class="cs-drawer-handle"></div>
+    <div class="cs-drawer-title">Jump to section</div>
+    <!-- Items injected by JS -->
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-logo">Yuvrajsinh Jadeja</a>
+  <a href="/#work" class="nav-back">All Work</a>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow" id="h-eye">Compliance UX &nbsp;·&nbsp; Agentic Regtech</div>
+  <h1 class="hero-h1" id="h-title">
+    Customer<br>
+    <em>Onboarding</em><br>
+    Flow
+  </h1>
+  <div class="hero-meta-grid" id="h-meta">
+    <div class="hm"><div class="hm-l">My Role</div><div class="hm-v">Founding Product Designer</div></div>
+    <div class="hm"><div class="hm-l">Duration</div><div class="hm-v">Dec 2025 – May 2026</div></div>
+    <div class="hm"><div class="hm-l">Platform</div><div class="hm-v">B2B SaaS</div></div>
+    <div class="hm"><div class="hm-l">Team</div><div class="hm-v">1 Designer · 4 Eng · 1 PM</div></div>
+    <div class="hm"><div class="hm-l">Tools</div><div class="hm-v">Figma · Miro</div></div>
+  </div>
+  <div class="hero-cover" id="h-cover">
+   <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/1.png?raw=true" alt="Analyst workbook — customer summary with risk-tiered case queue">
+  </div>
+</section>
+
+<!-- ═══════════════ THE BRIEF ═══════════════ -->
+<section class="s" id="brief" data-cs-section="The Brief">
+  <div class="two-col two-col-3-2">
+    <div>
+      <p class="s-label">The Brief</p>
+      <h2 class="s-h2">From fragmented compliance processes to intelligent operations.</h2>
+      <div class="divider"></div>
+      <p class="s-body">Financial institutions face a growing operational challenge: detecting financial crime is becoming increasingly sophisticated, but investigating risks and resolving cases remains fragmented, manual and resource-intensive.</p>
+      <br>
+      <p class="s-body">Compliance analysts work across disconnected systems to collect evidence, verify entities, perform screening and assess customer risk. This fragmentation creates operational delays, duplicated effort and inconsistent decision-making.</strong></p>
+      <br>
+      <p class="s-body">Adding to this complexity, every financial institution operates under its own compliance policies, making standardised workflows difficult to scale across customers.</p>
+      <br>
+      <p class="s-body">At ComplyStream, our opportunity was to rethink the entire customer onboarding experience — not by introducing another compliance tool, but by creating a unified, policy-driven workspace where AI agents execute operational tasks and analysts retain control over critical decisions.</p>
+      <br>
+      <p class="s-body">As the product designer, I was responsible for translating this complexity into an intuitive, adaptable and scalable product experience.</p>
+      <br>
+    </div>
+    <div>
+      <div class="hl-figure" style="margin-top:0;">
+        <iframe src="/hairline-drawers.html" loading="lazy" title="Interactive figure — seven compliance tools as desk drawers"></iframe>
+        <div class="hl-caption">The analyst's daily stack — hover to explore each tool</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DISCOVERY ═══════════════ -->
+<section class="s s-alt" id="discovery" data-cs-section="01 · Discovery">
+  <p class="s-label">01 · Discovery</p>
+  <h2 class="s-h2" style="max-width:700px;">Before designing the interface, I needed to understand the work.</h2>
+  <p class="s-body">The challenge was not simply understanding how analysts interacted with the existing platform. It was understanding how compliance decisions were made. I approached discovery through four dimensions: the analyst's mental model, operational dependencies, regulatory requirements and opportunities for automation. The objective was to distinguish tasks that required human judgement from repetitive activities that could be delegated to AI agents — without compromising accountability or trust.</p>
+  <div class="methods-grid">
+    <div class="method-card">
+      <div class="method-num">01</div>
+      <div class="method-title">Contextual Inquiry</div>
+      <div class="method-desc">Shadowed 6 KYC analysts across 3 client organisations over 8 working days. Watched how they navigated the existing tool, what they ignored, where they paused, what made them curse under their breath.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-num">02</div>
+      <div class="method-title">Stakeholder Interviews</div>
+      <div class="method-desc">14 interviews — 8 analysts, 3 compliance managers, 2 team leads, 1 auditor. The auditor interview was the most revealing: I needed to understand what evidence they'd look for if something went wrong.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-num">03</div>
+      <div class="method-title">Workflow Audit</div>
+      <div class="method-desc">Mapped every step of the existing review workflow — from case assignment to final decision — including all the workarounds analysts had invented. Each workaround was a signal of an unmet need.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-num">04</div>
+      <div class="method-title">Regulatory Research</div>
+      <div class="method-desc">Read the relevant FATF guidelines, PML Act requirements, and client-specific compliance policies. Designers who build compliance products without reading the regulation are guessing. I didn't want to guess.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SYNTHESIS ═══════════════ -->
+<section class="s" id="synthesis" data-cs-section="02 · Synthesis">
+  <p class="s-label">02 · Synthesis</p>
+  <h2 class="s-h2">Five things that changed everything.</h2>
+  <p class="s-body">The research produced 60+ observations. After affinity mapping and two rounds of synthesis, one pattern kept emerging: <strong>every tool in the ecosystem had been built for the regulator — nothing was built for the analyst doing the daily work.</strong> These five insights made that concrete, and each had direct consequences for how analysts and agents should share the work.</p>
+  <div class="insights-list">
+    <div class="insight">
+      <div class="insight-n">01</div>
+      <div>
+        <div class="insight-title">Fragmented information and evidence</div>
+        <div class="insight-body">A unified workspace with shared customer context</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">02</div>
+      <div>
+        <div class="insight-title">Administrative work overshadowed decision-making</div>
+        <div class="insight-body">Prioritise actions and automate repetitive tasks</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">03</div>
+      <div>
+        <div class="insight-title">Different compliance policies across clients</div>
+        <div class="insight-body">Configurable, policy-driven workflow architecture</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">04</div>
+      <div>
+        <div class="insight-title">Retrospective audit documentation</div>
+        <div class="insight-body">Capture evidence and reasoning within the workflow</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">05</div>
+      <div>
+        <div class="insight-title">Automation introduces new trust risks</div>
+        <div class="insight-body">Transparent agents with human oversight</div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="hl-figure">
+    <iframe src="/hairline-index.html" loading="lazy" title="Interactive figure — filing cabinet with tabbed dividers"></iframe>
+    <div class="hl-caption">Explore · hover across the dividers</div>
+  </div> -->
+</section>
+
+<!-- ═══════════════ PULL QUOTE ═══════════════ -->
+<div class="pullquote">
+  <blockquote>
+    "After 50 cases you stop seeing the customer. You start seeing a <em>pattern</em>. The tool was making that worse."
+  </blockquote>
+  <cite>— KYC Analyst, observed during shadowing session</cite>
+</div>
+
+<!-- ═══════════════ DEFINE / HMW ═══════════════ -->
+<section class="s s-alt" id="define" data-cs-section="03 · Define">
+  <p class="s-label">03 · Define</p>
+  <h2 class="s-h2">Reframing the problem as opportunity.</h2>
+  <p class="s-body">Once I had the insights, I needed design opportunities — not solutions. These HMW statements became the filter every design decision was tested against throughout the project.</p>
+  <div class="hmw-list">
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">give analysts a clear view of what needs their attention the moment they start their day — without opening eight different tools?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">close the gap between detecting a risk and resolving it — in one workspace instead of across fragmented systems?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">let each client's compliance policy define the jobs — so the system adapts to the regulation, not the other way around?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">make the audit trail a byproduct of good workflow — evidence by default, not an additional task the analyst writes after the fact?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">let AI agents handle the repetitive compliance jobs while the analyst always sees what the agent did — and stays in control of the decision?</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ IDEATION (collapsed to transition) ═══════════════ -->
+<section class="s" id="ideation" data-cs-section="04 · Ideation">
+  <p class="s-label">04 · From opportunity to structure</p>
+  <p class="s-body" style="max-width:640px;">Each HMW became a focused ideation anchor. I tested lo-fi prototypes with 4 analysts across 45-minute sessions — watching for hesitation as much as feedback. Two concepts were set aside early. Three became the foundation of the redesign.</p>
+  <div class="ideation-list" style="margin-top:28px;">
+    <div class="ideo-row"><span class="ideo-x">×</span> <span class="ideo-pass">Separate dashboards per compliance stage — fragmented the analyst's view further</span></div>
+    <div class="ideo-row"><span class="ideo-x">×</span> <span class="ideo-pass">Fully autonomous agent decisions — removed analyst oversight and broke the trust model</span></div>
+    <div class="ideo-row"><span class="ideo-check">✓</span> <span class="ideo-pass"><strong>Policy-driven job generation (workbook adapts to each client's regulatory requirements)</strong></span></div>
+    <div class="ideo-row"><span class="ideo-check">✓</span> <span class="ideo-pass"><strong>Unified context graph (all entities, signals and history linked in one workspace)</strong></span></div>
+    <div class="ideo-row"><span class="ideo-check">✓</span> <span class="ideo-pass"><strong>Inline decision annotation with agent transparency (every agent action visible, reasoning captured mid-flow)</strong></span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROCESS FLOW ═══════════════ -->
+<section class="s s-alt" id="design-flow" data-cs-section="04b · Design Flow">
+  <p class="s-label">04b · Design Flow</p>
+  <h2 class="s-h2">The redesigned workflow: agents run, analysts decide.</h2>
+  <p class="s-body" style="max-width:600px;">The new workflow reduced the number of decision points per case from 7 to 4, without removing any compliance-required checks. Fewer steps, same regulatory rigour.</p>
+  <div class="process-flow">
+    <div class="pf-step">
+      <div class="pf-n">01</div>
+      <div class="pf-title">Day View</div>
+      <div class="pf-desc">Analysts start their day with a clear view of what jobs need attention — cases surfaced by risk tier, high-risk first. No more opening eight tabs to figure out where to begin.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">02</div>
+      <div class="pf-title">Agents Run</div>
+      <div class="pf-desc">Each client's policy document generates the jobs — e.g. Document Collection &amp; Validation, Director &amp; UBO Verification, Entity Screening, Risk Analysis. AI agents run each job with full transparency: live status, every action logged. Decisions always stay with the analyst.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">03</div>
+      <div class="pf-title">Review + Annotate</div>
+      <div class="pf-desc">Agent findings sit next to the evidence. Inline annotation tied to each section; reasoning captured as the analyst reviews — not after. Completeness indicator live.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">04</div>
+      <div class="pf-title">Decision</div>
+      <div class="pf-desc">Approve, reject, or escalate — with a required reason code. Soft warning if data completeness is below threshold. A signal, not a blocker.</div>
+    </div>
+  </div>
+  <!--<div class="hl-figure">
+    <iframe src="/hairline-locks.html" loading="lazy" title="Interactive figure — canal locks stepping down"></iframe>
+    <div class="hl-caption">Explore · hover across the locks</div>
+  </div>-->
+</section>
+
+<!-- ═══════════════ KEY DECISIONS ═══════════════ -->
+<section class="s" id="decisions" data-cs-section="05 · Design Decisions">
+  <p class="s-label">05 · Design Decisions</p>
+  <h2 class="s-h2">Four decisions that defined the product.</h2>
+  <p class="s-body">Every design has a hundred small decisions. These four had the most argument, the most testing, and the most impact.</p>
+  <div class="decisions">
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 01</div>
+        <div class="dec-q">Unify the context, not the complexity.</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">The existing workflow spread compliance work across seven disconnected tools — each built for a different stage. Integrating them into a single view was technically possible but risked information overload. <strong>The question wasn't whether to unify — it was how much to show at once.</strong></div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">The workbook became the single workspace — all entities, signals and history linked in one context graph. But instead of showing everything at once, each job surfaces its own findings progressively. The analyst sees what matters for the job in front of them, with the full picture one click deeper.</div>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 02</div>
+        <div class="dec-q">Policy-driven jobs, not a fixed workflow</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">Engineering wanted a standard set of steps every case would follow. But each client's regulatory policy defined different CDD and EDD methods — different onboarding steps, different risk scoring fundamentals. <strong>A one-size-fits-all workflow couldn't serve three clients, let alone thirty.</strong></div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">The workbook generates its jobs from each client's policy document. The number and type of jobs vary — Document Collection, UBO Verification, Entity Screening, Risk Analysis are examples, not a fixed list. This made the system adaptable without requiring a redesign for every new client.</div>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 03</div>
+        <div class="dec-q">Agents run, analysts decide</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">There was pressure to let agents make decisions autonomously — flag, clear, escalate — to maximise throughput. But the more reliable the agent looks, the less the analyst questions it. <strong>Full autonomy would have removed the human judgement that makes compliance decisions defensible.</strong></div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">Agents run the jobs — collecting documents, verifying identities, screening entities — but every decision stays with the analyst. The agent's work is fully transparent: live status, every action logged, findings presented alongside evidence. The analyst can stop an agent, add their own notes, and always sees what was automated versus what requires their judgement.</div>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 04</div>
+        <div class="dec-q">Evidence by default, not quarterly scramble</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">The existing system required analysts to write a review summary after each case. It was done badly or not at all — and come audit season, teams scrambled to reconstruct evidence. <strong>The audit trail had to exist. It just couldn't feel like admin.</strong></div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">Every annotation made during review — each flag, each comment, each reason code — and each action an agent took is automatically compiled into the audit log. A clear line between what the agent did and what the human decided. By the time the analyst submits, the trail is already written. Evidence by default, not evidence by effort.</div>
+      </div>
+    </div>
+  </div>
+  <!--<div class="hl-figure">
+    <iframe src="/hairline-dials.html" loading="lazy" title="Interactive figure — instrument dials on a panel"></iframe>
+    <div class="hl-caption">Explore · hover across the dials</div>
+  </div>-->
+</section>
+
+<!-- ═══════════════ FINAL DESIGN ═══════════════ -->
+<section class="s s-alt" id="the-design" data-cs-section="06 · The Design">
+  <p class="s-label">06 · The Design</p>
+  <h2 class="s-h2">What shipped.</h2>
+  <p class="s-body">The redesigned platform shipped in phases — the triage view and split-pane layout first, followed by the context sidebar and decision annotation in the second release. Throughout, the agents' work is visible rather than hidden: the analyst always knows what is running, what it found and what it still needs.</p>
+  <div class="screens-grid">
+    <div class="screen-item">
+      <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/1.png?raw=true" alt="Overview — customer summary and risk-tiered queue">
+      <div class="screen-cap">
+        <div class="screen-cap-title">Overview — Customer Summary</div>
+        <div class="screen-cap-desc">Risk-tiered case queue. Colour, typography weight, and positioning all signal priority. No numerical scores visible at the list level.</div>
+      </div>
+    </div>
+    <div class="screen-item">
+      <div class="screen-placeholder">
+        <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/2.png?raw=true" alt="Agent running state">
+      </div>
+      <div class="screen-cap">
+        <div class="screen-cap-title">Agent - Running State</div>
+        <div class="screen-cap-desc">The AI agent is collecting documents with preloaded configurations. Status stays visible while the analyst works on other parts of the case.</div>
+      </div>
+    </div>
+    <div class="screen-item">
+      <div class="screen-placeholder">
+        <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/3.png?raw=true" alt="Screening results">
+      </div>
+      <div class="screen-cap">
+        <div class="screen-cap-title">Screening Results</div>
+        <div class="screen-cap-desc">Results from third-party screening tools are pulled into the workbook and summarised in one place — no separate tab to open.</div>
+      </div>
+    </div>
+    <div class="screen-item">
+      <div class="screen-placeholder">
+        <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/Workbook_flow.gif?raw=true" alt="Workbook prototype walkthrough">
+      </div>
+      <div class="screen-cap">
+        <div class="screen-cap-title">Workbook walkthrough</div>
+        <div class="screen-cap-desc">Inline annotations captured mid-review. Completeness indicator visible before submission. Soft warning triggers if reasoning is absent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ OUTCOMES ═══════════════ -->
+<section class="s s-dark" id="outcomes" data-cs-section="07 · Outcomes">
+  <p class="s-label s-label-inv">07 · Outcomes</p>
+  <h2 class="s-h2 s-h2-inv" style="max-width:680px;">Faster. Unified. <em>Always audit-ready.</em></h2>
+  <p class="s-body s-body-inv" style="margin-bottom:48px;">Three outcomes every FinCrime team needs. Measured results from day one.</p>
+  <div class="outcomes-row">
+    <div class="outcome-card-v2">
+      <div class="outcome-tag">Faster Decisions</div>
+      <div class="outcome-before">Days per case</div>
+      <div class="outcome-arrow">↓</div>
+      <div class="outcome-after">Minutes per case</div>
+      <div class="outcome-desc">Agents handle the routine. Analysts handle the exceptions.</div>
+    </div>
+    <div class="outcome-card-v2">
+      <div class="outcome-tag">Unified Context</div>
+      <div class="outcome-before">Tools in silos</div>
+      <div class="outcome-arrow">↓</div>
+      <div class="outcome-after">One context graph</div>
+      <div class="outcome-desc">All entities and signals linked across the system.</div>
+    </div>
+    <div class="outcome-card-v2">
+      <div class="outcome-tag">Always Audit-Ready</div>
+      <div class="outcome-before">Quarterly scramble</div>
+      <div class="outcome-arrow">↓</div>
+      <div class="outcome-after">Evidence by default</div>
+      <div class="outcome-desc">Continuous trail. Every decision documented automatically.</div>
+    </div>
+  </div>
+  <p class="s-body s-body-inv" style="margin-top:48px;">The compliance manager called it <strong>"the first time we walked into an audit feeling confident instead of nervous."</strong></p>
+</section>
+
+<!-- ═══════════════ REFLECTION ═══════════════ -->
+<section class="s" id="reflection" data-cs-section="08 · Reflection">
+  <p class="s-label">08 · Reflection</p>
+  <h2 class="s-h2">What I learned. What I'd do differently.</h2>
+  <div class="refl-list">
+    <div class="refl">
+      <div class="refl-label">What worked</div>
+      <div class="refl-text">The decision to frame the audit trail as a workflow output rather than a task was the single most impactful design move on the project. It closed the gap between detection and resolution — the operational gap the whole platform was built to eliminate. <strong>Automate the labour, never the accountability.</strong> That principle shaped every agent-human boundary in the product.</div>
+    </div>
+    <div class="refl">
+      <div class="refl-label">What I'd do differently</div>
+      <div class="refl-text">I would involve the compliance auditor earlier — ideally in the research phase. I only interviewed one auditor, late in discovery. Their perspective on what "good evidence" looks like would have shaped some decisions I made by assumption rather than research.</div>
+    </div>
+    <div class="refl">
+      <div class="refl-label">The uncomfortable truth</div>
+      <div class="refl-text"><strong>The biggest design challenge was not the interface.</strong> It was analyst fatigue — a structural, organisational problem that no UI can fix. The redesign improved the tool. It didn't solve the problem of asking people to make high-stakes decisions 60+ times a day. I made that observation in my handoff documentation.</div>
+    </div>
+    <div class="refl">
+      <div class="refl-label">Domain lesson</div>
+      <div class="refl-text">In regulated industries, <strong>design is evidence</strong>. Every default, every warning, every confirmation becomes part of the compliance record. The existing tools had been built for the auditor reviewing afterwards — not for the analyst doing the work. When an AI agent contributes to a decision, the interface has to make clear what the agent did and what a person decided. That distinction is not a feature — it's the entire trust model.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEXT PROJECT ═══════════════ -->
+<div class="next-section" id="next-project" data-cs-section="Next Project">
+  <div>
+    <p class="next-label">Next Project</p>
+    <h2 class="next-title"><em>Nishaba</em> Dynamis</h2>
+    <p class="next-sub">Brand identity for a homeopathy practitioner — built on the philosophy of the practice itself. Naming, mark, palette, type, and full visual language.</p>
+    <a href="/case-study/nishaba-dynamis" class="next-btn">View Case Study →</a>
+  </div>
+  <div class="next-img">
+    <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/N1.png?raw=true" alt="Nishaba Dynamis">
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cur'), curf = document.getElementById('curf');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function loop(){ fx+=(mx-fx)*.11; fy+=(my-fy)*.11; curf.style.left=fx+'px'; curf.style.top=fy+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(() => {
+    loader.classList.add('out');
+    setTimeout(() => loader.remove(), 700);
+
+    /* HERO ENTRANCE */
+    gsap.from('#h-eye', { y:30, opacity:0, duration:.9, ease:'expo.out', delay:.1 });
+    gsap.from('#h-title', { y:50, opacity:0, duration:1.1, ease:'expo.out', delay:.2 });
+    gsap.from('#h-meta', { y:30, opacity:0, duration:.9, ease:'expo.out', delay:.45 });
+    gsap.from('#h-cover', { y:40, opacity:0, duration:1, ease:'expo.out', delay:.6 });
+  }, 600);
+});
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({
+  start: 80,
+  onEnter: () => nav.classList.add('scrolled'),
+  onLeaveBack: () => nav.classList.remove('scrolled')
+});
+
+/* ── SCROLL REVEALS ── */
+const revealItems = gsap.utils.toArray('.s-label, .s-h2, .s-body, .divider, .pullquote blockquote, .pullquote cite, .next-label, .next-title, .next-sub, .next-btn, .next-img, .signals-card, .pf-step');
+revealItems.forEach(el => {
+  gsap.from(el, {
+    y: 28, opacity: 0, duration: .85, ease: 'expo.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+  });
+});
+
+/* ── STAGGER: METHOD CARDS ── */
+gsap.utils.toArray('.methods-grid').forEach(grid => {
+  gsap.from(grid.querySelectorAll('.method-card'), {
+    y: 36, opacity: 0, duration: .8, stagger: .1, ease: 'expo.out',
+    scrollTrigger: { trigger: grid, start: 'top 85%' }
+  });
+});
+
+/* ── STAGGER: INSIGHT CARDS ── */
+gsap.utils.toArray('.insights-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.insight'), {
+    y: 30, opacity: 0, duration: .75, stagger: .1, ease: 'expo.out',
+    scrollTrigger: { trigger: list, start: 'top 85%' }
+  });
+});
+
+/* ── STAGGER: HMW ── */
+gsap.utils.toArray('.hmw-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.hmw'), {
+    y: 24, opacity: 0, duration: .7, stagger: .09, ease: 'expo.out',
+    scrollTrigger: { trigger: list, start: 'top 85%' }
+  });
+});
+
+/* ── STAGGER: DECISIONS ── */
+gsap.utils.toArray('.decisions').forEach(el => {
+  gsap.from(el.querySelectorAll('.decision'), {
+    y: 32, opacity: 0, duration: .8, stagger: .12, ease: 'expo.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+/* ── STAGGER: SCREENS ── */
+gsap.utils.toArray('.screens-grid').forEach(grid => {
+  gsap.from(grid.querySelectorAll('.screen-item'), {
+    y: 36, opacity: 0, duration: .8, stagger: .1, ease: 'expo.out',
+    scrollTrigger: { trigger: grid, start: 'top 85%' }
+  });
+});
+
+/* ── OUTCOME CARDS ANIMATION ── */
+gsap.utils.toArray('.outcomes-row').forEach(row => {
+  gsap.from(row.querySelectorAll('.outcome-card-v2'), {
+    y: 40, opacity: 0, scale: .96, duration: .9, stagger: .12, ease: 'expo.out',
+    scrollTrigger: { trigger: row, start: 'top 80%' }
+  });
+});
+
+/* ── REFLECTION ── */
+gsap.utils.toArray('.refl-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.refl'), {
+    y: 24, opacity: 0, duration: .75, stagger: .1, ease: 'expo.out',
+    scrollTrigger: { trigger: list, start: 'top 85%' }
+  });
+});
+
+/* ════ CS SECTION NAV — reusable scrollspy component ════
+ * Drop-in: add id + data-cs-section="Label" to any section element.
+ * Builds desktop dot-nav (#cs-nav) + mobile pill (#cs-nav-pill) + drawer (#cs-drawer) automatically.
+ */
+(function(){
+  const sections = Array.from(document.querySelectorAll('[data-cs-section]'));
+  if (!sections.length) return;
+
+  const nav = document.getElementById('cs-nav');
+  const pill = document.getElementById('cs-nav-pill');
+  const pillLabel = document.getElementById('cs-pill-label');
+  const drawer = document.getElementById('cs-drawer');
+  const drawerPanel = drawer.querySelector('.cs-drawer-panel');
+
+  /* Build desktop nav items */
+  sections.forEach(sec => {
+    const label = sec.dataset.csSection;
+    const item = document.createElement('a');
+    item.className = 'cs-nav-item';
+    item.href = '#' + sec.id;
+    item.innerHTML = '<span class="cs-nav-label">' + label + '</span><span class="cs-nav-dot"></span>';
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    nav.appendChild(item);
+  });
+
+  /* Build mobile drawer items */
+  sections.forEach((sec, i) => {
+    const label = sec.dataset.csSection;
+    const item = document.createElement('div');
+    item.className = 'cs-drawer-item';
+    item.dataset.idx = i;
+    item.innerHTML = '<span class="cs-drawer-dot"></span>' + label;
+    item.addEventListener('click', () => {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      closeDrawer();
+    });
+    drawerPanel.appendChild(item);
+  });
+
+  /* Pill open/close */
+  pill.addEventListener('click', () => drawer.classList.add('open'));
+  drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+  function closeDrawer() { drawer.classList.remove('open'); }
+
+  /* Scrollspy via IntersectionObserver */
+  const navItems = Array.from(nav.querySelectorAll('.cs-nav-item'));
+  const drawerItems = Array.from(drawerPanel.querySelectorAll('.cs-drawer-item'));
+  let currentIdx = 0;
+
+  function setActive(idx) {
+    if (idx === currentIdx && navItems[idx] && navItems[idx].classList.contains('active')) return;
+    currentIdx = idx;
+    navItems.forEach((el, i) => el.classList.toggle('active', i === idx));
+    drawerItems.forEach((el, i) => el.classList.toggle('active', i === idx));
+    if (sections[idx]) pillLabel.textContent = sections[idx].dataset.csSection;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = sections.indexOf(entry.target);
+        if (idx !== -1) setActive(idx);
+      }
+    });
+  }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+  setActive(0);
+})();
+</script>
+</body>
+</html>

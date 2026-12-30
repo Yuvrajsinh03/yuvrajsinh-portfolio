@@ -1,830 +1,905 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Onboarding Flow — Yuvrajsinh Jadeja</title>
-  <meta name="description" content="Redesigning the compliance review experience for a regtech platform — from eight disconnected tools to one workbook where agents run and analysts decide.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-    :root{
-      --bg:#F5F0E8;--bg2:#EDE8DC;--bg3:#E3DDD0;
-      --ink:#1A1208;--ink2:#3D3629;--muted:#8A7E6E;
-      --accent:#D94F1E;--border:rgba(26,18,8,.10);
-      --f-display:'Space Grotesk',Georgia,serif;
-      --f-body:'DM Sans',system-ui,sans-serif;
-      --ease:cubic-bezier(0.16,1,0.3,1);
-    }
-    html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;overflow-x:hidden;cursor:none;}
-    a{color:inherit;text-decoration:none;}
-    img{display:block;max-width:100%;}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="canonical" href="https://yuvrajsinh-portfolio.vercel.app/case-study/customer-onboarding-flow">
+<meta name="description" content="How Yuvrajsinh Jadeja brought document collection, ownership checks and screening into one case notebook for compliance analysts.">
+<meta property="og:title" content="Compliance onboarding · Yuvrajsinh Jadeja">
+<meta property="og:description" content="High context, low effort. Explore a compliance analyst’s workflow from document collection to review.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yuvrajsinh-portfolio.vercel.app/case-study/customer-onboarding-flow">
+<meta property="og:image" content="https://yuvrajsinh-portfolio.vercel.app/studio-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Compliance onboarding · Yuvrajsinh Jadeja</title>
+<style>@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/caveat-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/inter-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/inter-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/inter-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/inter-700.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/space-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/space-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/space-700.ttf) format('truetype');
+}
 
-    /* CURSOR */
-    #cur{position:fixed;width:9px;height:9px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s;}
-    #cur.big{width:44px;height:44px;background:transparent;border:1.5px solid var(--accent);}
-    #curf{position:fixed;width:32px;height:32px;border:1px solid rgba(217,79,30,.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(89%,1320px);color:#291d17;background:radial-gradient(ellipse at 78% 51%,#e5e2ff92,transparent 44%),linear-gradient(#98663209 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#98663209 1px,transparent 1px) 0 0/24px 24px,#fff8ed;font:15px 'DM Sans',Arial,sans-serif}header,footer,.line,summary,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:24px 0;border-bottom:1px solid #42220b26;font-size:14px}footer{border-top:1px solid #42220b26;border-bottom:none;flex-wrap:wrap}a{color:inherit;text-decoration:none}a:hover{color:#ac461a}main{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:center;min-height:calc(100svh - 150px);padding:86px 0}h1{font:500 clamp(50px,5.3vw,80px)/1.08 Lora,Georgia,serif;letter-spacing:-.065em;margin:24px 0}i{color:#352a81}label,.small{font:600 11px monospace;letter-spacing:.12em;text-transform:uppercase;color:#594bc6}article p{max-width:420px;line-height:1.6;color:#544941;font-size:clamp(16px,1.32vw,20px)}article aside{margin-top:32px;border-left:2px solid #cb642e;padding-left:16px;line-height:1.65;font-size:14px}section{position:relative;background:#fafbff;border:1px solid #dedeea;border-radius:18px;box-shadow:0 24px 48px #30236120,0 3px 6px #30236110;color:#191b37;font-size:14px}section:before,section:after{content:"";position:absolute;inset:0;transform:rotate(-4deg);background:#d5d0ff;border:1px solid #bfb8ef;border-radius:18px;z-index:-2}section:after{transform:rotate(2.6deg);background:#edeaff;z-index:-1}
+.top{padding:22px 5% 0;background:white;border-radius:18px 18px 0 0;border-bottom:1px solid #dedeea}.company{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.03em}.logo{width:40px;height:40px;border-radius:11px;background:#eceaff;color:#4938d6;display:grid;place-items:center;font-size:27px}small{display:block;color:#656b82;font-size:12px;font-weight:400;letter-spacing:0;margin-top:3px}nav{justify-content:start;gap:24px;margin-top:9px}button,summary{cursor:pointer;font:inherit;font-weight:600}button{border:0;background:none;color:#64687e;padding:12px 0}button:hover,button[aria-pressed=true]{color:#4439d4}nav button{border-bottom:2px solid transparent}button[aria-pressed=true]{border-color:currentColor}.panel{padding:4%;min-height:338px}details,.box{background:white;border:1px solid #e1e3ee;border-radius:10px;margin-bottom:9px;overflow:hidden}summary{padding:16px;list-style:none;justify-content:start;letter-spacing:-.02em}summary:before{content:"";width:6px;height:6px;border:solid #787e98;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);flex:none}details[open] summary:before{transform:rotate(45deg)}summary:hover{background:#f6f7ff}span.status{margin-left:auto;font-size:11px;background:#e3f7ef;color:#106548;padding:5px 9px;border-radius:18px;white-space:nowrap}span.hit{background:#ffefd6;color:#934007}span.wait{background:#eff0f7;color:#62657a}details[open]{border-color:#b8b5ff}details p,.box{margin:0;padding:0 16px 16px;line-height:1.55;color:#535975}.action{background:#f2f2ff;padding:14px 16px;color:#4539aa}.primary{background:#463adb;color:white;border-radius:7px;padding:11px 16px;white-space:nowrap}.primary:hover{background:#3025b4;color:white}.hint{font:600 22px Caveat,cursive;color:#ab4819;display:flex;align-items:center;justify-content:end;gap:6px;margin:0 8px 10px;transform:rotate(-3deg)}.box{padding:18px}.box .line{padding:14px 0;border-bottom:1px solid #e9e9f2;flex-wrap:wrap}.box b{color:#232548}footer a{font-weight:600}footer nav{margin:0;flex-wrap:wrap}h2{letter-spacing:-.04em;margin:5px 0 12px}button:focus-visible,summary:focus-visible{outline:3px solid #e27f3b;outline-offset:-3px}
+@media(max-width:980px){body{max-width:650px}main{grid-template-columns:100%;gap:55px;padding:50px 0 65px}article p{max-width:560px}h1{font-size:clamp(44px,9vw,68px)}article aside{margin-top:20px}}
+@media(max-width:560px){header,footer{font-size:12px;padding:18px 0}section{font-size:12px}summary{padding:14px 9px;gap:7px}.action{padding:12px 9px;gap:5px}.primary{padding:12px 9px}.panel{padding:10px}.small{font-size:10px}small{font-size:11px}span.status{padding:4px 6px}footer nav{gap:14px}.box{padding:12px}main{gap:36px;padding-top:36px}h1{margin:16px 0}section:before{transform:rotate(-2deg)}section:after{transform:rotate(1deg)}}
+</style>
+<header id="nav7"><a class="return7" href="/">← Back to studio</a><button id="toggle7" aria-label="Case study chapters" aria-expanded="false" aria-controls="menu7"><span id="chapter7">Overview</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h15M10 18h11"/></svg></button><nav id="menu7" aria-label="Chapters"><a href="#problem">Brief</a><a href="#discovery">Discovery</a><a href="#notebook">Notebook</a><a href="#evidence">Walkthrough</a><a href="#outcomes">Outcomes</a></nav><div class="meter7"><span></span><b id="value7">0%</b></div><button id="mode12" aria-label="Toggle dark theme"></button></header>
+<main id="top"><article><div class="small">Compliance onboarding flow</div><h1>High context.<br><i>Low effort.</i></h1><p>To understand a single customer, compliance analysts had to piece together evidence across spreadsheets, inboxes and screening tools.</p><p>I designed a Notebook that brings those checks into one customer record and adapts to each institution’s policies.</p><aside><b>Founding Product Designer</b><br>ComplyStream &nbsp; · &nbsp; Dec 2025 – May 2026</aside><a class="jump10" href="#gallery10">View screen gallery ↓</a></article>
+<section aria-label="Interactive Notebook"><div class="top"><div class="line"><div class="company"><div class="logo">✳</div><b>Northstar Ltd<small>Customer onboarding</small></b></div><small>Fictional case</small></div>
+<nav aria-label="Workbook"><button id="book" aria-pressed="true">Notebook</button><button id="audit" aria-pressed="false">Audit trail</button></nav></div>
+<div class="panel" id="jobs">
+<details><summary>Document collection &amp; validation<span class="status">✓ Complete</span></summary><p>The agent collected and classified the company registration and address documents.</p></details>
+<details><summary>Entity &amp; ownership analysis<span class="status">✓ Verified</span></summary><p>Northstar Ltd has three beneficial owners. All three appear in the screening results.</p></details>
+<details><summary>Screening<span class="status hit">● &nbsp;1 hit</span></summary><p>Three owners screened. Two cleared. <a style="color:#473aba" href="#evidence">Open walkthrough ↓</a></p></details><details><summary>Risk assessment<span class="status wait">Pending</span></summary><p>No final risk assessment has been recorded for Northstar Ltd.</p></details></div>
+<div class="panel" hidden id="history"><div class="box"><b>Case activity</b><div class="line">Company documents validated <small>Documents</small></div><div class="line">Three owners identified <small>Ownership</small></div><div class="line">Screening returned one hit <small>Screening</small></div><p>No analyst decision recorded.</p></div></div>
+</section></main>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:86px}body{background-color:#fff8ed;background-size:100% 850px,24px 24px,24px 24px;background-repeat:no-repeat,repeat,repeat}header{position:sticky;top:0;background:#fff8edf5;z-index:9;padding:16px 0}header nav{margin:0;gap:20px}header nav a:hover,#nav7 nav a.active{color:#4835cc}main{min-height:calc(100svh - 60px)}.chapter{padding:clamp(58px,8vw,125px) 0;border-top:1px solid #37271a30}.chapter h2{font:500 clamp(36px,4vw,62px)/1.12 Lora,Georgia,serif;letter-spacing:-.055em;margin:18px 0}.lead{font-size:clamp(16px,1.4vw,19px);max-width:670px;line-height:1.65;color:#574b44;margin:0 0 38px}.desk,.split{display:grid;grid-template-columns:32% 1fr;gap:6%;align-items:center}.desk{background:#21213e;color:white;border-radius:22px;padding:5%;background-image:radial-gradient(ellipse at 75% 40%,#544b9d,transparent 65%)}.tools button{width:100%;display:flex;align-items:center;gap:16px;color:#e0dffd;border-bottom:1px solid #ffffff20;padding:14px;text-align:left}.tools button[aria-pressed=true]{background:#ffffff17;color:white;border-radius:9px}.tools button[aria-pressed=true]:after{content:'→';margin-left:auto}.tools b{font:600 12px monospace;color:#c4baff}.window{background:#fff;color:#202440;border-radius:14px;box-shadow:0 20px 36px #10102f50,0 -10px 0 -3px #d5cff3,0 -20px 0 -7px #aba5db;overflow:hidden}.bar{padding:14px 20px;color:white;font-size:13px;font-weight:bold}.bar:before{content:'● ● ●';margin-right:20px;color:#ffffff80;font-size:10px}.sheet{padding:6%;min-height:246px}.sheet strong,.paper strong,.board strong{font-size:21px;letter-spacing:-.035em;display:block;margin:10px 0 18px}.entry{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #dfe1ed;padding:14px 0;font-size:14px;align-items:center}.entry b{text-align:right}.scribble{font:600 24px Caveat,cursive;color:#ffd4a3;margin:20px 0 0;transform:rotate(-1deg)}.split{grid-template-columns:1fr 1fr;gap:5%;align-items:start}.paper{background:#fffdf7;border:1px solid #ddceb7;box-shadow:0 9px 18px #51370c0c;padding:7%;transform:rotate(-1deg);margin:12px 0 30px;font:20px/1.55 Georgia,serif}.paper small{font-family:Arial,sans-serif}mark{background:#ffe8af;color:inherit}.board{background:#fff;border:1px solid #dcdcef;border-radius:16px;padding:6%;color:#21213e;box-shadow:0 12px 32px #47377310}.switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.switch button{padding:11px 16px;background:#fffaf2;border:1px solid #d8cbbb;border-radius:30px;color:#473b36}.switch button[aria-pressed=true]{background:#342883;color:white;border-color:#342883}.board p,.caption{font-size:14px;line-height:1.6;color:#62637a}.board .primary{width:100%;margin-top:18px}.board .entry{justify-content:start}.entry em{font-style:normal;color:#5042ba;margin-left:auto;font-size:12px}.board .new{background:#eeecff;padding:14px 8px}.board .ok{color:#11694d}.ribbon{margin-top:32px;line-height:1.6;max-width:780px}.chapter h3{font:500 30px Lora,Georgia;letter-spacing:-.04em}.ink{color:#ab4819;font:600 23px Caveat,cursive}.flow{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.flow .board{min-height:300px}.pulse{animation:appear .35s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(5px)}}@media(max-width:980px){header{flex-wrap:wrap}header nav{order:3;width:100%;justify-content:space-between;gap:4px}.desk,.split,.flow{grid-template-columns:1fr;gap:24px}.tools{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:12px}.tools button{justify-content:center;font-size:13px;padding:12px 3px}.tools b,.tools button[aria-pressed=true]:after{display:none}.flow .board{min-height:0}.paper{margin-bottom:5px}}@media(max-width:520px){.tools{grid-template-columns:1fr 1fr}.desk{padding:16px}.entry{font-size:13px}.switch button{font-size:13px;padding:10px 12px}.paper{font-size:18px}.sheet{min-height:260px}.scribble{font-size:20px}.chapter{padding:48px 0}.lead{margin-bottom:24px}}@media(max-width:560px){#uses{display:grid;grid-template-columns:repeat(6,1fr)}#uses button{grid-column:span 2;padding:11px 0;font-size:12px}#uses button:nth-child(n+4){grid-column:span 3}#policies button{width:100%}.flow .lead{margin-bottom:12px}.ink{font-size:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}}
+</style>
+<style>
+body{font:15px Inter,Arial,sans-serif;color:#17172a;background:#fbfbff}header{background:#fbfbfff5}h1,.chapter h2,.chapter h3,.company,.small,button,summary,strong,header b,.paper strong{font-family:'Space Grotesk',sans-serif;font-weight:600}h1{letter-spacing:-.065em;font-weight:700}.chapter h2{font-size:clamp(34px,3.7vw,53px);letter-spacing:-.05em}i{font-style:normal;color:#4137ce}.small{color:#4338cc}.paper{font:16px/1.7 Inter,sans-serif;background:white;transform:none}.paper strong{line-height:1.25}article p,.lead,.ribbon{color:#52556d}.chapter{border-color:#dddfee}.switch button{background:white;border-color:#dddfee;color:#303450}.chapter{padding:clamp(52px,6vw,90px) 0}.ink,.scribble{color:#ac451b}#problem .lead{margin-bottom:20px}.modes{display:flex;justify-content:end;gap:18px;margin-bottom:14px}.modes button{font-size:14px;padding:8px 0}.modes button[aria-pressed=true]{border-bottom:2px solid}
+#workbench{background:white;border:1px solid #dddff1;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px #262c7307}
+#tools{display:grid;grid-template-columns:repeat(6,1fr)}#tools button{padding:18px 4px;color:#30334c;border-right:1px solid #e4e5f2;border-bottom:1px solid #e4e5f2}#tools button:hover,#tools button[aria-pressed=true]{background:#efefff;color:#3529d9;box-shadow:inset 0 -3px #4838ff}
+#tools small{font:500 12px Inter;color:#767b96}
+#stage{display:grid;grid-template-columns:40% 56%;gap:4%;padding:4%;align-items:center}#stage h3{margin:0 0 15px;font-size:26px;line-height:1.22;letter-spacing:-.04em}#stage p{font-size:15px;line-height:1.65;color:#5c637d}.scribble{display:flex;gap:10px;align-items:center;font-size:23px;line-height:1.1}.scribble svg{flex:none}
+.mock{background:#f5f6fd;border:1px solid #e1e3f2;border-radius:12px;padding:20px;color:#202540;font:13px/1.55 Inter;min-width:0;overflow-wrap:anywhere}.mock .cap{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;color:#616a94;text-transform:uppercase;align-items:center;margin-bottom:16px;gap:6px}.mock .cap:after{content:'•••';letter-spacing:3px}.tile{background:white;border:1px solid #e4e5f4;border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px;margin-top:6px}.tile em{margin-left:auto;color:#126753;background:#e4faf2;border-radius:6px;padding:3px 7px;font:500 11px Inter}.tile em.warn{color:#864615;background:#fff2dc}.tile b{font-weight:600}.avatar{display:inline-grid;place-items:center;width:31px;height:31px;background:#eeeaff;color:#4137ce;border-radius:50%;font-weight:600;flex:none}.mock table{background:white;border-collapse:collapse;width:100%;font-size:12px}.mock td,.mock th{padding:9px 6px;border:1px solid #dee2ee;text-align:left}.mock th{background:#e9edf8;color:#515b78}.mock tr:nth-child(4) td:last-child{outline:2px solid #5645db;outline-offset:-2px;background:#efedff}.mail{padding:16px;background:white;border-radius:8px}.mock .chart{width:100%;height:88px}.all{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px;background:#f1f2fa}.all .mock{padding:13px;background:white;font-size:12px}.all .tile{padding:9px 6px}.all .scribble{font-size:20px;margin:14px 5px}.all .mock td,.all .mock th{font-size:11px}.all button{color:#3833ae;font-size:15px}.all button:hover{text-decoration:underline}
+@media(max-width:1270px){.all{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){#tools{grid-template-columns:repeat(3,1fr)}#stage,.all{grid-template-columns:1fr;gap:24px}.modes{justify-content:start}#tools button{font-size:14px;padding:13px 2px}.all{padding:15px}.scribble{margin-top:12px}#stage{padding:24px}#stage h3{font-size:22px}}
+@media(max-width:520px){#stage{padding:18px}.mock{padding:10px}.mock td,.mock th,.all .mock td,.all .mock th{padding:8px 3px;font-size:10px}.tile{font-size:12px;padding:9px 6px}#tools small{font-size:10px}.all .mock{padding:9px}.scribble{font-size:20px}}
+</style>
+<div id="problem" class="chapter"><div class="small">The brief</div><h2>One customer. <i>Six places to look.</i></h2>
+<p class="lead">You’re onboarding Northstar Ltd. A screening alert comes back for one of its owners. Where would you look to check whether it’s the same person?</p>
 
-    /* LOADER */
-    #loader{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;align-items:center;justify-content:center;}
-    #loader.out{opacity:0;pointer-events:none;transition:opacity .7s var(--ease);}
-    .loader-word{font-family:var(--f-display);font-size:clamp(36px,7vw,80px);font-weight:300;font-style:italic;color:var(--bg);letter-spacing:-.04em;}
-
-    /* NAV */
-    nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border-color .4s;}
-    nav.scrolled{background:rgba(245,240,232,.93);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);}
-    .nav-logo{font-family:var(--f-display);font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--bg);transition:color .3s;}
-    nav.scrolled .nav-logo{color:var(--ink);}
-    .nav-back{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(245,240,232,.65);transition:color .2s,gap .2s var(--ease);}
-    nav.scrolled .nav-back{color:var(--muted);}
-    .nav-back::before{content:'←';}
-    .nav-back:hover{color:var(--accent);gap:14px;}
-
-    /* HERO */
-    .hero{min-height:100svh;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 56px 72px;position:relative;overflow:hidden;}
-    .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(245,240,232,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,232,.03) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
-    .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 20%,rgba(217,79,30,.12) 0%,transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(217,79,30,.06) 0%,transparent 50%);}
-    .hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
-    .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
-    .hero-h1{font-family:var(--f-display);font-size:clamp(60px,9vw,136px);font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--bg);margin-bottom:48px;max-width:1100px;}
-    .hero-h1 em{font-style:italic;color:var(--accent);}
-    .hero-meta-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(245,240,232,.1);border-radius:4px;overflow:hidden;max-width:920px;}
-    .hm{padding:18px 22px;border-right:1px solid rgba(245,240,232,.08);}
-    .hm:last-child{border-right:none;}
-    .hm-l{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:5px;}
-    .hm-v{font-size:13.5px;font-weight:500;color:rgba(245,240,232,.8);}
-    .hero-cover{margin-top:56px;border-radius:6px;overflow:hidden;border:1px solid rgba(245,240,232,.08);}
-    .hero-cover img{width:100%;max-height:560px;object-fit:cover;object-position:top;}
-
-    /* SECTION SHELL */
-    .s{padding:96px 56px;}
-    .s-alt{background:var(--bg2);}
-    .s-dark{background:var(--ink);color:var(--bg);}
-    .s-label{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
-    .s-label-inv{color:rgba(245,240,232,.38);}
-    .s-h2{font-family:var(--f-display);font-size:clamp(34px,4.5vw,58px);font-weight:400;line-height:1.05;letter-spacing:-.025em;margin-bottom:28px;}
-    .s-h2 em{font-style:italic;color:var(--accent);}
-    .s-h2-inv{color:var(--bg);}
-    .s-h2-inv em{color:#F5A87F;}
-    .s-body{font-size:16px;line-height:1.82;color:var(--ink2);max-width:640px;}
-    .s-body strong{color:var(--ink);font-weight:600;}
-    .s-body-inv{color:rgba(245,240,232,.6);}
-    .s-body-inv strong{color:var(--bg);}
-    .divider{width:36px;height:1px;background:var(--accent);margin:28px 0;}
-
-    /* LAYOUT */
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-    .two-col-3-2{grid-template-columns:3fr 2fr;}
-
-    /* PROBLEM SIGNALS CARD */
-    .signals-card{background:var(--bg2);border-radius:6px;padding:36px;border:1px solid var(--border);}
-    .signals-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
-    .signal{margin-bottom:28px;}
-    .signal:last-child{margin-bottom:0;}
-    .signal-num{font-family:var(--f-display);font-size:44px;font-weight:300;color:var(--accent);line-height:1;}
-    .signal-desc{font-size:13px;color:var(--muted);margin-top:4px;}
-    .signal-sep{height:1px;background:var(--border);margin:20px 0;}
-
-    /* METHOD CARDS */
-    .methods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:48px;}
-    .method-card{padding:36px 32px;background:var(--bg3);border-radius:3px;}
-    .method-num{font-family:var(--f-display);font-size:48px;font-weight:300;color:rgba(26,18,8,.1);line-height:1;margin-bottom:16px;}
-    .method-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;}
-    .method-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
-
-    /* INSIGHT CARDS */
-    .insights-list{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
-    .insight{display:grid;grid-template-columns:52px 1fr;gap:24px;align-items:start;padding:32px;background:var(--bg2);border-radius:3px;border-left:3px solid transparent;transition:border-color .25s,background .25s;}
-    .insight:hover{border-left-color:var(--accent);background:rgba(217,79,30,.03);}
-    .insight-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(26,18,8,.14);line-height:1;padding-top:4px;}
-    .insight-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
-    .insight-body{font-size:14px;color:var(--muted);line-height:1.68;}
-
-    /* PULL QUOTE */
-    .pullquote{padding:72px 56px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .pullquote blockquote{font-family:var(--f-display);font-size:clamp(24px,3.5vw,48px);font-weight:300;line-height:1.25;letter-spacing:-.025em;max-width:920px;}
-    .pullquote blockquote em{font-style:italic;color:var(--accent);}
-    .pullquote cite{display:block;margin-top:24px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal;}
-
-    /* HMW */
-    .hmw-list{display:flex;flex-direction:column;gap:12px;margin-top:40px;}
-    .hmw{padding:24px 32px;border:1px solid var(--border);border-radius:4px;display:flex;gap:20px;align-items:flex-start;transition:border-color .25s,background .25s;}
-    .hmw:hover{border-color:var(--accent);background:rgba(217,79,30,.03);}
-    .hmw-q{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);flex-shrink:0;padding-top:5px;white-space:nowrap;}
-    .hmw-text{font-family:var(--f-display);font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.01em;}
-
-    /* IDEATION */
-    .ideation-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
-    .ideo-row{display:flex;align-items:center;gap:12px;font-size:14px;}
-    .ideo-x{color:var(--accent);font-weight:700;font-size:16px;flex-shrink:0;}
-    .ideo-check{color:#4CAF50;font-weight:700;font-size:16px;flex-shrink:0;}
-    .ideo-pass{color:var(--muted);}
-    .ideo-pass strong{color:var(--ink);font-weight:600;}
-    figure img{transition:transform .5s var(--ease);}
-    figure:hover img{transform:scale(1.01);}
-
-    /* PROCESS FLOW */
-    .process-flow{display:flex;gap:3px;margin-top:48px;overflow-x:auto;}
-    .pf-step{flex:1;min-width:160px;padding:32px 26px;background:var(--bg2);border-radius:3px;position:relative;}
-    .pf-step::after{content:'→';position:absolute;right:-16px;top:32px;font-size:16px;color:var(--muted);z-index:2;}
-    .pf-step:last-child::after{display:none;}
-    .pf-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(26,18,8,.1);line-height:1;margin-bottom:14px;}
-    .pf-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
-    .pf-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
-
-    /* DECISIONS */
-    .decisions{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
-    .decision{display:grid;grid-template-columns:1fr 1fr;border-radius:4px;overflow:hidden;}
-    .dec-l{padding:40px;background:var(--bg2);}
-    .dec-r{padding:40px;background:var(--bg3);}
-    .dec-num{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
-    .dec-q{font-family:var(--f-display);font-size:25px;font-weight:400;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px;}
-    .dec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
-    .dec-why{font-size:14.5px;line-height:1.72;color:var(--muted);}
-    .dec-why strong{color:var(--ink);font-weight:600;}
-
-    /* HAIRLINE FIGURES */
-    .hl-figure{margin-top:48px;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:#08090a;position:relative;z-index:450;}
-    .hl-figure iframe{display:block;width:100%;aspect-ratio:5/4;border:none;}
-    .hl-caption{padding:10px 18px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg2);border-top:1px solid var(--border);}
-    @media(max-width:768px){.hl-figure iframe{aspect-ratio:4/3;}}
-
-    /* SCREENS */
-    .screens-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:48px;}
-    .screen-item{background:var(--bg3);border-radius:4px;overflow:hidden;}
-    .screen-item img{width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;}
-    .screen-cap{padding:20px 24px;background:var(--bg2);}
-    .screen-cap-title{font-size:14px;font-weight:600;margin-bottom:4px;}
-    .screen-cap-desc{font-size:12.5px;color:var(--muted);line-height:1.55;}
-    .screen-placeholder{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-bottom:1px solid var(--border);}
-    .screen-placeholder svg{opacity:.2;}
-    .screen-placeholder p{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
-
-    /* OUTCOMES */
-    .outcomes-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:48px;}
-    .outcome-card-v2{padding:40px 32px;background:rgba(245,240,232,.07);border-radius:4px;}
-    .outcome-tag{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
-    .outcome-before{font-family:var(--f-display);font-size:18px;font-weight:300;color:rgba(245,240,232,.3);text-decoration:line-through;margin-bottom:6px;}
-    .outcome-arrow{font-size:16px;color:var(--accent);margin-bottom:6px;}
-    .outcome-after{font-family:var(--f-display);font-size:clamp(22px,2.8vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.02em;color:var(--bg);margin-bottom:14px;}
-    .outcome-desc{font-size:13px;color:rgba(245,240,232,.45);line-height:1.6;}
-
-    /* REFLECTION */
-    .refl-list{display:flex;flex-direction:column;margin-top:48px;}
-    .refl{padding:28px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:200px 1fr;gap:40px;}
-    .refl:first-child{border-top:1px solid var(--border);}
-    .refl-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px;}
-    .refl-text{font-size:15.5px;line-height:1.8;color:var(--muted);}
-    .refl-text strong{color:var(--ink);font-weight:600;}
-
-    /* NEXT PROJECT */
-    .next-section{padding:96px 56px;background:var(--bg2);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    .next-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
-    .next-title{font-family:var(--f-display);font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.03em;margin-bottom:28px;}
-    .next-title em{font-style:italic;color:var(--accent);}
-    .next-sub{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:32px;}
-    .next-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border:1.5px solid var(--border);border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,gap .25s var(--ease);}
-    .next-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent);gap:16px;}
-    .next-img{border-radius:6px;overflow:hidden;}
-    .next-img img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.85);}
-
-    /* GRAIN */
-    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;}
-
-    /* ════ CS SECTION NAV (reusable drop-in) ════ */
-    #cs-nav{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
-    #cs-nav::before{content:'';position:absolute;right:2px;top:10px;bottom:10px;width:1px;background:var(--border);pointer-events:none;}
-    .cs-nav-item{display:flex;align-items:center;gap:10px;cursor:pointer;padding:5px 0;text-decoration:none;color:inherit;}
-    .cs-nav-label{font-size:9px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s,color .2s;white-space:nowrap;pointer-events:none;}
-    .cs-nav-dot{width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(138,126,110,.38);background:transparent;flex-shrink:0;transition:background .25s,border-color .25s,transform .2s;}
-    .cs-nav-item:hover .cs-nav-label,.cs-nav-item.active .cs-nav-label{opacity:1;transform:translateX(0);}
-    .cs-nav-item:hover .cs-nav-dot{border-color:var(--ink2);}
-    .cs-nav-item.active .cs-nav-dot{background:var(--accent);border-color:var(--accent);transform:scale(1.6);}
-    .cs-nav-item.active .cs-nav-label{color:var(--accent);}
-
-    /* Mobile pill */
-    #cs-nav-pill{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:400;background:rgba(245,240,232,.96);border:1px solid var(--border);border-radius:100px;padding:10px 18px;align-items:center;gap:10px;cursor:pointer;backdrop-filter:blur(24px);box-shadow:0 4px 28px rgba(26,18,8,.10);max-width:calc(100vw - 48px);}
-    #cs-pill-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
-    #cs-pill-icon{font-size:11px;color:var(--muted);flex-shrink:0;line-height:1;}
-
-    /* Mobile drawer */
-    #cs-drawer{position:fixed;inset:0;z-index:600;background:rgba(26,18,8,.42);backdrop-filter:blur(6px);display:none;align-items:flex-end;}
-    #cs-drawer.open{display:flex;}
-    .cs-drawer-panel{background:var(--bg);border-radius:20px 20px 0 0;width:100%;padding:20px 20px 44px;border-top:1px solid var(--border);max-height:85svh;overflow-y:auto;}
-    .cs-drawer-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px;}
-    .cs-drawer-title{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding:0 4px;}
-    .cs-drawer-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s;}
-    .cs-drawer-item:hover{background:var(--bg2);color:var(--ink);}
-    .cs-drawer-item.active{background:rgba(217,79,30,.07);color:var(--accent);font-weight:600;}
-    .cs-drawer-dot{width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(138,126,110,.4);background:transparent;flex-shrink:0;}
-    .cs-drawer-item.active .cs-drawer-dot{background:var(--accent);border-color:var(--accent);}
-
-    @media(max-width:1100px){#cs-nav{display:none;}#cs-nav-pill{display:flex;}}
-
-    /* RESPONSIVE */
-    @media(max-width:960px){
-      nav,.hero,.s,.pullquote,.next-section{padding-left:28px;padding-right:28px;}
-      .hero-meta-grid{grid-template-columns:repeat(3,1fr);}
-      .two-col,.two-col-3-2{grid-template-columns:1fr;gap:48px;}
-      .methods-grid,.screens-grid,.outcomes-row{grid-template-columns:1fr;}
-      .decision{grid-template-columns:1fr;}
-      .refl{grid-template-columns:1fr;gap:8px;}
-      .next-section{grid-template-columns:1fr;}
-      .process-flow{gap:3px;}
-    }
-  </style>
-</head>
-<body>
-
-<div id="cur"></div>
-<div id="curf"></div>
-
-<!-- LOADER -->
-<div id="loader">
-  <span class="loader-word">Loading…</span>
-</div>
-
-<!-- ════ CS SECTION NAV (desktop dots + mobile pill/drawer) ════ -->
-<nav id="cs-nav" aria-label="Case study sections"></nav>
-
-<button id="cs-nav-pill" aria-label="Navigate case study sections">
-  <span id="cs-pill-label">The Brief</span>
-  <span id="cs-pill-icon">&#9776;</span>
-</button>
-
-<div id="cs-drawer" role="dialog" aria-label="Case study navigation">
-  <div class="cs-drawer-panel">
-    <div class="cs-drawer-handle"></div>
-    <div class="cs-drawer-title">Jump to section</div>
-    <!-- Items injected by JS -->
-  </div>
-</div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="/" class="nav-logo">Yuvrajsinh Jadeja</a>
-  <a href="/#work" class="nav-back">All Work</a>
-</nav>
-
-<!-- ═══════════════ HERO ═══════════════ -->
-<section class="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-eyebrow" id="h-eye">Compliance UX &nbsp;·&nbsp; Agentic Regtech</div>
-  <h1 class="hero-h1" id="h-title">
-    Customer<br>
-    <em>Onboarding</em><br>
-    Flow
-  </h1>
-  <div class="hero-meta-grid" id="h-meta">
-    <div class="hm"><div class="hm-l">My Role</div><div class="hm-v">Founding Product Designer</div></div>
-    <div class="hm"><div class="hm-l">Duration</div><div class="hm-v">Dec 2025 – May 2026</div></div>
-    <div class="hm"><div class="hm-l">Platform</div><div class="hm-v">B2B SaaS</div></div>
-    <div class="hm"><div class="hm-l">Team</div><div class="hm-v">1 Designer · 4 Eng · 1 PM</div></div>
-    <div class="hm"><div class="hm-l">Tools</div><div class="hm-v">Figma · Miro</div></div>
-  </div>
-  <div class="hero-cover" id="h-cover">
-   <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/1.png?raw=true" alt="Analyst workbook — customer summary with risk-tiered case queue">
-  </div>
-</section>
-
-<!-- ═══════════════ THE BRIEF ═══════════════ -->
-<section class="s" id="brief" data-cs-section="The Brief">
-  <div class="two-col two-col-3-2">
-    <div>
-      <p class="s-label">The Brief</p>
-      <h2 class="s-h2">From fragmented compliance processes to intelligent operations.</h2>
-      <div class="divider"></div>
-      <p class="s-body">Financial institutions face a growing operational challenge: detecting financial crime is becoming increasingly sophisticated, but investigating risks and resolving cases remains fragmented, manual and resource-intensive.</p>
-      <br>
-      <p class="s-body">Compliance analysts work across disconnected systems to collect evidence, verify entities, perform screening and assess customer risk. This fragmentation creates operational delays, duplicated effort and inconsistent decision-making.</strong></p>
-      <br>
-      <p class="s-body">Adding to this complexity, every financial institution operates under its own compliance policies, making standardised workflows difficult to scale across customers.</p>
-      <br>
-      <p class="s-body">At ComplyStream, our opportunity was to rethink the entire customer onboarding experience — not by introducing another compliance tool, but by creating a unified, policy-driven workspace where AI agents execute operational tasks and analysts retain control over critical decisions.</p>
-      <br>
-      <p class="s-body">As the product designer, I was responsible for translating this complexity into an intuitive, adaptable and scalable product experience.</p>
-      <br>
-    </div>
-    <div>
-      <div class="hl-figure" style="margin-top:0;">
-        <iframe src="/hairline-drawers.html" loading="lazy" title="Interactive figure — seven compliance tools as desk drawers"></iframe>
-        <div class="hl-caption">The analyst's daily stack — hover to explore each tool</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ DISCOVERY ═══════════════ -->
-<section class="s s-alt" id="discovery" data-cs-section="01 · Discovery">
-  <p class="s-label">01 · Discovery</p>
-  <h2 class="s-h2" style="max-width:700px;">Before designing the interface, I needed to understand the work.</h2>
-  <p class="s-body">The challenge was not simply understanding how analysts interacted with the existing platform. It was understanding how compliance decisions were made. I approached discovery through four dimensions: the analyst's mental model, operational dependencies, regulatory requirements and opportunities for automation. The objective was to distinguish tasks that required human judgement from repetitive activities that could be delegated to AI agents — without compromising accountability or trust.</p>
-  <div class="methods-grid">
-    <div class="method-card">
-      <div class="method-num">01</div>
-      <div class="method-title">Contextual Inquiry</div>
-      <div class="method-desc">Shadowed 6 KYC analysts across 3 client organisations over 8 working days. Watched how they navigated the existing tool, what they ignored, where they paused, what made them curse under their breath.</div>
-    </div>
-    <div class="method-card">
-      <div class="method-num">02</div>
-      <div class="method-title">Stakeholder Interviews</div>
-      <div class="method-desc">14 interviews — 8 analysts, 3 compliance managers, 2 team leads, 1 auditor. The auditor interview was the most revealing: I needed to understand what evidence they'd look for if something went wrong.</div>
-    </div>
-    <div class="method-card">
-      <div class="method-num">03</div>
-      <div class="method-title">Workflow Audit</div>
-      <div class="method-desc">Mapped every step of the existing review workflow — from case assignment to final decision — including all the workarounds analysts had invented. Each workaround was a signal of an unmet need.</div>
-    </div>
-    <div class="method-card">
-      <div class="method-num">04</div>
-      <div class="method-title">Regulatory Research</div>
-      <div class="method-desc">Read the relevant FATF guidelines, PML Act requirements, and client-specific compliance policies. Designers who build compliance products without reading the regulation are guessing. I didn't want to guess.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ SYNTHESIS ═══════════════ -->
-<section class="s" id="synthesis" data-cs-section="02 · Synthesis">
-  <p class="s-label">02 · Synthesis</p>
-  <h2 class="s-h2">Five things that changed everything.</h2>
-  <p class="s-body">The research produced 60+ observations. After affinity mapping and two rounds of synthesis, one pattern kept emerging: <strong>every tool in the ecosystem had been built for the regulator — nothing was built for the analyst doing the daily work.</strong> These five insights made that concrete, and each had direct consequences for how analysts and agents should share the work.</p>
-  <div class="insights-list">
-    <div class="insight">
-      <div class="insight-n">01</div>
-      <div>
-        <div class="insight-title">Fragmented information and evidence</div>
-        <div class="insight-body">A unified workspace with shared customer context</div>
-      </div>
-    </div>
-    <div class="insight">
-      <div class="insight-n">02</div>
-      <div>
-        <div class="insight-title">Administrative work overshadowed decision-making</div>
-        <div class="insight-body">Prioritise actions and automate repetitive tasks</div>
-      </div>
-    </div>
-    <div class="insight">
-      <div class="insight-n">03</div>
-      <div>
-        <div class="insight-title">Different compliance policies across clients</div>
-        <div class="insight-body">Configurable, policy-driven workflow architecture</div>
-      </div>
-    </div>
-    <div class="insight">
-      <div class="insight-n">04</div>
-      <div>
-        <div class="insight-title">Retrospective audit documentation</div>
-        <div class="insight-body">Capture evidence and reasoning within the workflow</div>
-      </div>
-    </div>
-    <div class="insight">
-      <div class="insight-n">05</div>
-      <div>
-        <div class="insight-title">Automation introduces new trust risks</div>
-        <div class="insight-body">Transparent agents with human oversight</div>
-      </div>
-    </div>
-  </div>
-  <!-- <div class="hl-figure">
-    <iframe src="/hairline-index.html" loading="lazy" title="Interactive figure — filing cabinet with tabbed dividers"></iframe>
-    <div class="hl-caption">Explore · hover across the dividers</div>
-  </div> -->
-</section>
-
-<!-- ═══════════════ PULL QUOTE ═══════════════ -->
-<div class="pullquote">
-  <blockquote>
-    "After 50 cases you stop seeing the customer. You start seeing a <em>pattern</em>. The tool was making that worse."
-  </blockquote>
-  <cite>— KYC Analyst, observed during shadowing session</cite>
-</div>
-
-<!-- ═══════════════ DEFINE / HMW ═══════════════ -->
-<section class="s s-alt" id="define" data-cs-section="03 · Define">
-  <p class="s-label">03 · Define</p>
-  <h2 class="s-h2">Reframing the problem as opportunity.</h2>
-  <p class="s-body">Once I had the insights, I needed design opportunities — not solutions. These HMW statements became the filter every design decision was tested against throughout the project.</p>
-  <div class="hmw-list">
-    <div class="hmw">
-      <span class="hmw-q">HMW</span>
-      <span class="hmw-text">give analysts a clear view of what needs their attention the moment they start their day — without opening eight different tools?</span>
-    </div>
-    <div class="hmw">
-      <span class="hmw-q">HMW</span>
-      <span class="hmw-text">close the gap between detecting a risk and resolving it — in one workspace instead of across fragmented systems?</span>
-    </div>
-    <div class="hmw">
-      <span class="hmw-q">HMW</span>
-      <span class="hmw-text">let each client's compliance policy define the jobs — so the system adapts to the regulation, not the other way around?</span>
-    </div>
-    <div class="hmw">
-      <span class="hmw-q">HMW</span>
-      <span class="hmw-text">make the audit trail a byproduct of good workflow — evidence by default, not an additional task the analyst writes after the fact?</span>
-    </div>
-    <div class="hmw">
-      <span class="hmw-q">HMW</span>
-      <span class="hmw-text">let AI agents handle the repetitive compliance jobs while the analyst always sees what the agent did — and stays in control of the decision?</span>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ IDEATION (collapsed to transition) ═══════════════ -->
-<section class="s" id="ideation" data-cs-section="04 · Ideation">
-  <p class="s-label">04 · From opportunity to structure</p>
-  <p class="s-body" style="max-width:640px;">Each HMW became a focused ideation anchor. I tested lo-fi prototypes with 4 analysts across 45-minute sessions — watching for hesitation as much as feedback. Two concepts were set aside early. Three became the foundation of the redesign.</p>
-  <div class="ideation-list" style="margin-top:28px;">
-    <div class="ideo-row"><span class="ideo-x">×</span> <span class="ideo-pass">Separate dashboards per compliance stage — fragmented the analyst's view further</span></div>
-    <div class="ideo-row"><span class="ideo-x">×</span> <span class="ideo-pass">Fully autonomous agent decisions — removed analyst oversight and broke the trust model</span></div>
-    <div class="ideo-row"><span class="ideo-check">✓</span> <span class="ideo-pass"><strong>Policy-driven job generation (workbook adapts to each client's regulatory requirements)</strong></span></div>
-    <div class="ideo-row"><span class="ideo-check">✓</span> <span class="ideo-pass"><strong>Unified context graph (all entities, signals and history linked in one workspace)</strong></span></div>
-    <div class="ideo-row"><span class="ideo-check">✓</span> <span class="ideo-pass"><strong>Inline decision annotation with agent transparency (every agent action visible, reasoning captured mid-flow)</strong></span></div>
-  </div>
-</section>
-
-<!-- ═══════════════ PROCESS FLOW ═══════════════ -->
-<section class="s s-alt" id="design-flow" data-cs-section="04b · Design Flow">
-  <p class="s-label">04b · Design Flow</p>
-  <h2 class="s-h2">The redesigned workflow: agents run, analysts decide.</h2>
-  <p class="s-body" style="max-width:600px;">The new workflow reduced the number of decision points per case from 7 to 4, without removing any compliance-required checks. Fewer steps, same regulatory rigour.</p>
-  <div class="process-flow">
-    <div class="pf-step">
-      <div class="pf-n">01</div>
-      <div class="pf-title">Day View</div>
-      <div class="pf-desc">Analysts start their day with a clear view of what jobs need attention — cases surfaced by risk tier, high-risk first. No more opening eight tabs to figure out where to begin.</div>
-    </div>
-    <div class="pf-step">
-      <div class="pf-n">02</div>
-      <div class="pf-title">Agents Run</div>
-      <div class="pf-desc">Each client's policy document generates the jobs — e.g. Document Collection &amp; Validation, Director &amp; UBO Verification, Entity Screening, Risk Analysis. AI agents run each job with full transparency: live status, every action logged. Decisions always stay with the analyst.</div>
-    </div>
-    <div class="pf-step">
-      <div class="pf-n">03</div>
-      <div class="pf-title">Review + Annotate</div>
-      <div class="pf-desc">Agent findings sit next to the evidence. Inline annotation tied to each section; reasoning captured as the analyst reviews — not after. Completeness indicator live.</div>
-    </div>
-    <div class="pf-step">
-      <div class="pf-n">04</div>
-      <div class="pf-title">Decision</div>
-      <div class="pf-desc">Approve, reject, or escalate — with a required reason code. Soft warning if data completeness is below threshold. A signal, not a blocker.</div>
-    </div>
-  </div>
-  <!--<div class="hl-figure">
-    <iframe src="/hairline-locks.html" loading="lazy" title="Interactive figure — canal locks stepping down"></iframe>
-    <div class="hl-caption">Explore · hover across the locks</div>
-  </div>-->
-</section>
-
-<!-- ═══════════════ KEY DECISIONS ═══════════════ -->
-<section class="s" id="decisions" data-cs-section="05 · Design Decisions">
-  <p class="s-label">05 · Design Decisions</p>
-  <h2 class="s-h2">Four decisions that defined the product.</h2>
-  <p class="s-body">Every design has a hundred small decisions. These four had the most argument, the most testing, and the most impact.</p>
-  <div class="decisions">
-    <div class="decision">
-      <div class="dec-l">
-        <div class="dec-num">Decision 01</div>
-        <div class="dec-q">Unify the context, not the complexity.</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">The existing workflow spread compliance work across seven disconnected tools — each built for a different stage. Integrating them into a single view was technically possible but risked information overload. <strong>The question wasn't whether to unify — it was how much to show at once.</strong></div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
-        <div class="dec-why">The workbook became the single workspace — all entities, signals and history linked in one context graph. But instead of showing everything at once, each job surfaces its own findings progressively. The analyst sees what matters for the job in front of them, with the full picture one click deeper.</div>
-      </div>
-    </div>
-    <div class="decision">
-      <div class="dec-l">
-        <div class="dec-num">Decision 02</div>
-        <div class="dec-q">Policy-driven jobs, not a fixed workflow</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">Engineering wanted a standard set of steps every case would follow. But each client's regulatory policy defined different CDD and EDD methods — different onboarding steps, different risk scoring fundamentals. <strong>A one-size-fits-all workflow couldn't serve three clients, let alone thirty.</strong></div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
-        <div class="dec-why">The workbook generates its jobs from each client's policy document. The number and type of jobs vary — Document Collection, UBO Verification, Entity Screening, Risk Analysis are examples, not a fixed list. This made the system adaptable without requiring a redesign for every new client.</div>
-      </div>
-    </div>
-    <div class="decision">
-      <div class="dec-l">
-        <div class="dec-num">Decision 03</div>
-        <div class="dec-q">Agents run, analysts decide</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">There was pressure to let agents make decisions autonomously — flag, clear, escalate — to maximise throughput. But the more reliable the agent looks, the less the analyst questions it. <strong>Full autonomy would have removed the human judgement that makes compliance decisions defensible.</strong></div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
-        <div class="dec-why">Agents run the jobs — collecting documents, verifying identities, screening entities — but every decision stays with the analyst. The agent's work is fully transparent: live status, every action logged, findings presented alongside evidence. The analyst can stop an agent, add their own notes, and always sees what was automated versus what requires their judgement.</div>
-      </div>
-    </div>
-    <div class="decision">
-      <div class="dec-l">
-        <div class="dec-num">Decision 04</div>
-        <div class="dec-q">Evidence by default, not quarterly scramble</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">The existing system required analysts to write a review summary after each case. It was done badly or not at all — and come audit season, teams scrambled to reconstruct evidence. <strong>The audit trail had to exist. It just couldn't feel like admin.</strong></div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
-        <div class="dec-why">Every annotation made during review — each flag, each comment, each reason code — and each action an agent took is automatically compiled into the audit log. A clear line between what the agent did and what the human decided. By the time the analyst submits, the trail is already written. Evidence by default, not evidence by effort.</div>
-      </div>
-    </div>
-  </div>
-  <!--<div class="hl-figure">
-    <iframe src="/hairline-dials.html" loading="lazy" title="Interactive figure — instrument dials on a panel"></iframe>
-    <div class="hl-caption">Explore · hover across the dials</div>
-  </div>-->
-</section>
-
-<!-- ═══════════════ FINAL DESIGN ═══════════════ -->
-<section class="s s-alt" id="the-design" data-cs-section="06 · The Design">
-  <p class="s-label">06 · The Design</p>
-  <h2 class="s-h2">What shipped.</h2>
-  <p class="s-body">The redesigned platform shipped in phases — the triage view and split-pane layout first, followed by the context sidebar and decision annotation in the second release. Throughout, the agents' work is visible rather than hidden: the analyst always knows what is running, what it found and what it still needs.</p>
-  <div class="screens-grid">
-    <div class="screen-item">
-      <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/1.png?raw=true" alt="Overview — customer summary and risk-tiered queue">
-      <div class="screen-cap">
-        <div class="screen-cap-title">Overview — Customer Summary</div>
-        <div class="screen-cap-desc">Risk-tiered case queue. Colour, typography weight, and positioning all signal priority. No numerical scores visible at the list level.</div>
-      </div>
-    </div>
-    <div class="screen-item">
-      <div class="screen-placeholder">
-        <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/2.png?raw=true" alt="Agent running state">
-      </div>
-      <div class="screen-cap">
-        <div class="screen-cap-title">Agent - Running State</div>
-        <div class="screen-cap-desc">The AI agent is collecting documents with preloaded configurations. Status stays visible while the analyst works on other parts of the case.</div>
-      </div>
-    </div>
-    <div class="screen-item">
-      <div class="screen-placeholder">
-        <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/3.png?raw=true" alt="Screening results">
-      </div>
-      <div class="screen-cap">
-        <div class="screen-cap-title">Screening Results</div>
-        <div class="screen-cap-desc">Results from third-party screening tools are pulled into the workbook and summarised in one place — no separate tab to open.</div>
-      </div>
-    </div>
-    <div class="screen-item">
-      <div class="screen-placeholder">
-        <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/Workbook_flow.gif?raw=true" alt="Workbook prototype walkthrough">
-      </div>
-      <div class="screen-cap">
-        <div class="screen-cap-title">Workbook walkthrough</div>
-        <div class="screen-cap-desc">Inline annotations captured mid-review. Completeness indicator visible before submission. Soft warning triggers if reasoning is absent.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ OUTCOMES ═══════════════ -->
-<section class="s s-dark" id="outcomes" data-cs-section="07 · Outcomes">
-  <p class="s-label s-label-inv">07 · Outcomes</p>
-  <h2 class="s-h2 s-h2-inv" style="max-width:680px;">Faster. Unified. <em>Always audit-ready.</em></h2>
-  <p class="s-body s-body-inv" style="margin-bottom:48px;">Three outcomes every FinCrime team needs. Measured results from day one.</p>
-  <div class="outcomes-row">
-    <div class="outcome-card-v2">
-      <div class="outcome-tag">Faster Decisions</div>
-      <div class="outcome-before">Days per case</div>
-      <div class="outcome-arrow">↓</div>
-      <div class="outcome-after">Minutes per case</div>
-      <div class="outcome-desc">Agents handle the routine. Analysts handle the exceptions.</div>
-    </div>
-    <div class="outcome-card-v2">
-      <div class="outcome-tag">Unified Context</div>
-      <div class="outcome-before">Tools in silos</div>
-      <div class="outcome-arrow">↓</div>
-      <div class="outcome-after">One context graph</div>
-      <div class="outcome-desc">All entities and signals linked across the system.</div>
-    </div>
-    <div class="outcome-card-v2">
-      <div class="outcome-tag">Always Audit-Ready</div>
-      <div class="outcome-before">Quarterly scramble</div>
-      <div class="outcome-arrow">↓</div>
-      <div class="outcome-after">Evidence by default</div>
-      <div class="outcome-desc">Continuous trail. Every decision documented automatically.</div>
-    </div>
-  </div>
-  <p class="s-body s-body-inv" style="margin-top:48px;">The compliance manager called it <strong>"the first time we walked into an audit feeling confident instead of nervous."</strong></p>
-</section>
-
-<!-- ═══════════════ REFLECTION ═══════════════ -->
-<section class="s" id="reflection" data-cs-section="08 · Reflection">
-  <p class="s-label">08 · Reflection</p>
-  <h2 class="s-h2">What I learned. What I'd do differently.</h2>
-  <div class="refl-list">
-    <div class="refl">
-      <div class="refl-label">What worked</div>
-      <div class="refl-text">The decision to frame the audit trail as a workflow output rather than a task was the single most impactful design move on the project. It closed the gap between detection and resolution — the operational gap the whole platform was built to eliminate. <strong>Automate the labour, never the accountability.</strong> That principle shaped every agent-human boundary in the product.</div>
-    </div>
-    <div class="refl">
-      <div class="refl-label">What I'd do differently</div>
-      <div class="refl-text">I would involve the compliance auditor earlier — ideally in the research phase. I only interviewed one auditor, late in discovery. Their perspective on what "good evidence" looks like would have shaped some decisions I made by assumption rather than research.</div>
-    </div>
-    <div class="refl">
-      <div class="refl-label">The uncomfortable truth</div>
-      <div class="refl-text"><strong>The biggest design challenge was not the interface.</strong> It was analyst fatigue — a structural, organisational problem that no UI can fix. The redesign improved the tool. It didn't solve the problem of asking people to make high-stakes decisions 60+ times a day. I made that observation in my handoff documentation.</div>
-    </div>
-    <div class="refl">
-      <div class="refl-label">Domain lesson</div>
-      <div class="refl-text">In regulated industries, <strong>design is evidence</strong>. Every default, every warning, every confirmation becomes part of the compliance record. The existing tools had been built for the auditor reviewing afterwards — not for the analyst doing the work. When an AI agent contributes to a decision, the interface has to make clear what the agent did and what a person decided. That distinction is not a feature — it's the entire trust model.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ NEXT PROJECT ═══════════════ -->
-<div class="next-section" id="next-project" data-cs-section="Next Project">
-  <div>
-    <p class="next-label">Next Project</p>
-    <h2 class="next-title"><em>Nishaba</em> Dynamis</h2>
-    <p class="next-sub">Brand identity for a homeopathy practitioner — built on the philosophy of the practice itself. Naming, mark, palette, type, and full visual language.</p>
-    <a href="/case-study/nishaba-dynamis" class="next-btn">View Case Study →</a>
-  </div>
-  <div class="next-img">
-    <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/N1.png?raw=true" alt="Nishaba Dynamis">
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<div id="workbench"><div id="tools" aria-label="Task views" style="scroll-margin-top:12px"></div><div id="stage" aria-live="polite"></div></div>
+<p class="ribbon">The analyst had to connect each result to the right person, then update the tracker by hand. I designed the Notebook around the customer so the evidence and the work still outstanding could sit together.</p><small>Fictional example · The checks depend on the institution’s policy.</small></div>
 <script>
-gsap.registerPlugin(ScrollTrigger);
-
-/* ── CURSOR ── */
-const cur = document.getElementById('cur'), curf = document.getElementById('curf');
-let mx=0,my=0,fx=0,fy=0;
-document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
-(function loop(){ fx+=(mx-fx)*.11; fy+=(my-fy)*.11; curf.style.left=fx+'px'; curf.style.top=fy+'px'; requestAnimationFrame(loop); })();
-document.querySelectorAll('a,button').forEach(el => {
-  el.addEventListener('mouseenter', () => cur.classList.add('big'));
-  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
-});
-
-/* ── LOADER ── */
-window.addEventListener('load', () => {
-  const loader = document.getElementById('loader');
-  setTimeout(() => {
-    loader.classList.add('out');
-    setTimeout(() => loader.remove(), 700);
-
-    /* HERO ENTRANCE */
-    gsap.from('#h-eye', { y:30, opacity:0, duration:.9, ease:'expo.out', delay:.1 });
-    gsap.from('#h-title', { y:50, opacity:0, duration:1.1, ease:'expo.out', delay:.2 });
-    gsap.from('#h-meta', { y:30, opacity:0, duration:.9, ease:'expo.out', delay:.45 });
-    gsap.from('#h-cover', { y:40, opacity:0, duration:1, ease:'expo.out', delay:.6 });
-  }, 600);
-});
-
-/* ── NAV SCROLL ── */
-const nav = document.getElementById('nav');
-ScrollTrigger.create({
-  start: 80,
-  onEnter: () => nav.classList.add('scrolled'),
-  onLeaveBack: () => nav.classList.remove('scrolled')
-});
-
-/* ── SCROLL REVEALS ── */
-const revealItems = gsap.utils.toArray('.s-label, .s-h2, .s-body, .divider, .pullquote blockquote, .pullquote cite, .next-label, .next-title, .next-sub, .next-btn, .next-img, .signals-card, .pf-step');
-revealItems.forEach(el => {
-  gsap.from(el, {
-    y: 28, opacity: 0, duration: .85, ease: 'expo.out',
-    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
-  });
-});
-
-/* ── STAGGER: METHOD CARDS ── */
-gsap.utils.toArray('.methods-grid').forEach(grid => {
-  gsap.from(grid.querySelectorAll('.method-card'), {
-    y: 36, opacity: 0, duration: .8, stagger: .1, ease: 'expo.out',
-    scrollTrigger: { trigger: grid, start: 'top 85%' }
-  });
-});
-
-/* ── STAGGER: INSIGHT CARDS ── */
-gsap.utils.toArray('.insights-list').forEach(list => {
-  gsap.from(list.querySelectorAll('.insight'), {
-    y: 30, opacity: 0, duration: .75, stagger: .1, ease: 'expo.out',
-    scrollTrigger: { trigger: list, start: 'top 85%' }
-  });
-});
-
-/* ── STAGGER: HMW ── */
-gsap.utils.toArray('.hmw-list').forEach(list => {
-  gsap.from(list.querySelectorAll('.hmw'), {
-    y: 24, opacity: 0, duration: .7, stagger: .09, ease: 'expo.out',
-    scrollTrigger: { trigger: list, start: 'top 85%' }
-  });
-});
-
-/* ── STAGGER: DECISIONS ── */
-gsap.utils.toArray('.decisions').forEach(el => {
-  gsap.from(el.querySelectorAll('.decision'), {
-    y: 32, opacity: 0, duration: .8, stagger: .12, ease: 'expo.out',
-    scrollTrigger: { trigger: el, start: 'top 85%' }
-  });
-});
-
-/* ── STAGGER: SCREENS ── */
-gsap.utils.toArray('.screens-grid').forEach(grid => {
-  gsap.from(grid.querySelectorAll('.screen-item'), {
-    y: 36, opacity: 0, duration: .8, stagger: .1, ease: 'expo.out',
-    scrollTrigger: { trigger: grid, start: 'top 85%' }
-  });
-});
-
-/* ── OUTCOME CARDS ANIMATION ── */
-gsap.utils.toArray('.outcomes-row').forEach(row => {
-  gsap.from(row.querySelectorAll('.outcome-card-v2'), {
-    y: 40, opacity: 0, scale: .96, duration: .9, stagger: .12, ease: 'expo.out',
-    scrollTrigger: { trigger: row, start: 'top 80%' }
-  });
-});
-
-/* ── REFLECTION ── */
-gsap.utils.toArray('.refl-list').forEach(list => {
-  gsap.from(list.querySelectorAll('.refl'), {
-    y: 24, opacity: 0, duration: .75, stagger: .1, ease: 'expo.out',
-    scrollTrigger: { trigger: list, start: 'top 85%' }
-  });
-});
-
-/* ════ CS SECTION NAV — reusable scrollspy component ════
- * Drop-in: add id + data-cs-section="Label" to any section element.
- * Builds desktop dot-nav (#cs-nav) + mobile pill (#cs-nav-pill) + drawer (#cs-drawer) automatically.
- */
-(function(){
-  const sections = Array.from(document.querySelectorAll('[data-cs-section]'));
-  if (!sections.length) return;
-
-  const nav = document.getElementById('cs-nav');
-  const pill = document.getElementById('cs-nav-pill');
-  const pillLabel = document.getElementById('cs-pill-label');
-  const drawer = document.getElementById('cs-drawer');
-  const drawerPanel = drawer.querySelector('.cs-drawer-panel');
-
-  /* Build desktop nav items */
-  sections.forEach(sec => {
-    const label = sec.dataset.csSection;
-    const item = document.createElement('a');
-    item.className = 'cs-nav-item';
-    item.href = '#' + sec.id;
-    item.innerHTML = '<span class="cs-nav-label">' + label + '</span><span class="cs-nav-dot"></span>';
-    item.addEventListener('click', e => {
-      e.preventDefault();
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    nav.appendChild(item);
-  });
-
-  /* Build mobile drawer items */
-  sections.forEach((sec, i) => {
-    const label = sec.dataset.csSection;
-    const item = document.createElement('div');
-    item.className = 'cs-drawer-item';
-    item.dataset.idx = i;
-    item.innerHTML = '<span class="cs-drawer-dot"></span>' + label;
-    item.addEventListener('click', () => {
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      closeDrawer();
-    });
-    drawerPanel.appendChild(item);
-  });
-
-  /* Pill open/close */
-  pill.addEventListener('click', () => drawer.classList.add('open'));
-  drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
-  function closeDrawer() { drawer.classList.remove('open'); }
-
-  /* Scrollspy via IntersectionObserver */
-  const navItems = Array.from(nav.querySelectorAll('.cs-nav-item'));
-  const drawerItems = Array.from(drawerPanel.querySelectorAll('.cs-drawer-item'));
-  let currentIdx = 0;
-
-  function setActive(idx) {
-    if (idx === currentIdx && navItems[idx] && navItems[idx].classList.contains('active')) return;
-    currentIdx = idx;
-    navItems.forEach((el, i) => el.classList.toggle('active', i === idx));
-    drawerItems.forEach((el, i) => el.classList.toggle('active', i === idx));
-    if (sections[idx]) pillLabel.textContent = sections[idx].dataset.csSection;
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = sections.indexOf(entry.target);
-        if (idx !== -1) setActive(idx);
-      }
-    });
-  }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-
-  sections.forEach(sec => observer.observe(sec));
-  setActive(0);
-})();
+function tone(s){
+if(/^(Stopped|Blocked|Confirmed match|High risk|Failed)$/.test(s))return 'tone-stop'
+if(/^(Review|Needs review|Pending|Likely match|4 alerts|Awaiting sign-off|Assessment pending|1 open finding|1 owner flagged)/.test(s))return 'tone-check'
+if(/^(Verified|Identity verified|3 identified|Complete|Cleared|Received|Passed|Ownership mapped|Note recorded|Active)/.test(s))return 'tone-ok'
+if(/^(Collecting|Ready|New case|Application received|Available|2 requested|3 beneficial)/.test(s))return 'tone-live'
+return 'tone-idle'}
+function revealTab(b){let rail=b.parentElement;if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=Math.max(0,Array.from(rail.children).indexOf(b)-1)*rail.clientWidth/3}
+const item=(a,b,c='')=>'<div class="tile '+tone(c)+'"><span class="avatar">'+a+'</span><b>'+b+'</b>'+(c?'<em class="'+(/Review|Pending/.test(c)?'warn':'')+'">'+c+'</em>':'')+'</div>';
+const tasks=[
+['Tracker','Manual entry','Start with the customer record.','The spreadsheet lists three owners. The last row still says pending, even though screening has finished in another system.','Who updated this row last?','Northstar Ltd / Owners','<table><tr><th></th><th>A · Owner</th><th>B · Share</th><th>C · Screening</th></tr><tr><td>1</td><td>R. Shah</td><td>45%</td><td>Cleared</td></tr><tr><td>2</td><td>E. Chen</td><td>30%</td><td>Cleared</td></tr><tr><td>3</td><td>J. Reed</td><td>25%</td><td>Pending</td></tr></table>'],
+['Inbox','Documents','Find the ownership document.','The customer sent a revised ownership statement by email. You need the latest attachment to check the name behind those initials.','Which thread has the latest copy?','Inbox / 3 messages','<div class="mail"><b>Re: Northstar onboarding</b><small>Operations · Northstar Ltd</small><br>We’ve attached the revised statement for all three owners.'+item('↳','Ownership_v2.pdf','PDF')+'</div>'],
+['Registry','Company details','Check the registered business.','Compare the company record with the documents in your inbox. The registered name and number tell you which business the evidence belongs to.','Back to the sheet to compare.','Company register',item('N','Northstar Ltd','Active')+item('#','Company no. 00001234')+item('↳','Filing history','Available')],
+['Identity','Verification','Check who supplied the ID.','The identity report gives you Jamie Reed’s full name. You still need to compare it with the screening result.','ID verified. Same person?','Identity report / Owner 03',item('JR','Jamie Reed','Verified')+item('✓','Identity document','Passed')+item('✓','Face comparison','Passed')],
+['Screening','Potential hits','Separate a hit from a decision.','Two owners cleared. Jamie Reed returned four alerts. To investigate the potential match, you need the identity evidence from the other window.','Where’s that ID report again?','Screening / 3 owners',item('RS','R. Shah','Cleared')+item('EC','E. Chen','Cleared')+item('JR','Jamie Reed','Review · 4 alerts')],
+['Wallet','Exposure','Bring another report into the case.','For the digital asset example, the policy also calls for wallet screening. The report sits separately from the ownership evidence.','Another report to bring back.','Wallet / 0x72…3A81','<svg class="chart" viewBox="0 0 290 90" aria-label="Illustrative address connections"><path d="M20 20L145 46 250 12M34 76L145 46 269 68M145 46L112 10" stroke="#a49fec" fill="none"/>'+[[20,20],[250,12],[34,76],[269,68],[112,10],[145,46]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(x==145?14:6)+'" fill="'+(x==145?'#5043dc':'#a5a2ef')+'"/>').join('')+'</svg>'+item('↳','Wallet report','Available')]];
+let task=4;
+function mock(t){return '<div class="mock"><div class="cap">'+t[5]+'</div>'+t[6]+'</div>'}
+function note(t){return '<div class="scribble">'+t[4]+'<svg width="42" height="25" viewBox="0 0 42 25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 19Q25 26 38 4M28 6L39 3 38 14"/></svg></div>'}
+function displayTasks(){const tools=document.querySelector("#tools"),stage=document.querySelector("#stage");function select(n){task=n;let t=tasks[n];[...tools.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===Math.min(n,5)));revealTab(tools.children[n]);stage.innerHTML='<div><h3>'+t[2]+'</h3><p>'+t[3]+'</p>'+note(t)+'</div>'+mock(t)}
+tools.innerHTML=tasks.map(t=>'<button>'+t[0]+'<small>'+t[1]+'</small></button>').join('');[...tools.children].forEach((b,i)=>b.onclick=()=>select(i));select(task)}
+displayTasks()
 </script>
-</body>
-</html>
+<style>
+header nav{max-width:100%;gap:clamp(10px,1.5vw,24px);overflow:auto;white-space:nowrap;padding:5px 0}header{font-size:13px}.chapter{max-width:1170px;margin:auto}.stats,.results{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;border-top:1px solid #d9dded;margin-top:32px}.stats div,.results div{padding:26px 0}.stats b{display:block;font:600 46px 'Space Grotesk';letter-spacing:-.05em;color:#463adb}.stats span,.results p,.decision p,.closing p{color:#52556d;line-height:1.7}.decision{display:grid;grid-template-columns:1fr 1.35fr;align-items:baseline;gap:7%;border-top:1px solid #dadcec;padding:25px 0}.decision h3,.results h3{font-size:23px;margin:0;letter-spacing:-.035em}.decision p{margin:0}.decision b{color:#4036b9}.demo{background:#171932;border-radius:22px;padding:4%;color:#fff;display:grid;grid-template-columns:31% 1fr;gap:5%;align-items:center}.demo button{font-size:15px}.steps button{display:block;text-align:left;width:100%;border-bottom:1px solid #414360;color:#c5c7dc;padding:18px 10px}.steps button[aria-pressed=true]{color:white;box-shadow:inset 3px 0 #a8a3ff;background:#282b50}.steps small{color:#bdbfda}.surface{background:#fafaff;border-radius:14px;padding:5%;color:#21213e;min-width:0}.surface h3{font-size:24px;margin:10px 0}.surface p{font-size:14px;color:#52556d;line-height:1.6}.surface .tile{font-size:13px}.surface textarea{font:14px Inter;width:100%;border:1px solid #ccd0e9;padding:12px;border-radius:8px;resize:vertical;margin:12px 0}.surface .primary{padding:12px 15px}.surface .bottom{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.surface .bottom button{font-size:14px}.surface output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#efefff;border-radius:8px;font-size:14px}.closing{background:#ededff;padding:5%;border-radius:18px;margin:24px 0 64px}.closing p{max-width:740px}.closing h2{font:600 clamp(28px,3vw,44px) 'Space Grotesk';letter-spacing:-.05em;margin:15px 0}.surface .ink{display:block;margin-top:16px}.hint{display:none}
+@media(max-width:1120px){header b{display:none}}@media(max-width:980px){header b{display:block}header nav{gap:18px}.demo{grid-template-columns:1fr;gap:18px}.steps{display:flex;flex-wrap:wrap}.steps button{width:auto;padding:12px;font-size:13px}.steps small{display:none}.stats,.results,.decision{grid-template-columns:1fr;gap:10px}.stats div{display:flex;gap:20px;align-items:center;padding:8px 0}.stats b{min-width:80px;font-size:36px}.results div{padding:12px 0}.closing{padding:28px 20px}.surface .tile{flex-wrap:wrap}.surface .bottom{gap:6px}.surface .bottom button{font-size:13px}.chapter h2{overflow-wrap:anywhere}}
+</style>
+<div class="chapter" id="discovery"><div class="small">Discovery</div><h2>What happens between <i>the checks?</i></h2><p class="lead">I followed cases from assignment to a final decision. Each time an analyst paused to find a document or copied a result into another tool, I mapped what they needed to know at that moment.</p>
+<div class="stats"><div><b>6</b><span>KYC analysts shadowed across three organisations over eight working days</span></div><div><b>14</b><span>Interviews with eight analysts, three managers, two team leads and an auditor</span></div><div><b>60+</b><span>Observations grouped into themes across two rounds of synthesis</span></div></div>
+<p class="ink">Where did that decision come from?</p><p class="ribbon">The auditor’s perspective changed how I thought about documentation. The evidence was often right there when the analyst made a call. Asking them to reconstruct it later created another task and left room for gaps.</p></div>
+<div class="chapter" id="decisions"><div class="small">Design decisions</div><h2>What should stay <i>in view?</i></h2><p class="lead">I wanted analysts to keep their place in a case while moving between tasks. Four decisions shaped the Notebook.</p>
+<div class="decision"><div><h3>Keep the customer in view</h3><p>Putting every result on one screen made it harder to spot exceptions. I kept the customer summary visible and let analysts <b>open the evidence for one job</b> at a time.</p></div><div class="mini13" aria-hidden="true"><strong>Northstar Ltd</strong><span>Business onboarding</span><em>Ownership · 3 identified</em></div></div>
+<div class="decision"><div><h3>Let policy define the jobs</h3><p>A fixed checklist was simpler to build, but each institution had different requirements. I gave administrators control over <b>which jobs appear</b> while keeping the layout familiar for analysts.</p></div><div class="mini13" aria-hidden="true"><strong>Onboarding policy</strong><span>✓ Registration &nbsp; ✓ Ownership</span><em>+ Wallet screening</em></div></div>
+<div class="decision"><div><h3>Show work in progress</h3><p>An analyst waiting for documents needs to know whether a request is underway. I made <b>the current activity and stop control</b> visible so they could intervene or continue elsewhere.</p></div><div class="mini13" aria-hidden="true"><strong>Collecting documents</strong><span>Request sent · Awaiting reply</span><em>■ &nbsp; Stop request</em></div></div>
+<div class="decision"><div><h3>Capture the reasoning in place</h3><p>I put notes beside the evidence. The audit trail separates <b>what the system did</b> from what the analyst recorded, so a reviewer can retrace the work.</p></div><div class="mini13" aria-hidden="true"><strong>Screening review</strong><span>Birth year missing from record</span><em>Review note saved ✓</em></div></div></div>
+<div class="chapter" id="policy"><div class="small">Designing for administrators</div><h2>Who decides <i>what gets checked?</i></h2><p class="lead">Each institution sets its own policy. Administrators can configure Notebook jobs directly or upload a policy and review the jobs AI suggests. Only approved suggestions become part of the workflow.</p>
+<div class="switch" id="policies"></div><div class="split"><div><div class="paper"><small>ILLUSTRATIVE POLICY &nbsp; / &nbsp; BUSINESS ONBOARDING</small><strong id="paperTitle"></strong>Collect registration documents, establish ownership and screen the business and its owners. <mark id="clause"></mark> Record the customer risk assessment.</div><div class="ink">Try approving the suggestions</div><p class="caption">Both examples are fictional. Switch policies to see which job changes for the same customer.</p></div><div class="board" aria-live="polite" id="jobsDemo"></div></div></div>
+<style>
+#notebook,#evidence{--blue:#463adb;--mut:#626983;--edge:#e3e4f1;--mint:#117258}
+.folio{padding:5% 6%;background:radial-gradient(#8474c332 .8px,transparent 1px) 0 0/16px 16px,linear-gradient(135deg,#eeecfc,#e0e5fc);border-radius:22px}
+#uses{display:flex;gap:4px;flex-wrap:wrap;padding:0 8px;position:relative;z-index:2}
+#uses button{flex:1;border-radius:12px 12px 0 0;background:#cdcfeb;color:#464c72;padding:14px 5px;font-size:14px;border:1px solid #bfc3e3;border-bottom:0}
+#uses button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:inset 0 3px var(--blue);transform:translateY(1px)}
+#view{position:relative;isolation:isolate}
+#view:before,#view:after{content:"";position:absolute;inset:7% -1% -2%;border-radius:18px;background:#b9b8e3;transform:rotate(-1.3deg);z-index:-2;box-shadow:0 12px 30px #302c7021}
+#view:after{background:#ececfe;transform:rotate(1deg);inset:6% -.7% -1%;z-index:-1}
+.leaf,.work{background:white;border:0;border-radius:0;box-shadow:none;overflow:hidden;font-size:14px}
+.row5,.jobbar,.control5,.person5,.brand5{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.jobbar{padding:22px 4%;border-bottom:1px solid var(--edge);flex-wrap:wrap}.brand5{justify-content:start;font:600 18px 'Space Grotesk'}.brand5 u{display:grid;place-items:center;background:linear-gradient(135deg,#756bff,#3925c5);color:white;width:38px;height:38px;border-radius:11px;text-decoration:none;font-size:26px}
+.grid5{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;padding:4%}.grid5>*{min-width:0}
+.visual5{background:#f5f6fe;border:1px solid var(--edge);border-radius:12px;padding:22px;min-width:0}.visual5 svg{width:100%;display:block}
+.flag5{background:#fff1d8;color:#8c5008;font:600 12px Inter;border-radius:20px;padding:6px 11px}.job5 h3,#screen5 h3{font:600 25px/1.15 'Space Grotesk';letter-spacing:-.035em;margin:12px 0}.job5 p,#screen5 p,.foot5{color:var(--mut);line-height:1.6}.job5 progress{width:100%;accent-color:var(--blue);height:10px;margin:9px 0 16px}.job5 small{line-height:1.6}.foot5{border-top:1px solid var(--edge);padding:15px 4%;font-size:13px}
+.docs5{display:flex;justify-content:center;padding:14px 0 22px}.doc5{background:white;width:44%;padding:6%;border:1px solid #dddeef;box-shadow:0 6px 14px #27235915;transform:rotate(-6deg);border-radius:5px;font:600 12px 'Space Grotesk'}.doc5+div{transform:rotate(6deg);margin-left:-3%}.doc5 i{display:block;height:4px;margin:8px 0;background:#dedff1}.doc5 i:nth-child(3){width:63%;background:#bbb5fa}.doc5 u{color:var(--mint);text-decoration:none}
+.person5{background:white;border:1px solid var(--edge);padding:12px 10px;border-radius:9px;margin:6px 0;gap:8px;font-size:13px}.person5 b{flex:1}.good5{color:var(--mint)}.person5 small{margin:0}.node5{text-align:center;padding:12px;background:white;border-radius:8px;border:1px solid var(--edge);font-weight:600;font-size:13px}
+.children5{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.children5 .node5{padding:12px 3px}.children5 small{margin:6px 0}.children5 b{display:block}.tree5{max-height:50px}
+.stage5{background:radial-gradient(ellipse at 80% 0,#454085,transparent 65%),#17182f;padding:4%;border-radius:22px;color:white}
+.rail5{display:flex;gap:7px;margin-bottom:24px}.rail5 button{flex:1;color:#d7d8f3;text-align:left;border-top:2px solid #ffffff36;font-size:14px}.rail5 button[aria-pressed=true]{color:white;border-color:#ada8ff}.rail5 button:hover{color:#fff}.rail5 small{color:#b8b5ee;font-size:11px;margin-bottom:6px}
+.work{color:#181b37}.work .jobbar{background:#fafaff}.inside5{display:grid;grid-template-columns:26% 1fr}.side5{background:#fafaff;padding:24px;border-right:1px solid var(--edge)}.side5 b{display:block;margin:5px 0 24px}.side5 small{line-height:1.5}.side5 .ink{display:block;transform:rotate(-3deg);margin-top:32px;font-size:21px}.side5 svg{width:65px;margin-left:40%}
+#screen5{padding:5%;min-width:0}.control5{margin-top:24px;flex-wrap:wrap}.control5 .primary{white-space:normal;padding:13px 18px}.scale5{display:grid;grid-template-columns:1fr 1fr;gap:4%}.scale5 button{background:#fff;border:1px solid var(--edge);border-radius:9px;padding:12px;font-size:14px}.scale5 button[aria-pressed=true]{background:#eeedff;border-color:#7771e6}.scale5 button:hover{border-color:var(--blue)}
+#note5{width:100%;padding:14px;resize:vertical;border:1px solid #b9bce0;border-radius:8px;font:14px/1.55 Inter;margin-top:10px}#trail5{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#efedff;border-radius:8px;display:block;line-height:1.6}.stage5 button:disabled{opacity:.4;cursor:default}
+#notebook .caption,#evidence .caption{margin-top:22px}.choice5{margin-top:16px;color:var(--blue)}.under5{font:600 22px Caveat,cursive;color:#963b1c;display:block;margin:34px 0 0;text-align:center}
+@media(max-width:980px){.grid5,.inside5{grid-template-columns:1fr;gap:18px}.inside5{gap:0}.side5{display:flex;flex-wrap:wrap;gap:10px 20px;padding:16px;border-bottom:1px solid var(--edge)}.side5 b{margin:2px 0}.side5 .ink{width:100%;margin:4px 0;transform:none}.side5 svg{display:none}.rail5{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:12px}.folio{padding:6% 4%}.rail5 button{padding:6px 0}.stage5{padding:16px}.visual5{padding:14px}}
+@media(max-width:600px){#uses{display:grid;grid-template-columns:repeat(6,1fr);padding:0;margin-bottom:10px}#uses button{grid-column:span 2;border-radius:7px;font-size:12px;padding:11px 0}#uses button:nth-child(n+4){grid-column:span 3}.grid5{padding:16px}.visual5{padding:8px}.stage5{padding:10px}.rail5 button{font-size:12px}.person5{flex-wrap:wrap;font-size:12px}.children5 .node5{font-size:11px}.doc5{font-size:10px}.control5{gap:6px}.control5 button{font-size:13px}.control5 .primary{padding:12px}.scale5{grid-template-columns:1fr;gap:6px}.job5 h3,#screen5 h3{font-size:22px}.jobbar{padding:16px}.side5{font-size:13px}.side5 .ink{font-size:19px}.leaf,.work{font-size:13px}.under5{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+</style>
+<div class="chapter" id="notebook"><div class="small">Designing for analysts · System design</div><h2>One Notebook. <i>Many kinds of work.</i></h2><p class="lead">I designed a reusable job component around three questions. What needs my attention? How far along are we? What has already happened? The evidence changes with the job. Those answers stay in the same place.</p>
+<div class="folio"><div id="uses" aria-label="Notebook examples"></div><div id="view" aria-live="polite"></div><span class="under5" id="annotation5"></span></div><p class="caption">Four independent examples using fictional data. Switch tabs to explore the same interaction pattern across different jobs.</p></div>
+<div class="chapter" id="evidence"><div class="small">Product walkthrough · The analyst’s seat</div><h2>9:14 AM. <i>A new case lands.</i></h2><p class="lead">Northstar Ltd has applied for onboarding. Follow the evidence from the first document request to the note you leave for the next reviewer.</p>
+<div class="stage5"><div id="steps5" class="rail5" aria-label="Walkthrough scenes"></div><div class="work"><div class="jobbar"><div class="brand5"><u>✳</u>Northstar Ltd</div><span class="flag5" id="state5"></span></div><div class="inside5"><aside class="side5"><div><small>Case type</small><b>Business onboarding</b></div><div><small>Customer reference</small><b>NS–0248</b></div><div><small>Evidence</small><b id="count5"></b></div><span id="why5" class="ink"></span><svg viewBox="0 0 70 36" fill="none" stroke="#ad4417" stroke-width="1.7"><path d="M3 5Q18 38 63 14M52 13L65 13 59 25"/></svg></aside><div id="screen5"></div></div></div></div><p class="caption">A simplified, fictional case. Jump between scenes or follow the steps in order. Notes stay in this tab until you reset or reload. No real screening or submission takes place.</p></div>
+
+<div class="chapter" id="gallery10"><div class="small">Visual design</div><h2>Inside the <i>Notebook.</i></h2><div class="wrap18"><button id="open18">View all 13 screens ↗</button></div><div id="prints17" role="region" aria-label="Product screenshots" aria-roledescription="carousel" tabindex="0"><button type="button" aria-label="Enlarge Configure a document request"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Configure a document request" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/01-request-setup.png"><span>Configure a document request<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Track incoming files"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Track incoming files" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/02-collection-in-progress.png"><span>Track incoming files<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Check outstanding documents"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Check outstanding documents" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/03-document-checklist.png"><span>Check outstanding documents<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Read the customer’s reply"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Read the customer’s reply" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/04-customer-email.png"><span>Read the customer’s reply<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Compare registry records"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Compare registry records" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/05-registry-check.png"><span>Compare registry records<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Verify company details"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Verify company details" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/06-company-verified.png"><span>Verify company details<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Trace indirect ownership"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Trace indirect ownership" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/07-ownership-map.png"><span>Trace indirect ownership<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Review beneficial owners"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Review beneficial owners" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/08-beneficial-owners.png"><span>Review beneficial owners<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Check identity documents"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Check identity documents" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/09-identity-checks.png"><span>Check identity documents<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Verify directors and UBOs"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Verify directors and UBOs" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/10-directors-and-ubos.png"><span>Verify directors and UBOs<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Investigate a higher risk score"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Investigate a higher risk score" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/11-screening-results.png"><span>Investigate a higher risk score<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Resolve screening matches"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Resolve screening matches" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/12-match-decisions.png"><span>Resolve screening matches<i aria-hidden="true">↗</i></span></button><button type="button" aria-label="Enlarge Review the audit trail"><img loading="lazy" decoding="sync" width="3200" height="2000" alt="Review the audit trail" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/13-audit-trail.png"><span>Review the audit trail<i aria-hidden="true">↗</i></span></button></div>
+
+<div class="controls18"><div id="info18" aria-live="polite"></div><div class="arrows18"><button aria-label="Previous screen">←</button><span></span><button aria-label="Next screen">→</button></div></div>
+<p class="note17">These conceptual mockups use fictional data to illustrate the onboarding workflow. The live product’s layout and interactions may differ.</p>
+<dialog id="light17" aria-labelledby="name17"><div class="head17"><strong id="name17"></strong><button aria-label="Previous screen">←</button><button aria-label="Next screen">→</button><button>Zoom in</button><button aria-label="Close gallery">Close ×</button></div><div id="zoom17" tabindex="0"><img alt=""></div></dialog></div>
+<style>
+
+#gallery10 .note17{border-top:1px solid #9395b044;margin:22px 0 0;padding:16px 0 0;font:400 13px/1.55 Inter;color:#5b637e}
+.wrap18{display:flex;justify-content:flex-end;margin:-52px 0 27px}
+#gallery10 #open18,.arrows18 button{border:1px solid #dcdff1;color:#191931;background:white;font:600 14px 'Space Grotesk';border-radius:30px;padding:11px 18px}
+#gallery10 #prints17{position:relative;display:block;overflow:hidden;border-radius:16px;aspect-ratio:2.12;touch-action:pan-y pinch-zoom;background:radial-gradient(#7771cb30 .8px,transparent 1px) 0 0/16px 16px,linear-gradient(125deg,#eeedff,#e4e8fc)}
+#gallery10 #prints17 button{display:none;position:absolute;top:50%;transform:translateY(-50%);background:none;padding:0;border:0;cursor:pointer;user-select:none}
+#gallery10 #prints17 .center18{display:block;left:17%;width:66%;cursor:zoom-in}
+#gallery10 #prints17 :is(.left18,.right18){display:block;width:56%;opacity:.63}
+#gallery10 #prints17 .left18{left:-41%}
+#gallery10 #prints17 .right18{left:85%}
+#gallery10 #prints17 :is(.left18,.right18):hover{opacity:.95}
+#prints17 img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px #27276520;pointer-events:none}
+#prints17 span{display:none}
+.controls18,.arrows18,#info18{display:flex;align-items:center;gap:14px}
+.controls18{justify-content:space-between;margin-top:18px}
+.arrows18{white-space:nowrap;font:500 13px Inter;font-variant-numeric:tabular-nums}
+.arrows18 button{padding:0;width:44px;height:44px;font-size:20px}
+#info18{font:400 14px/1.45 Inter;color:#59627c}
+#info18 strong{font:600 18px 'Space Grotesk';color:#191931}
+[data-mode=night] #gallery10 #prints17{background:radial-gradient(#918ae738 .8px,transparent 1px) 0 0/16px 16px,linear-gradient(135deg,#212441,#303459)}
+[data-mode=night] #gallery10 :is(.note17,#info18){color:#c2c6df}
+[data-mode=night] #gallery10 :is(#info18 strong,.arrows18){color:#fafaff}
+html[data-mode=night] #gallery10 :is(#open18,.arrows18 button){background:#20253f;color:white;border-color:#434969}
+#gallery10 :is(#open18,.arrows18 button):hover{border-color:#8178fd}
+@media(max-width:960px){#info18{display:grid;gap:4px}}
+@media(max-width:740px){.wrap18{margin:12px 0 16px;justify-content:start}.controls18{align-items:start;flex-direction:column}.arrows18{width:100%;justify-content:space-between}#gallery10 #prints17{aspect-ratio:1.5;border-radius:10px}#gallery10 #prints17 .center18{left:8%;width:84%}#gallery10 #prints17 .left18{left:-50%}#gallery10 #prints17 .right18{left:94%}#prints17 img{border-radius:4px}}
+body:has(#light17[open]){overflow:hidden}
+#light17{padding:0;border:0;border-radius:14px;width:96vw;height:94dvh;max-width:96vw;max-height:94dvh;margin:auto;background:#181a2d;color:white;overflow:hidden}
+#light17::backdrop{background:#090a1bd9}
+#light17[open]{display:flex;flex-direction:column}
+.head17{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap;font:500 15px Inter}
+#name17{margin-right:auto}
+.head17 button{font:500 14px Inter;padding:10px 14px;color:white;border-radius:8px;border:1px solid #ffffff38;background:#ffffff0c;cursor:pointer;min-height:42px}
+.head17 button:hover{background:#4843ca}
+#zoom17{overflow:auto;min-height:0;flex:1}
+#zoom17 img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;max-width:none}
+#zoom17.big img{width:max(1600px,155%);height:auto;cursor:zoom-out}
+@media(max-width:980px){#prints17{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){#name17{width:100%;font-size:14px}.head17{gap:6px;padding:10px}.head17 button{padding:8px 11px}#zoom17.big img{width:1300px}}
+@media(max-width:600px){#prints17{grid-template-columns:1fr;gap:26px}#prints17 span{margin-top:10px}#gallery10 .note17{margin-top:0}}
+</style>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),d=get('light17'),p=get('zoom17'),img=p.querySelector('img'),cards=[...get('prints17').children],buttons=d.querySelectorAll('button')
+let n=0
+function zoom(on,x=.5,y=.5){p.classList.toggle('big',on);buttons[2].textContent=on?'Fit screen':'Zoom in';p.scrollLeft=on?x*p.scrollWidth-p.clientWidth/2:0;p.scrollTop=on?y*p.scrollHeight-p.clientHeight/2:0}
+function pick(i){n=(i+cards.length)%cards.length;let source=cards[n].firstElementChild;img.src=source.src;img.alt=source.alt;get('name17').textContent=(n+1)+' / '+cards.length+' · '+source.alt;zoom(false)}
+
+const rail=get('prints17'),controls=document.querySelector('.arrows18'),notes=["Set the request and reminder schedule.","Track incoming files and see what’s missing.","Match each document to a requirement.","Read the customer’s reply alongside the evidence.","Compare submitted details with registry records.","Verify the company’s identity across two sources.","Trace direct and indirect holdings.","Review the basis for each ownership claim.","Follow identity checks as they progress.","Review verified identities and their sources.","See why two potential matches raised the risk score.","Record the reasoning behind each decision.","Trace who did what, and when."],wrap=i=>(i+cards.length)%cards.length
+let active=10,point=null,ignore=0
+function show(i){
+active=wrap(i)
+cards.forEach((card,j)=>{
+card.className=j===active?'center18':j===wrap(active-1)?'left18':j===wrap(active+1)?'right18':''
+card.tabIndex=j===active?0:-1
+card.setAttribute('aria-label',(j===active?'Enlarge ':'Show ')+card.children[0].alt)
+if(card.className)card.children[0].loading='eager'
+})
+get('info18').innerHTML='<strong>'+cards[active].children[0].alt+'</strong>'+notes[active]
+controls.children[1].textContent=String(active+1).padStart(2,'0')+' / 13'
+}
+function openAt(i){d.showModal();pick(i);buttons[3].focus()}
+cards.forEach((card,i)=>card.onclick=()=>{if(performance.now()<ignore)return;i===active?openAt(i):show(i)})
+controls.firstElementChild.onclick=()=>show(active-1)
+controls.lastElementChild.onclick=()=>show(active+1)
+get('open18').onclick=()=>openAt(0)
+d.onclose=()=>show(n)
+rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();rail.focus({preventScroll:true});show(active+(e.key==='ArrowRight'?1:-1))}}
+rail.onpointerdown=e=>{if(e.isPrimary){point=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)}}
+rail.onpointercancel=()=>point=null
+rail.onpointerup=e=>{if(!point)return;let dx=e.clientX-point[0],dy=e.clientY-point[1];point=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){ignore=performance.now()+300;show(active+(dx<0?1:-1))}}
+show(active)
+buttons[0].onclick=()=>pick(n-1);buttons[1].onclick=()=>pick(n+1);buttons[2].onclick=()=>zoom(!p.classList.contains('big'));buttons[3].onclick=()=>d.close()
+img.onclick=e=>{let w=Math.min(p.clientWidth,p.clientHeight*1.6),h=w/1.6;zoom(!p.classList.contains('big'),.5+(e.offsetX-p.clientWidth/2)/w,.5+(e.offsetY-p.clientHeight/2)/h)}
+d.onkeydown=e=>{if(!p.classList.contains('big')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(n+(e.key==='ArrowLeft'?-1:1))}}
+})()
+</script>
+<div class="chapter" id="outcomes"><div class="small">Outcomes</div><h2>What changed <i>for analysts?</i></h2><p class="lead">We shipped the triage view and split layout first. The next release brought customer context and decision notes into the review itself.</p>
+<div class="results"><div><h3>One place to investigate</h3><p>Analysts could open screening results alongside ownership details without switching to a separate screening portal.</p></div><div><h3>Less manual follow-up</h3><p>The document collection job handled routine requests. Analysts could check its progress while working on another part of the case.</p></div><div><h3>A record of the review</h3><p>Notes and automated activity became part of the case history as the work happened. Reviewers could trace the evidence behind a decision.</p></div></div></div>
+<div class="closing" id="reflection"><div class="small">Reflection</div><h2>I’d bring the auditor in sooner.</h2><p>I interviewed one auditor late in discovery. Next time, I’d ask them to reconstruct a case from an early prototype. Where they hesitate would tell me which evidence is missing and which details deserve more prominence.</p><p>I also learned how much fatigue comes from the volume of high-stakes decisions. A clearer screen helps with the work in front of someone. How much of that work they carry is a question for the wider team.</p></div>
+<script>
+const find5=id=>document.getElementById(id);
+const person5=(icon,label,status)=>'<div class="person5 '+tone(status)+'"><span class="avatar">'+icon+'</span><b>'+label+'</b><small>'+status+'</small></div>';
+const docs5='<div class="docs5">'+['Registration','Ownership'].map(t=>'<div class="doc5">'+t+'<i></i><i></i><i></i><i></i><u>✓ PDF</u></div>').join('')+'</div>';
+const tree5='<div class="node5">Northstar Ltd</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="tree5" height="40"><path d="M150 0V40M49 40V19H251V40" fill="none" stroke="#9491dd" stroke-width="1.6"/></svg><div class="children5">'+['R. Shah','E. Chen','Jamie Reed'].map((x,i)=>'<div class="node5"><b>'+x+'</b><small>'+[45,30,25][i]+'%</small>Owner</div>').join('')+'</div>';
+const risk5=person5('✓','Registration','Verified')+person5('✓','Ownership','3 identified')+person5('!','Screening','Review pending');
+const evidence5=[
+docs5+person5('↳','Ownership_v2.pdf','Received'),
+'<div class="small">Assessment inputs</div>'+risk5,
+person5('RS','R. Shah','Cleared')+person5('EC','E. Chen','Cleared')+person5('JR','Jamie Reed','4 alerts'),
+'<div class="small">Ownership history</div><svg viewBox="0 0 300 84"><path stroke="#7976ce" stroke-width="2" fill="none" d="M20 55H150V25H278"/><g fill="#5142d5"><circle cx="20" cy="55" r="5"/><circle cx="150" cy="25" r="5"/><circle cx="278" cy="25" r="5"/></g><text x="15" y="40" font-size="12">2 owners</text><text x="184" y="17" font-size="12">3 owners</text></svg>'+person5('↳','Updated statement','Today')];
+const sheets5=[
+['Document collection','Review the updated ownership statement.',2,3,'The customer supplied a revised PDF.','The newest document belongs beside the action.'],
+['Risk assessment','Review the open screening alert before completing the assessment.',2,3,'Ownership details added to the assessment.','Show the reason a review is still open.'],
+['Owner screening','Compare Jamie Reed’s identity record with the flagged result.',2,3,'Three owners screened. Two cleared.','One exception is easier to find in context.'],
+['Ongoing review','Check the new owner against the previous statement.',1,2,'An updated statement lists a third owner.','Put the change beside the previous record.']];
+function drawSheet(n){
+let t=sheets5[n],specific=n===0&&approved[policy];
+find5('view').innerHTML='<div class="leaf"><div class="jobbar"><div class="brand5"><u>✳</u>Northstar Ltd</div><span class="flag5 tone-check">Needs review</span></div><div class="grid5"><div class="visual5">'+evidence5[n]+'</div><div class="job5"><div class="small">'+useNames[n]+' / Current job</div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="row5"><b>Job progress</b><small>'+t[2]+' of '+t[3]+'</small></div><progress aria-label="Job progress" value="'+t[2]+'" max="'+t[3]+'"></progress><b>Latest activity</b><small>'+t[4]+'</small></div></div><div class="foot5">'+(n===0?(specific?'Approved · '+names[policy]+'<br>'+jobs().join(' &nbsp;›&nbsp; '):'Document collection &nbsp;›&nbsp; Ownership analysis &nbsp;›&nbsp; Screening &nbsp;›&nbsp; Risk assessment'):'Evidence &nbsp; / &nbsp; '+['','Customer profile and screening results','Screening report and owner records','Previous and current ownership statements'][n])+'</div></div>';
+find5('annotation5').textContent=t[4+1]}
+const labels5=['Intake','Documents','Ownership','Screening','Risk','Review'],sidebar5=['Start with the customer, then the jobs.','Keep progress visible while the work continues.','Follow the person across records.','Put the evidence next to the alert.','Show what still needs a judgement call.','Write it once, where it happened.'];
+let selected5=2,paused5=false,draft5='',saved5='',factor5=1;
+const rail5=find5('steps5');rail5.innerHTML=labels5.map((l,i)=>'<button><small>0'+(i+1)+'</small>'+l+'</button>').join('');
+function walk5(n){
+[...rail5.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+find5('count5').textContent=['Application received','2 requested documents','3 beneficial owners','1 owner flagged','1 open finding',saved5?'Note recorded':'Review in progress'][n];
+find5('why5').textContent=sidebar5[n];find5('state5').textContent=['New case',paused5?'Stopped':'Collecting documents','Ownership mapped','Needs review','Assessment pending','Review open'][n];
+find5('state5').className='flag5 '+tone(find5('state5').textContent);
+find5('count5').className=tone(find5('count5').textContent);
+revealTab(rail5.children[Math.min(n,5)]);
+let html=[
+'<h3>Open the application</h3><p>The business has submitted its details. Check the work ahead before opening the first job.</p><div class="visual5">'+person5('N','Northstar Ltd','Business applicant')+person5('01','Document collection','Ready')+person5('02','Ownership analysis','Waiting for records')+'</div>',
+'<h3>Collect the evidence</h3><div class="visual5">'+docs5+person5('01','Registration certificate','Company record')+person5('02','Ownership statement','Ownership record')+'</div><p role="status">'+(paused5?'Request stopped. Replay this example to continue.':'The document agent is preparing a request for these two records. The next scene picks up after they arrive.')+'</p><button id="pause5">'+(paused5?'Replay request':'Stop agent')+'</button>',
+'<h3>Who owns the business?</h3><p>The revised statement lists three people. Select an owner to inspect their record.</p><div class="visual5">'+tree5+'</div><div id="owner5" aria-live="polite"></div>',
+'<h3>Is this the same Jamie Reed?</h3><p>Four alerts came back for one owner. Three look like false positives. Compare the remaining result with the identity record.</p><div class="visual5">'+person5('ID','Jamie Reed','Identity verified')+person5('!','Jamie Reed','Likely match')+'<details><summary>Compare records</summary><p><b>Identity record</b><br>Jamie Reed · Born 1987</p><p><b>Screening record</b><br>Jamie Reed · Birth year unavailable</p><p>The name matches. The screening record lacks a birth year to compare.</p></details></div>',
+'<h3>What informs the assessment?</h3><p>Explore the evidence behind each input. The screening finding remains open.</p><div class="visual5" id="inputs5">'+risk5+'</div><p id="explain5" aria-live="polite"></p>',
+'<h3>Leave a review note</h3><p>Record what you found and what still needs checking. The case stays open.</p><label for="note5">Analyst note</label><textarea id="note5" rows="3" maxlength="500" placeholder="What would the next reviewer need to know?"></textarea><button id="sample5">Use example note</button><small role="status" id="warning5"></small>',
+'<h3>Audit trail</h3>'+person5('01','Documents collected','System')+person5('02','Three owners identified','System')+person5('03','Screening results received','System')+'<p>Analyst · Review note</p><output id="trail5"></output><p>Screening remains open. No decision submitted.</p>'
+][n];
+const panel=find5('screen5');
+panel.innerHTML='<div class="small">'+(n===6?'Case history':labels5[n])+'</div>'+html+'<div class="control5"><button id="back5">'+(n?'← Back':'Reset example')+'</button><button class="primary" id="forward5">'+['Open case','View received records','Review screening','Explore risk inputs','Write review note','Save to audit trail','Start over'][n]+' →</button></div>';
+panel.querySelector('h3').tabIndex=-1;
+function go(k){walk5(k);panel.querySelector('h3').focus({preventScroll:true});if(panel.getBoundingClientRect().top<75)panel.scrollIntoView({block:'start'})}
+function reset(){draft5=saved5='';paused5=false;selected5=2;go(0)}
+find5('back5').onclick=()=>n?go(n-1):reset();
+find5('forward5').onclick=()=>{if(n===5){if(!draft5.trim()){find5('warning5').textContent='Write a note or choose the example.';return}saved5=draft5.trim()}n===6?reset():go(n+1)};
+if(n===1){find5('pause5').classList.toggle('replay',paused5);find5('pause5').onclick=()=>{paused5=!paused5;walk5(1)};find5('forward5').disabled=paused5}
+function activate(selector,initial,callback){const buttons=[...panel.querySelectorAll(selector)].map(x=>{let b=document.createElement('button');b.className=x.className;b.style.width='100%';b.innerHTML=x.innerHTML;x.replaceWith(b);return b});buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((a,j)=>{a.setAttribute('aria-pressed',i===j);a.style.borderColor=i===j?'#5045db':'#e3e4f1'});callback(i)});buttons[initial].click()}
+if(n===2)activate('.children5 .node5',selected5,i=>{selected5=i;find5('owner5').innerHTML=person5('ID',['R. Shah','E. Chen','Jamie Reed'][i],'Verified · '+[45,30,25][i]+'% ownership')});
+if(n===4)activate('#inputs5 .person5',2,i=>find5('explain5').textContent=['The registration certificate identifies Northstar Ltd.','Three owners account for the full 100% of the business.','Jamie Reed has a potential match. The birth year is missing from the screening record.'][i]);
+if(n===5){let field=find5('note5');field.value=draft5;field.oninput=()=>draft5=field.value;find5('sample5').onclick=()=>{field.value=draft5='The screening record matches Jamie Reed’s name but has no birth year. Check another identifier before resolving the alert.';field.focus()}}
+if(n===6)find5('trail5').textContent=saved5;
+}
+[...rail5.children].forEach((b,i)=>b.onclick=()=>walk5(i));walk5(0)
+</script>
+
+<script>
+const get=id=>document.getElementById(id);
+function choices(id,labels,fn){const group=get(id);labels.forEach((label,n)=>{let b=document.createElement('button');b.innerHTML=(id==='tools'?'<b>0'+(n+1)+'</b>':'')+label;b.onclick=()=>{[...group.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(n);if(id==='uses')revealTab(b)};group.append(b)});group.firstChild.click()}
+function refresh(id,html){let e=get(id);e.innerHTML=html;e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse')}
+
+let policy=0,approved=[false,false],use=0;
+const names=['Cross-border payments','Digital asset payments'],extra=['Payment corridor review','Wallet screening'],jobs=()=>['Document collection','Ownership analysis','Screening',extra[policy],'Risk assessment'];
+const useNames=['Onboarding','Risk','Alerts','Monitoring'];
+function rows(items,flag){return items.map((x,i)=>'<div class="entry '+(flag&&i===3?'new':'')+'">'+x+(flag&&i===3?'<em>Policy specific</em>':'')+'</div>').join('')}
+function renderView(){drawSheet(use)}
+function renderPolicy(){let done=approved[policy];get('paperTitle').textContent=names[policy];get('clause').textContent=policy?'Screen the wallet supplied by the applicant.':'Review intended payment corridors.';refresh('jobsDemo','<div class="small">'+(done?'✓ Administrator approved':'✧ Suggested by AI')+'</div><strong>'+(done?'Approved jobs':'Review suggested jobs')+'</strong>'+rows(jobs(),true)+'<button class="primary" id="accept">'+(done?'View analyst Notebook ↓':'Approve 5 jobs')+'</button>'+(done?'<button id="reset">Reset example</button>':''));get('accept').onclick=()=>{if(done){get('uses').firstChild.click();location.hash='notebook';get('uses').firstChild.focus({preventScroll:true})}else{approved[policy]=true;renderPolicy();renderView();get('accept').focus({preventScroll:true})}};if(done)get('reset').onclick=()=>{approved[policy]=false;renderPolicy();renderView();get('accept').focus({preventScroll:true})}}
+choices('uses',useNames,n=>{use=n;renderView()});choices('policies',names,n=>{policy=n;renderPolicy();renderView()});
+addEventListener('resize',()=>document.querySelectorAll('#steps5 [aria-pressed=true],#tools [aria-pressed=true]').forEach(revealTab));
+const links=[...document.querySelectorAll('header nav a')];function track(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.4).pop();links.forEach(a=>a.classList.toggle('active',a===current))}addEventListener('scroll',track,{passive:true});track()
+</script>
+<style>
+.tone-ok{--fg:#046b50;--bg:#e1f7ef}
+.tone-check{--fg:#a24400;--bg:#fff0d9}
+.tone-stop{--fg:#bd2231;--bg:#ffe8eb}
+.tone-live{--fg:#3834bc;--bg:#eeedff}
+.tone-idle{--fg:#555d75;--bg:#eef0f6}
+.person5 small,.mock .tile em,.flag5,#count5,#warning5{color:var(--fg,#56607c);font:600 12px/1.45 Inter}
+.flag5,.mock .tile em,.person5 .avatar{background:var(--bg,#eef0f6);color:var(--fg,#555d75)}
+.person5 .avatar{flex-shrink:0}.person5 b{text-align:left;color:#222642}.person5 small{text-align:right}
+#inputs5 .person5[aria-pressed=true]{background:var(--bg);border-color:var(--fg)!important}
+#inputs5 .person5[aria-pressed=true] .avatar{background:white}
+#inputs5 .person5{padding:12px;transition:background .15s}
+.mock tr:nth-child(4) td:last-child{color:#974204;background:#fff2df;outline-color:#e59846}
+.mock tr:nth-child(2) td:last-child,.mock tr:nth-child(3) td:last-child{color:#046b50}
+#warning5{color:#bd2231}#pause5{color:#b22434}#pause5.replay{color:#3834bc}
+#tools button,#steps5 button{min-height:48px}
+@media(max-width:980px){
+#steps5{display:flex;gap:5px;margin-bottom:14px}
+#steps5 button{font-size:13px;text-align:center;padding:8px 0}
+#steps5 button[aria-pressed=true]{background:#ffffff12;border-color:#b7adff}
+#tools{grid-template-columns:repeat(6,minmax(0,1fr))}#tools button{font-size:13px}#tools small{font-size:10px}
+.stage5,.folio,#workbench{border-radius:14px}
+}
+@media(max-width:740px){
+#steps5,#tools{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:5px;padding:0 0 4px}
+#tools::-webkit-scrollbar,#steps5::-webkit-scrollbar{display:none}
+#tools{padding:9px 10px;background:#f2f3fc;border-bottom:1px solid #dddff1}
+#tools button,#steps5 button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:center;padding:0 13px;min-height:44px;font:600 14px 'Space Grotesk';border-radius:6px;border:1px solid transparent;box-shadow:none}
+#tools button{color:#4d536e}#tools button[aria-pressed=true]{color:#3933bc;background:white;border-color:#c5c4eb;box-shadow:0 1px 4px #33276612}
+#tools small{display:none}
+#steps5{padding-bottom:0;margin-bottom:10px}
+#steps5 button{display:flex;align-items:center;gap:7px;color:#e2e3ff;padding:0 10px}
+#steps5 small{margin:0;color:#b7bce5}
+#steps5 button[aria-pressed=true]{background:#f3f2ff;color:#282467;border-color:#fff}
+#steps5 button[aria-pressed=true] small{color:#4c44b7}
+.stage5,.folio,#workbench{border-radius:10px}.stage5{padding:10px}.visual5,.mock,.person5{border-radius:7px}
+.folio{padding:15px 10px}#view:before,#view:after{border-radius:8px}
+.jobbar{padding:13px;gap:9px}.brand5{font-size:16px;gap:8px}.brand5 u{width:30px;height:30px;border-radius:7px;font-size:20px}.flag5{font-size:11px;padding:5px 8px}
+.person5,#inputs5 .person5{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:7px;padding:11px 7px;font-size:12px}
+.person5 .avatar{width:26px;height:26px}.person5 small{font-size:11px;max-width:104px}.person5 b{overflow-wrap:anywhere}
+.side5{padding:13px;gap:9px 16px}.side5 .ink{font-size:18px}.control5 button{min-height:44px}
+#stage{padding:16px;gap:18px}#stage h3{margin-bottom:8px}#stage p{margin:8px 0}
+#tools button:focus-visible,#steps5 button:focus-visible{outline-offset:-3px}
+}
+@media(max-width:380px){.person5,#inputs5 .person5{grid-template-columns:26px 1fr;row-gap:1px}.person5 small{grid-column:2;text-align:left;max-width:none}.person5 .avatar{grid-row:span 2}.control5{gap:4px}.control5 .primary{padding:10px;font-size:12px}.stage5{padding:8px}}
+@media(max-width:740px){
+#tools,#steps5{gap:0;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a6a8d5 transparent}
+#tools{padding:5px 0}
+#tools button,#steps5 button{flex:0 0 33.333333%;padding:0 2px;justify-content:center;scroll-snap-align:start;font-size:13px}
+#steps5 button{flex-direction:column;gap:2px;min-height:48px}
+#steps5{padding-bottom:4px;margin-bottom:5px}
+#tools button[aria-pressed=true]{box-shadow:inset 0 -2px #4838ff}
+}
+@media(max-width:370px){#steps5 button,#tools button{font-size:12px}.mock .tile em{font-size:10px}.mock .tile{gap:5px}}
+</style>
+<style>
+#nav7{display:flex;position:sticky;top:8px;z-index:15;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:6px 0;font-size:13px}
+#nav7 nav,.return7,.meter7,#toggle7{background:#fffffff7;border:1px solid #dedfed;box-shadow:0 4px 18px #15183c10;border-radius:24px;align-items:center}
+#nav7 nav{display:flex;gap:0;margin:0;padding:4px;overflow:visible}#nav7 nav a{padding:10px clamp(6px,.73vw,14px);border-radius:20px;white-space:nowrap;font-weight:500}
+#nav7 nav a.active,#nav7 nav a:hover{color:#4334c8;background:#eeecff}
+.return7,.meter7{display:flex;height:46px;gap:8px;padding:5px 13px 5px 5px;font-size:13px;font-weight:600}.return7 span{border-radius:50%;width:34px;height:34px;background:none}
+.meter7 b{display:block}.meter7{padding:0 14px;font-variant-numeric:tabular-nums}.meter7 span{height:20px;width:20px;border-radius:50%;background:conic-gradient(#4937d4 var(--pct,0%),#e4e4f1 0);mask:radial-gradient(transparent 44%,black 46%)}
+#toggle7{display:none}
+#finish7{display:block;padding:0 0 24px;border:0;font-size:14px}
+
+.studio7:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b172dbd,transparent 47%);z-index:-1}
+.studio7 h2,.more7 h2{font:600 clamp(32px,3.3vw,54px)/1.06 'Space Grotesk';letter-spacing:-.055em;margin:10px 0 22px}
+.studio7>div{display:grid;justify-items:start;gap:4px}.studio7 .hand7{font:600 clamp(21px,2vw,32px) Caveat;color:#ffcd96}.coffee7{display:inline-flex;padding:13px 19px;border-radius:30px;color:#211b17;background:#ffedce;font-weight:600}
+.coffee7:hover{background:#fff;color:#4432b6}.sign7{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:19px 0 42px;border-bottom:1px solid #dedfed}.sign7 nav{margin:0;display:flex;gap:22px;flex-wrap:wrap}.sign7 span{color:#575976}.more7{padding:52px 0}.more7 h2{font-size:clamp(28px,3vw,42px);margin:0 0 34px}.pair7{display:grid;grid-template-columns:1fr 1fr}
+.pair7 .project{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:5%;padding:8px 6% 8px 0;color:#191833}.pair7 .project+.project{padding:8px 0 8px 6%;border-left:1px solid #dedfed}.piece img{width:100%;display:block;transition:transform .35s;filter:drop-shadow(0 9px 7px #49290b1a)}.pair7 .project:hover img,.pair7 .project:focus-visible img{transform:translateY(-5px) rotate(3deg)}
+.pair7 h3{font:600 clamp(21px,2vw,29px)/1.12 'Space Grotesk';letter-spacing:-.045em;margin:0}.pair7 p{line-height:1.55;color:#55566e;margin:10px 0}.pair7 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:5px}.pair7 li{font-size:11px;color:#4b496b;background:#eeedf8;padding:5px 8px;border-radius:20px}.thought{display:block;position:relative;margin-top:19px;color:#a3461c;font:600 20px/1.1 Caveat;opacity:0;transition:opacity .25s}.thought svg{width:42px;position:absolute;right:101%;bottom:5px}.project:is(:hover,:focus-visible) .thought{opacity:1}
+@media(hover:none){.thought{opacity:1}}
+@media(max-width:1100px){
+#nav7{background:#fbfbfff7;top:0;padding:9px 0;border-bottom:1px solid #e1e0ef;flex-wrap:nowrap}#nav7:after{position:absolute;content:"";width:var(--pct,0%);height:2px;left:0;bottom:-1px;background:#4735c7}
+.meter7{display:none}#toggle7{display:flex;gap:13px;justify-content:space-between;padding:0 14px;height:44px;font-size:14px;color:#231e4d}#toggle7 svg{width:21px}
+#nav7 nav{display:none;position:absolute;top:calc(100% + 6px);right:0;width:min(282px,100%);border-radius:16px;padding:7px;max-height:72svh;overflow:auto}
+#nav7[data-open] nav{display:grid;grid-template-columns:1fr}#nav7 nav a{width:100%;padding:12px 15px;font-size:14px;border-radius:10px}
+#nav7 nav a.active:after{content:'•';float:right}#toggle7[aria-expanded=true] svg{transform:rotate(90deg)}
+.pair7{grid-template-columns:1fr}.pair7 .project,.pair7 .project+.project{padding:26px 0;grid-template-columns:32% 1fr;border:0}.pair7 .project+.project{border-top:1px solid #dedfed}.more7 h2{margin-bottom:0}.sign7{padding-bottom:25px}
+}
+@media(max-width:760px){
+.studio7:before{display:none}
+.studio7>div{padding:19px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.studio7 h2{margin:4px 0 0;font-size:clamp(20px,5.3vw,33px)}.studio7 .hand7{font-size:17px}.coffee7{font-size:12px;padding:12px;white-space:nowrap}.sign7{font-size:12px}.sign7 nav{width:100%;gap:6px}.pair7 p{font-size:13px}.thought{opacity:1;font-size:18px}.pair7 li{font-size:10px}.more7{padding:32px 0 0}.thought svg{width:30px}.pair7 .project,.pair7 .project+.project{grid-template-columns:30% 1fr}.return7{font-size:12px}
+}
+@media(max-width:410px){.coffee7{font-size:0}.coffee7:after{content:'Coffee? ↗';font-size:13px}.return7{font-size:0;padding-right:6px;gap:0}.return7:after{content:'←';font-size:16px;margin:6px}}
+@media(prefers-reduced-motion:reduce){.piece img,.thought{transition:none}}
+</style>
+<div class="more7" id="other8"><h2>More from <i>the workbench.</i></h2><div class="pair7"><a class="project" href="/case-study/ciso-dashboard"><div class="piece"><img loading="lazy" decoding="async" alt="" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/ciso.svg"></div><div class="summary"><h3>CISO Dashboard</h3><p>I worked with the security team to help leaders see which vulnerabilities need attention first.</p><ul><li>Cybersecurity</li><li>Data visualisation</li></ul><span class="thought"><svg aria-hidden="true" viewBox="0 0 75 45" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 38C48 42 21 34 7 6M4 20Q5 11 7 5Q14 9 21 13"/></svg>Which risks should surface first?</span></div></a><a class="project" href="/case-study/design-system"><div class="piece"><img loading="lazy" decoding="async" alt="" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/design-system.svg"></div><div class="summary"><h3>Design System</h3><p>I built a shared component library from scratch so teams could reuse patterns across the platform.</p><ul><li>B2B</li><li>Design systems</li></ul><span class="thought"><svg aria-hidden="true" viewBox="0 0 75 45" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 38C48 42 21 34 7 6M4 20Q5 11 7 5Q14 9 21 13"/></svg>How do you scale consistency?</span></div></a></div></div><style>
+body{width:100%;max-width:none}
+body>header,body>main,body>.chapter,body>.closing,body>.more7{width:min(89%,1320px);margin-inline:auto}
+body>.chapter,body>.more7{max-width:1170px}
+body>.more7{padding:30px 0 72px}
+#finish7{width:100%;margin:0;padding:0;background:radial-gradient(ellipse at 72% 68%,#454391 0,transparent 52%),linear-gradient(125deg,#11122c,#242550);color:white;overflow:hidden;position:relative;isolation:isolate}
+#finish7:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff27 .8px,transparent 1px) 0 0/20px 20px;mask-image:linear-gradient(90deg,transparent 18%,black)}
+.last8,.sign7{width:min(89%,1170px);margin:auto}
+.last8{display:grid;grid-template-columns:43% 57%;align-items:center;padding:72px 0 52px}
+.last8 h2{font:600 clamp(42px,4.6vw,74px)/1.05 'Space Grotesk';letter-spacing:-.058em;margin:16px 0 24px}
+.last8 h2 span{color:#c3bfff}.last8 p{font:400 16px/1.65 Inter;color:#d5d6e9;max-width:365px;margin:0 0 25px}.last8 .small{color:#fdc490}
+#finish7 .coffee7{font-size:14px;padding:14px 21px;background:#ffdfb4;color:#231c30}
+#finish7 .coffee7:after{content:none}
+#finish7 .coffee7:hover{background:white}
+.sign7{border:0;border-top:1px solid #ffffff36;padding:25px 0 32px}.sign7 span{color:#d4d3f2}.sign7 a:hover{color:#ffd5a1}
+.case8{position:relative;width:100%;aspect-ratio:1.42;display:block;border:0;padding:0;background:none;color:#292144;container-type:inline-size;isolation:isolate}
+.case8:focus-visible{outline:2px dashed #ffd8aa;outline-offset:4px}
+.case8:before{content:"";position:absolute;inset:82% 12% 2%;background:#07062db0;filter:blur(18px);border-radius:50%}
+.case8 .back8,.front8{position:absolute;left:20%;width:60%;border-radius:2cqw;box-shadow:inset 0 2px #fff8,inset 0 -4px #8f421750,0 8px 18px #1309274d}
+.back8{top:28%;height:60%;background:linear-gradient(155deg,#ffc683,#c95420)}
+.back8:before{position:absolute;content:"";left:0;top:-8%;width:35%;height:16%;background:#ffc683;border-radius:1.6cqw 2cqw 0 0}
+.front8{top:51%;height:39%;background:linear-gradient(160deg,#ffa25b,#e65d24 70%,#c94412);transform:perspective(600px) rotateX(-6deg);overflow:hidden}
+.front8:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 2px,#fff1 2px 3px);opacity:.4}
+.front8 b{position:absolute;left:8%;top:29%;font:600 3.7cqw 'Space Grotesk';letter-spacing:-.04em;color:#421d16}
+.front8 small{position:absolute;left:8%;top:56%;font:600 1.7cqw Inter;letter-spacing:.1em;color:#572413}
+.front8 svg{position:absolute;right:7%;top:27%;width:19%;color:#752a12;opacity:.75}
+.leaf8{position:absolute;top:14%;left:37%;width:26%;height:57%;padding:3%;background:linear-gradient(120deg,#fffdf4,#ffe7c6);border:1px solid #fffc;border-radius:1.3cqw;box-shadow:0 5px 14px #200e3940;transform-origin:center bottom;transition:transform .68s cubic-bezier(.2,.75,.2,1);font:600 2.2cqw 'Space Grotesk';text-align:left}
+.leaf8 svg{display:block;width:66%;height:40%;margin:0 auto 6%;color:#513258}.leaf8 i{display:block;background:#7f523732;border-radius:2px;height:1cqw;margin-top:1.2cqw}.leaf8 i:last-child{width:69%}
+.case8[aria-expanded=true] .leaf8.one8{transform:translate(-66%,3%) rotate(-16deg)}
+.case8[aria-expanded=true] .leaf8.two8{transform:translate(0,-11%) rotate(2deg)}
+.case8[aria-expanded=true] .leaf8.three8{transform:translate(66%,3%) rotate(16deg)}
+.case8[aria-expanded=false] .leaf8{transform:translate(var(--x),28%) rotate(var(--r)) scaleY(.73)}
+.case8[aria-expanded=false] .leaf8.two8{transform:translateY(28%) scaleY(.77)}
+.case8 .scrib8{position:absolute;bottom:0;left:0;right:0;font:600 clamp(18px,3.5cqw,25px) Caveat;color:#ffe2b7;transform:rotate(-2deg)}
+.orbit8{position:absolute;inset:0;width:100%;height:100%;color:#adaaff;opacity:.8}
+@media(max-width:980px){body>header,body>main,body>.chapter,body>.closing,body>.more7{max-width:650px}.last8{grid-template-columns:1fr;text-align:center;padding:48px 0 25px}.last8 p{margin:0 auto 20px}.case8{max-width:520px;margin:22px auto 0}.last8 h2{font-size:clamp(36px,7vw,56px)}body>.more7{padding:10px 0 34px}}
+@media(max-width:560px){.last8 p{font-size:14px}.case8{width:110%;margin-left:-5%;margin-bottom:10px}.case8 .scrib8{bottom:-4%}.sign7{justify-content:center}.sign7 nav{justify-content:space-between}.sign7 a{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){.leaf8{transition:none}}
+</style>
+<style>
+#finish7{background:#211e38;color:#fff4da}#finish7:before{display:none}
+#film9{position:relative;overflow:hidden;container-type:inline-size;background:#ffecd5;color:#1d1d40}
+#canvas9{position:relative;width:100%;aspect-ratio:700/280;background:none}
+#canvas9>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#copy9{position:absolute;z-index:2;left:5%;top:21%;pointer-events:none}
+#copy9 h2{margin:0;font:700 4.12cqw/.995 'Space Grotesk';letter-spacing:-.065em;color:#1c1a38}
+#copy9 h2 span{color:#373598;display:block;margin-top:.14em}
+#finish7 #canvas9 .coffee7{position:absolute;left:5%;top:70%;background:#232042;color:white;font:600 1.43cqw Inter;padding:1.04cqw 1.7cqw;z-index:3;border-radius:10vw;box-shadow:0 3px 6px #54250330;transition:background .2s}
+#finish7 #canvas9 .coffee7:hover{background:#4440a7}
+#buddy9{position:absolute;z-index:4;background:none;border:0;padding:0;transform:translate(-50%,-95%);border-radius:50%;touch-action:manipulation;min-width:44px;min-height:44px}
+#buddy9:focus-visible,#film9 a:focus-visible{outline:3px solid #5852d6;outline-offset:3px}
+#play9{position:absolute;z-index:6;bottom:3%;left:5%;font:600 clamp(12px,1vw,16px) Inter;color:#29213f;padding:10px;background:#fff5e5dd;border:1px solid #55382225;border-radius:30px}
+#film9 .sheet9{font:600 9.5px 'Space Grotesk';fill:#292039}
+#call9{font:600 15px Caveat;fill:#8a3017}
+#walker9{filter:drop-shadow(2px 2px 1px #55250a38)}
+#finish7 .sign7{border:0}
+@media(max-width:800px){
+#film9{padding-top:clamp(116px,28vw,167px)}
+#copy9{top:0;left:0;width:100%;height:clamp(116px,28vw,167px);display:grid;place-items:center;text-align:center}
+#copy9 h2{font-size:clamp(23px,6.3vw,39px);line-height:1.08}#copy9 br{display:none}
+#canvas9{width:175%;margin-left:-66%}
+#canvas9:before{content:"";position:absolute;inset:0 0 auto;height:7%;background:linear-gradient(#ffecd5,transparent)}
+#finish7 #canvas9 .coffee7{left:43.7%;top:71%;font-size:clamp(11px,2.6cqw,17px);padding:1.7cqw 2.3cqw;letter-spacing:-.04em;min-height:36px;align-items:center}
+#play9{left:auto;right:2%;bottom:1%;padding:7px 10px;font-size:11px}
+}
+</style>
+<style>
+#gallery10{padding-block:64px}.jump10{display:inline-flex;align-items:center;gap:10px;font:600 15px 'Space Grotesk';color:#4037be;padding:15px 0 3px}.jump10:hover{text-decoration:underline}
+.galleryGrid10{display:grid;grid-template-columns:24% 1fr;gap:4%;align-items:center}
+#tabs10 button{display:block;text-align:left;width:100%;padding:20px 12px;border-bottom:1px solid #dcddeb;line-height:1.3;font-size:18px;color:#525570}
+#tabs10 button[aria-pressed=true]{color:#362bbe;background:#eeeefd;border-left:3px solid #4538df}
+#tabs10 small{margin-top:8px;line-height:1.55;font:400 14px/1.55 Inter;color:#535975}
+#shot10{display:block;position:relative;width:100%;padding:4%;background:linear-gradient(145deg,#e9e6ff,#c8cff5);border-radius:14px;cursor:zoom-in}
+#shot10 img{width:100%;display:block;border-radius:7px;box-shadow:0 8px 22px #19193723}
+#shot10 span{position:absolute;right:6%;bottom:8%;background:#17183c;color:white;border-radius:30px;padding:10px 15px;font-size:13px}
+#modal10{width:96vw;height:94dvh;max-width:1800px;max-height:96dvh;background:#f7f8fc;padding:0;border:0;border-radius:12px;color:#201e42}
+#modal10::backdrop{background:#0e102acc}
+#modal10[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#modal10 .bar10{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:white;padding:10px 16px;border-bottom:1px solid #d4d5df}
+#modal10 button{padding:10px;color:#373088}#pan10{overflow:auto;overscroll-behavior:contain;align-content:center}
+#pan10 img{display:block;margin:auto;width:100%;max-height:100%;object-fit:contain}
+#pan10.zoom10{align-content:start}#pan10.zoom10 img{width:max(150%,1350px);max-height:none}
+#canvas9{width:100%;aspect-ratio:700/219;background-position:center 38%;background-size:100% auto;overflow:hidden}
+#canvas9>svg{top:-10.58%;height:127.85%}
+#model10{position:absolute;pointer-events:none;z-index:1;transform:translate(-50%,-91%);width:12.5%;aspect-ratio:1}
+#copy9{top:13%}#copy9 h2{font-size:3.65cqw}#finish7 #canvas9 .coffee7{top:68%;font-size:1.25cqw}
+#play9{bottom:2%;padding:6px 10px}
+#finish7 .sign7{padding-block:16px}
+@media(min-width:801px){#canvas9{background-position:center 48%}#canvas9>svg{top:-9.5%}}
+@media(max-width:980px){.galleryGrid10{display:block}#tabs10{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px}#tabs10 button{font-size:14px;text-align:center;padding:13px 4px}#tabs10 small{display:none}#tabs10 button[aria-pressed=true]{border:0;box-shadow:inset 0 -3px #4538df}#shot10 span{font-size:11px;padding:7px 10px}}
+@media(max-width:800px){#film9{padding-top:clamp(86px,21vw,124px)}#copy9{top:0;height:clamp(86px,21vw,124px)}#copy9 h2{font-size:clamp(22px,5.6vw,34px)}#canvas9{width:160%;margin-left:-56%;aspect-ratio:700/242}#canvas9>svg{height:115.7%;top:-5.97%}#finish7 #canvas9 .coffee7{top:73%;left:43%;font-size:clamp(10px,2.55cqw,15px);min-height:32px}#play9{padding:5px 8px;font-size:10px;bottom:2%}}
+@media(max-width:520px){#tabs10 button{font-size:12px}#modal10 .bar10{padding:6px}#modal10 button{font-size:13px}#modal10 strong{width:100%;padding:4px 10px}}
+</style><style>
+
+html[data-mode=night] body :is(#top article p,.stats span,.results p,.decision p b,.chapter>small,.thought,.folio .under5,#policy .ink){color:#cad1ec}
+html[data-mode=night] body :is(#top .jump10,#tabs10 button:not([aria-pressed=true])){color:#b4adff}
+html[data-mode=night] body .closing{background:#20233e;color:#eff1ff;border-color:#393d60}
+html[data-mode=night] body .pair7 li{background:#292d49;color:#d3d9ee}
+html[data-mode=night] #nav7 .return7{background:none}
+#nav7 .return7{font-size:13px;padding:0 10px;white-space:nowrap;background:none;border:none;box-shadow:none}
+#nav7 .return7:after{content:none}
+#nav7 #menu7{margin-inline:auto}
+#mode12,#up12{background:#fff;color:#212344;border:1px solid #25284a26;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;font:22px Arial;cursor:pointer;padding:0}
+#up12{position:fixed;right:18px;bottom:18px;z-index:14;box-shadow:0 4px 19px #11153426;text-decoration:none}
+#up12[hidden]{display:none}
+#mode12:hover,#up12:hover{border-color:#7774ed}
+@media(max-width:1100px){#toggle7{margin-left:auto}}
+@media(max-width:420px){#nav7{gap:2px}#nav7 .return7,#nav7 #toggle7{font-size:12px;padding-inline:3px}#mode12{width:36px;height:36px}}
+[data-mode=night] body,[data-mode=night] #nav7{background:#101222;color:#eeeefa;border-color:#373957}
+[data-mode=night] :is(#mode12,#up12,#menu7,#toggle7,.meter7,#nav7 .return7,#menu7 a){background:#191c34;color:#eeeefa;border-color:#383c59}
+[data-mode=night] #menu7 a[aria-current]{color:#c2c0ff;background:#393664}
+[data-mode=night] body :is(h1,.chapter>h2,.more7 h2,.closing h2,.pair7 h3,.decision h3,.stats b){color:#f6f4ff}
+[data-mode=night] body :is(.lead,.chapter>p,.chapter>article p,.caption,.pair7 p,.closing p,.stats,.decision p,.pair7 li){color:#bec4de}
+[data-mode=night] body :is(h1 i,.chapter>h2 i,.small,.more7 h2 i){color:#aba8ff}
+[data-mode=night] :is(main section,.paper,.board,.folio,.leaf,.work,.surface,#stage,.flow,dialog){color:#151630}
+
+#end15{display:grid;position:relative;background:inherit;isolation:isolate;overflow:hidden;width:100%;border:0;padding:0;margin:0;gap:0;align-items:start;justify-content:stretch}
+#end15 img{width:100%;height:auto;display:block;grid-area:1/1;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 29%)}
+#end15 h2{grid-area:1/1;position:relative;width:min(89%,1170px);margin:clamp(28px,5.4vw,105px) auto 0;font:550 clamp(26px,2.65vw,50px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#171737;text-align:left}
+[data-mode=night] #end15 img{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg) saturate(.75);opacity:.82}
+[data-mode=night] #end15 h2{color:#eeefff}
+@media(max-width:740px){#end15{display:block;padding-top:24px}#end15 h2{position:absolute;top:0;margin:12px 5.5% 0;font-size:clamp(23px,4.5vw,30px)}#end15 img{height:clamp(230px,45vw,340px);width:100%;object-fit:cover;object-position:52% bottom}}
+</style>
+<a id="up12" href="#top" aria-label="Back to top" hidden>↑</a>
+<style>
+#nav7 #chapter7{display:none}
+#nav7 #toggle7{width:42px;min-width:42px;height:42px;padding:0;justify-content:center;gap:0}
+#nav7 #toggle7 svg{width:20px;height:20px}
+html body #nav7 :is(.return7,.meter7,#mode12,#toggle7,#menu7){background:rgba(255,255,255,.89);backdrop-filter:blur(18px) saturate(145%);border:1px solid #dcdff3;box-shadow:0 4px 18px #1614500d;border-radius:28px;color:#181a35}
+html[data-mode=night] body #nav7 :is(.return7,.meter7,#mode12,#toggle7,#menu7){background:#191d35ef;color:#f1f0ff;border-color:#3d4161}
+html body #nav7 .return7{padding:0 16px}
+@media(max-width:1100px){#nav7{gap:8px}html body #nav7 #menu7{border-radius:16px}}
+#discovery .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0;margin:36px 0;border-block:1px solid #898db94d;background:none;border-radius:0}
+#discovery .stats>div{padding:26px 8%;background:none;border:0;border-radius:0}
+#discovery .stats>div+div{border-left:1px solid #898db94d}
+#discovery .stats b{display:block;font:600 clamp(40px,4.2vw,68px)/1 'Space Grotesk';letter-spacing:-.06em;color:#5145d9;margin-bottom:12px}
+#discovery .stats span{display:block;line-height:1.55;font-size:15px}
+#discovery p.ink{font-size:clamp(23px,2vw,32px);margin:30px 0 12px;transform:none;text-align:left}
+#discovery .ribbon{background:none;border:none;border-left:3px solid #9284ff;padding:0 0 0 20px;max-width:75ch;border-radius:0;line-height:1.7}
+#decisions .decision{display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;gap:7%;padding:28px 0;border-top:1px solid #898db94d;background:none}
+#decisions .decision h3{font:600 clamp(21px,2vw,30px)/1.18 'Space Grotesk';letter-spacing:-.04em;margin:0 0 10px}
+#decisions .decision p{margin:0;max-width:65ch;line-height:1.65}
+#decisions .mini13{display:grid;gap:7px;background:linear-gradient(115deg,#f7f8ff,#eeeefe);color:#191e41;border:1px solid #cacdf0;border-radius:12px;padding:20px;font:14px Inter;box-shadow:inset 0 1px white}
+#decisions .mini13 span{font-size:13px;color:#515b78}
+#decisions .mini13 em{font:600 13px Inter;color:#4235b9;border-top:1px solid #cbcbea;padding-top:10px;margin-top:5px}
+#decisions .decision:nth-last-child(2) em{color:#ab3433}
+#decisions .decision:last-child em{color:#107256}
+html[data-mode=night] #discovery :is(.stats b,p.ink){color:#b9b4ff}
+html[data-mode=night] #discovery .ribbon{color:#d4d6ef}
+html[data-mode=night] #decisions .mini13{background:#202641;color:#fff;border-color:#434970;box-shadow:none}
+html[data-mode=night] #decisions .mini13 :is(span,em){color:#ced4fc;border-color:#434970}
+#notebook .folio,#evidence .stage5{background:radial-gradient(#8474c332 .8px,transparent 1px) 0 0/16px 16px,linear-gradient(135deg,#eeecfc,#e0e5fc);padding:4%;border-radius:20px;color:#171932}
+[data-mode=night] :is(#notebook .folio,#evidence .stage5){background:radial-gradient(#918ae738 .8px,transparent 1px) 0 0/16px 16px,linear-gradient(135deg,#212441,#303459)}
+#notebook #view:before,#notebook #view:after{display:none}
+#notebook #view,#evidence .work{margin:0;background:white;color:#171932;border-radius:0 0 13px 13px;overflow:hidden}
+body :is(#uses,#steps5,#tools){display:flex;gap:0;flex-wrap:nowrap;background:white;border-radius:12px 12px 0 0;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x mandatory}
+body :is(#uses,#steps5,#tools) button{display:flex;align-items:center;justify-content:center;flex:1 0 0%;flex-direction:column;gap:4px;min-width:0;min-height:56px;background:white;padding:14px 3px;color:#35394f;border:0;border-radius:0;border-right:1px solid #e4e5f2;border-bottom:1px solid #e4e5f2;font:600 14px 'Space Grotesk';transform:none;scroll-snap-align:start}
+body :is(#uses,#steps5,#tools) button:hover{background:#f6f6ff}
+body :is(#uses,#steps5,#tools) button[aria-pressed=true]{background:#efefff;color:#3529d9;box-shadow:inset 0 -3px #4838ff;transform:none;border-color:#e4e5f2}
+body #steps5 small{display:none}
+body #tools small{color:#626985}
+@media(max-width:800px){
+#notebook .folio,#evidence .stage5{padding:9px;border-radius:10px}
+body :is(#uses,#steps5,#tools) button{flex:0 0 33.333333%;min-height:46px;font-size:clamp(12px,3.1vw,14px);padding:0 1px}
+body #tools small{display:none}
+#decisions .decision{grid-template-columns:1fr;gap:16px}
+#discovery .stats{grid-template-columns:1fr}
+#discovery .stats>div{display:grid;grid-template-columns:76px 1fr;align-items:center;padding:18px 0}
+#discovery .stats>div+div{border-left:none;border-top:1px solid #898db94d}
+#discovery .stats b{font-size:36px;margin:0}
+#discovery .stats span{font-size:14px}}
+</style><footer id="end15"><img width="2172" height="724" alt="" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@58c2134c440b827438bd442a830f054a09fc2431/onboarding-v18/valley.png"><h2>A little less paperwork.<br>A little more thinking.</h2></footer>
+<script>
+(()=>{let root=document.documentElement,m=document.getElementById('mode12'),up=document.getElementById('up12')
+function paint(){let dark=root.dataset.mode==='night';m.textContent=dark?'☼':'☾';m.setAttribute('aria-pressed',String(dark))}
+paint();m.onclick=()=>{root.dataset.mode=root.dataset.mode==='night'?'day':'night';paint();try{localStorage.studioMode=root.dataset.mode}catch{}}
+function track(){up.hidden=document.getElementById('decisions').getBoundingClientRect().top>innerHeight*.48}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track()})()
+</script><script>
+const bar7=document.getElementById('nav7'),toggle7=document.getElementById('toggle7'),menu7=document.getElementById('menu7');
+function open7(value){bar7.toggleAttribute('data-open',value);toggle7.setAttribute('aria-expanded',String(value))}
+toggle7.onclick=()=>open7(!bar7.hasAttribute('data-open'));
+menu7.onclick=()=>open7(false);
+document.addEventListener('click',e=>{if(!bar7.contains(e.target))open7(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar7.hasAttribute('data-open')){open7(false);toggle7.focus()}});
+bar7.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar7.contains(e.relatedTarget))open7(false)});
+function progress7(){
+let p=Math.min(100,Math.round(100*scrollY/Math.max(1,document.getElementById('other8').offsetTop-innerHeight*.75)));
+bar7.style.setProperty('--pct',p+'%');document.getElementById('value7').textContent=p+'%';
+let active=menu7.querySelector('.active');document.getElementById('chapter7').textContent=active?active.textContent:'Overview';
+for(const a of menu7.children)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+addEventListener('scroll',progress7,{passive:true});addEventListener('resize',()=>{open7(false);progress7()});addEventListener('load',progress7);progress7()
+</script>
+
+<script>
+const el=id=>document.getElementById(id);
+function show(id){for(const panel of document.querySelectorAll('.panel'))panel.hidden=panel.id!==id;
+el('book').setAttribute('aria-pressed',id!=='history');el('audit').setAttribute('aria-pressed',id==='history')}
+el('book').onclick=()=>show('jobs');el('audit').onclick=()=>show('history');
+
+
+</script><script>document.fonts.ready.then(()=>document.querySelectorAll("#steps5 [aria-pressed=true],#tools [aria-pressed=true]").forEach(revealTab))</script></html>
+
+<!--Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+
+
