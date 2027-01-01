@@ -1,818 +1,472 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unified Vulnerability Dashboard — Yuvrajsinh Jadeja</title>
-  <meta name="description" content="Designing a unified vulnerability management dashboard that replaces siloed security reporting with a single, BU-organized view of attack surface risk.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <style>
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-    :root{
-      --bg:#F5F0E8;--bg2:#EDE8DC;--bg3:#E3DDD0;
-      --ink:#1A1208;--ink2:#3D3629;--muted:#8A7E6E;
-      --border:rgba(26,18,8,.10);
-      --f-display:'Space Grotesk',Georgia,serif;
-      --f-body:'DM Sans',system-ui,sans-serif;
-      --ease:cubic-bezier(0.16,1,0.3,1);
-      --c-bg:#0A0F1C;--c-bg2:#0D1520;--c-bg3:#111B27;
-      --c-accent:#14B8A6;--c-accent2:#2DD4BF;--c-glow:#0D9488;
-      --c-success:#34C17B;--c-warn:#F5A623;--c-danger:#E84545;
-      --c-soft:#F0FDFA;--c-muted:#4D7A75;
-      --c-rule:rgba(255,255,255,.06);
-    }
-    html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;overflow-x:hidden;cursor:none;}
-    a{color:inherit;text-decoration:none;}
-    img{display:block;max-width:100%;}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="canonical" href="https://yuvrajsinh-portfolio.vercel.app/case-study/ciso-dashboard">
+<meta name="description" content="How Yuvrajsinh Jadeja designed a unified ServiceNow dashboard for CISOs and vulnerability managers to compare exposure, track goals and prioritise remediation.">
+<meta property="og:title" content="CISO Dashboard · Yuvrajsinh Jadeja">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yuvrajsinh-portfolio.vercel.app/case-study/ciso-dashboard">
+<meta property="og:image" content="https://yuvrajsinh-portfolio.vercel.app/studio-preview.jpg">
+<title>CISO Dashboard · Yuvrajsinh Jadeja</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/inter-400.ttf)}@font-face{font-family:Inter;font-weight:600;src:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/inter-600.ttf)}@font-face{font-family:Inter;font-weight:700;src:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/inter-700.ttf)}@font-face{font-family:Space;font-weight:700;src:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/space-700.ttf)}@font-face{font-family:Manrope;font-weight:750;src:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/manrope-750.ttf)}
+*{box-sizing:border-box}body{--bg:#f7f9f6;--ink:#0e3035;--mut:#496367;--line:#d8e3df;--accent:#007568;--chip:#ddf3ea;--glass:#ffffffcf;--card:#fff;--danger:#b54823;margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,sans-serif}
+body.dark{--bg:#071b20;--ink:#edf9f5;--mut:#aac2c2;--line:#29464a;--accent:#a6eaac;--chip:#21443f;--glass:#102b31ea;--card:#102930;--danger:#ffb58c}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;padding:0}button:hover,a:hover{color:var(--accent)}button:focus-visible,a:focus-visible{outline:3px solid #26a68d;outline-offset:3px}
+header,nav,.meter7,.return7,.flex,.switch,.tabs,.meta,.row{display:flex;align-items:center;gap:9px}:root{--studio-width:min(89%,1320px)}header{width:var(--studio-width);margin:14px auto;position:relative;z-index:5;font:600 13px Inter}
+nav,.return7,.meter7,#toggle7,#mode12,.switch{background:var(--glass);border:1px solid var(--line);border-radius:30px;box-shadow:0 4px 18px #122a3510;backdrop-filter:blur(16px)}
+.return7,.meter7{padding:0 17px;height:46px}.meter7{margin-left:auto}.meter7 span{width:19px;height:19px;border-radius:100%;border:3px solid var(--line)}nav{position:absolute;left:50%;transform:translateX(-50%);padding:4px;gap:0}nav a,.switch button,.tabs button{padding:10px 14px;border-radius:24px;white-space:nowrap}nav a:hover,nav .on,.tabs .on{background:var(--chip);color:var(--accent)}
+#toggle7,#chapter7,.sun19,.dark .moon19{display:none}#mode12,#toggle7{width:44px;height:44px;place-items:center}#mode12,.dark .sun19{display:grid}
+main{position:relative;isolation:isolate}main:before{content:'';position:absolute;inset:-65px 0 0;background:radial-gradient(ellipse at 77% 45%,#55bea621,transparent 54%);z-index:-1;pointer-events:none}
+section,.review{width:min(88%,1170px);margin:auto}section{display:grid;grid-template-columns:44% 52%;gap:4%;align-items:center;min-height:clamp(560px,69vh,810px);padding:64px 0}
+label,.eyebrow{font:600 11px/1.5 Inter;letter-spacing:1.65px;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,big{font-family:Space,sans-serif;letter-spacing:-.055em;line-height:1.02;margin:0}h1{font-size:clamp(45px,5vw,70px);margin:24px 0}em{font-style:normal;color:var(--accent)}p{color:var(--mut);line-height:1.7;margin:0;max-width:440px;font-size:17px}.meta{margin:26px 0;gap:15px;font-size:13px;flex-wrap:wrap}.meta span{border-left:1px solid var(--line);padding-left:15px;color:var(--mut)}.jump{font-weight:600;color:var(--accent);font-size:14px}
+.panel{border-radius:22px;border:1px solid var(--line);background:var(--card);padding:28px;box-shadow:0 24px 48px -24px #09373836;position:relative}.flex,.row,.review{justify-content:space-between}.flex{flex-wrap:wrap}h2{font-size:25px}h3{font-size:20px;letter-spacing:-.035em}small{font-size:12px;color:var(--mut)}.tabs{gap:0;background:var(--bg);padding:4px;border-radius:25px;font:600 12px Inter}.tabs button{flex:1}.row{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}.tag{font-size:12px;padding:5px 10px;background:var(--chip);border-radius:20px;color:var(--accent);font-weight:600}.risk{color:var(--danger);background:#ea77301c}
+.city{background:#092e35;color:#f4fff9;border:0;overflow:hidden;display:flex;flex-direction:column;gap:12px;--mut:#afd0cd;--line:#305157;--accent:#bcf795;--chip:#264d45;--danger:#ffb286}
+.city svg{width:100%;display:block}.city .row{padding:0 0 14px}.city button{font-size:12px;flex:1;padding:9px 0;border-radius:10px;border:1px solid #ffffff24}.city button.on{background:#d0faad;color:#123831}
+figcaption{text-align:center;font-size:11px;color:var(--mut);margin-top:15px}
+.review{border-top:1px solid var(--line);padding:22px 0 36px;display:flex;gap:16px;align-items:center}.switch{padding:5px;gap:2px;font:600 13px Inter}.switch .on{background:var(--ink);color:var(--bg)}.review p{font-size:13px;max-width:410px}
+.chart{margin:25px 0;border-block:1px solid var(--line);padding:20px 0}.chart svg{width:100%;display:block;margin:14px 0 5px}big{font-size:52px;font-weight:700}.track{background:var(--line);height:7px;border-radius:10px;overflow:hidden;margin-top:10px}.track div{height:100%;background:var(--accent);border-radius:8px}.target{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:22px;margin:32px 0}.gauge{border-radius:50%;aspect-ratio:1;background:conic-gradient(var(--accent) var(--pct),var(--line) 0);display:grid;place-items:center}.gauge div{background:var(--card);border-radius:50%;width:87%;aspect-ratio:1;display:grid;place-content:center;text-align:center}input{accent-color:var(--accent);width:100%;margin:18px 0 6px}.call{padding:16px;background:var(--chip);border-radius:13px;font-size:14px}.detail{margin:0 auto 60px;width:min(88%,1170px);padding:26px;border:1px solid var(--line);border-radius:16px}.detail p{max-width:720px;margin-top:12px}.detail[hidden]{display:none}
+@media(max-width:960px){nav,.meter7{display:none}#toggle7{display:grid;margin-left:auto}nav.open{display:grid;transform:none;left:auto;right:0;top:54px;width:240px;border-radius:17px;padding:8px}section{grid-template-columns:1fr;gap:36px;padding:50px 0;width:min(89%,610px)}h1{font-size:clamp(40px,8vw,64px)}p{max-width:560px;font-size:16px}.review{flex-direction:column;text-align:center}.panel{padding:20px}.switch button{padding:10px 11px}.target{gap:14px}big{font-size:40px}}
+@media(max-width:520px){.panel{padding:16px;border-radius:16px}.city button{font-size:10px}.city .flex{gap:4px}.city h3{font-size:16px}.row{font-size:12px}.tabs button{padding:10px 8px;font-size:11px}.meta{font-size:12px;gap:9px}.meta span{padding-left:9px}.target{grid-template-columns:42% 1fr}.target big{font-size:30px}.switch{font-size:11px}.switch button{padding:11px 8px}.city small{font-size:10px}.city .tag{font-size:10px}.return7{padding:0 13px}.panel h2{font-size:21px}}
+@media(max-width:960px){body{padding-bottom:60px}.switch{position:fixed;bottom:14px;z-index:10;left:50%;transform:translateX(-50%)}.review{padding:14px 0}.switch button{padding:11px 10px}}@media(min-width:961px){section{padding:38px 0}.review{padding:16px 0}} #toggle7[aria-expanded=false] svg:last-child,#toggle7[aria-expanded=true] svg:first-of-type{display:none}
+h1{font:750 clamp(45px,4.7vw,68px)/1.055 Manrope,sans-serif;letter-spacing:-.064em;margin:22px 0 26px}
+section{grid-template-columns:43% 53%;padding:54px 0 42px;min-height:calc(100svh - 100px)}
+main:before{background:radial-gradient(ellipse at 79% 42%,#47b79926,transparent 55%)}
+.city{background:radial-gradient(ellipse at 50% 37%,#13464b,#082b32 72%);padding:24px 26px;gap:0;box-shadow:0 28px 60px -26px #00252e66}
+.city .tabs{background:#041f25;padding:4px;flex:0 0 auto}
+.city button{border:0;padding:9px 13px;border-radius:24px;font-weight:600;color:#c2d9d9}
+.city button:hover{background:#25525a;color:white}.city .on:hover{background:#d0faad;color:#102930}
+.city .top{padding-bottom:17px;border-bottom:1px solid #ffffff20}
+.city .numbers{margin-top:16px;display:flex;gap:14px;align-items:center}
+.numbers big{font-size:42px}.numbers strong{font-size:14px;display:block}
+.good{color:#c5f7ac!important}.bad{color:#ffb691!important}
+.city .spark{width:105px;margin-left:auto}
+.city .map{margin:-8px auto -6px;width:96%;max-height:310px}
+.city .districts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.city .districts button{background:#ffffff08;border-radius:11px;border:1px solid #ffffff1c;text-align:left;padding:10px 12px;font-size:12px}
+.city .districts button.on{background:#d0faad13;color:#d0faad;border-color:#c8fa998c}
+.districts b{display:block;font:600 20px Space;margin-top:2px}
+.city .bottom{border-top:1px solid #ffffff20;margin-top:16px;padding-top:16px;font-size:13px;min-height:60px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.city .bottom .inspect{flex:none;background:#ffffff10}.city .bottom b{display:block;font-size:14px}.breakdown{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:8px}
+.city .track{margin-top:5px;height:4px}
+.city .kicker{font:600 11px Inter;letter-spacing:1.2px;text-transform:uppercase;color:#c0dbda}
+.city .map g[data-unit]:hover{filter:brightness(1.22)}
+.meta{margin:27px 0}
+.detail{margin-top:22px}
+@media(max-width:1100px){.city{padding:18px}.city .kicker{font-size:10px}.city .tabs button{padding:9px;font-size:11px}}
+@media(max-width:960px){section{grid-template-columns:1fr;min-height:auto;padding:44px 0 20px}body{padding:0}h1{font-size:clamp(42px,8vw,62px)}}
+@media(max-width:540px){.city .top{justify-content:center}.city .tabs{width:100%}.city .kicker{display:none}.city .districts button{font-size:10px;padding:8px 4px;text-align:center}.city .districts{gap:4px}.city{padding:14px}.city .spark{width:58px}.city .numbers{gap:8px}.numbers strong{font-size:12px}.city .map{width:100%;margin:0}.city .bottom{font-size:11px}.city .bottom b{font-size:12px}.city .bottom small{font-size:10px}.breakdown{gap:4px}.city .bottom .breakdown small{font-size:9px}.city .tag{padding:5px 6px}.meta{margin:20px 0}section{padding-top:28px}.city .top{padding-bottom:12px}h1{margin:16px 0 20px}}
 
-    /* CURSOR */
-    #cur{position:fixed;width:9px;height:9px;background:var(--c-accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease);}
-    #cur.big{width:44px;height:44px;background:transparent;border:1.5px solid var(--c-accent);}
-    #curf{position:fixed;width:32px;height:32px;border:1px solid rgba(20,184,166,.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
-
-    /* LOADER */
-    #loader{position:fixed;inset:0;background:var(--c-bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
-    #loader.out{opacity:0;pointer-events:none;transition:opacity .7s var(--ease);}
-    .loader-word{font-family:var(--f-display);font-size:clamp(28px,5vw,56px);font-weight:300;font-style:italic;color:var(--c-soft);letter-spacing:-.03em;opacity:.7;}
-    .loader-bar{width:120px;height:1px;background:var(--c-rule);position:relative;overflow:hidden;}
-    .loader-bar::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--c-accent);animation:lbar 1.2s var(--ease) forwards;}
-    @keyframes lbar{to{left:0;}}
-
-    /* NAV */
-    nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border-color .4s;}
-    nav.scrolled{background:rgba(10,22,40,.92);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--c-rule);}
-    .nav-logo{font-family:var(--f-display);font-size:17px;font-weight:600;letter-spacing:-.01em;color:rgba(238,243,255,.7);}
-    .nav-back{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.35);transition:color .2s,gap .2s var(--ease);}
-    .nav-back::before{content:'90';}
-    .nav-back:hover{color:var(--c-accent2);gap:14px;}
-
-    /* HERO */
-    .hero{min-height:100svh;background:var(--c-bg);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 56px 72px;position:relative;overflow:hidden;}
-    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
-    .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 20%,rgba(20,184,166,.12) 0%,transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(13,148,136,.08) 0%,transparent 50%);}
-    .hero-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(20,184,166,.010) 3px,rgba(20,184,166,.010) 4px);}
-    .hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--c-accent2);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
-    .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--c-accent);}
-    .hero-h1{font-family:var(--f-display);font-size:clamp(60px,9vw,136px);font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--c-soft);margin-bottom:48px;max-width:1100px;}
-    .hero-h1 em{font-style:italic;color:var(--c-accent2);}
-    .hero-meta-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--c-rule);border-radius:4px;overflow:hidden;max-width:920px;}
-    .hm{padding:18px 22px;border-right:1px solid var(--c-rule);}
-    .hm:last-child{border-right:none;}
-    .hm-l{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:5px;}
-    .hm-v{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.65);}
-
-    /* ═══ HERO FLOATING CHIPS ═══ */
-    #hero-floats{position:absolute;inset:0;pointer-events:none;z-index:3;}
-    .hf{position:absolute;opacity:0;pointer-events:auto;}
-
-    /* Base chip */
-    .hfi{
-      background:rgba(10,15,26,0.88);
-      backdrop-filter:blur(20px) saturate(140%);
-      border:1px solid rgba(255,255,255,0.08);
-      border-radius:8px;
-      padding:11px 13px;
-      font-family:var(--f-body);
-      color:var(--c-soft);
-      box-shadow:0 4px 28px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.04);
-    }
-    .hfi-label{font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:8px;}
-    .hfi-title{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:2px;}
-    .hfi-sub{font-size:9.5px;color:rgba(255,255,255,.32);margin-top:3px;}
-
-    /* Severity badges */
-    .sev-badges{display:flex;gap:5px;flex-wrap:wrap;}
-    .sev-b{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:100px;font-size:9.5px;font-weight:600;}
-    .sev-b::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
-    .sb-crit{background:rgba(232,69,69,.16);color:#F87171;border:1px solid rgba(232,69,69,.22);}
-    .sb-high{background:rgba(245,166,35,.16);color:#FBBF24;border:1px solid rgba(245,166,35,.22);}
-    .sb-med{background:rgba(234,179,8,.16);color:#FDE68A;border:1px solid rgba(234,179,8,.22);}
-    .sb-low{background:rgba(20,184,166,.16);color:#2DD4BF;border:1px solid rgba(20,184,166,.22);}
-
-    /* Dashboard preview card */
-    .hfi-preview{background:rgba(8,12,22,.95);border:1px solid rgba(255,255,255,.05);border-radius:5px;padding:10px;margin-bottom:9px;}
-    .prev-bars{display:flex;align-items:flex-end;gap:3px;height:26px;margin-bottom:6px;}
-    .prev-bar{border-radius:2px 2px 0 0;width:11px;}
-    .prev-divider{height:1px;background:rgba(255,255,255,.05);margin:0 0 5px;}
-    .prev-footer{display:flex;justify-content:space-between;}
-    .prev-ft{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;}
-
-    /* Metric tokens (like colour tokens) */
-    .mrows{display:flex;flex-direction:column;gap:5px;}
-    .mrow{display:flex;align-items:center;gap:7px;}
-    .mrow-sq{width:7px;height:7px;border-radius:2px;flex-shrink:0;}
-    .mrow-key{font-size:9.5px;color:rgba(255,255,255,.45);flex:1;font-family:monospace;}
-    .mrow-val{font-size:9px;color:rgba(255,255,255,.28);font-family:monospace;}
-
-    /* Status pills */
-    .status-pills{display:flex;gap:5px;flex-wrap:wrap;}
-    .pill{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:100px;font-size:9.5px;font-weight:600;}
-    .pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
-    .pill-a{background:rgba(20,184,166,.16);color:#2DD4BF;border:1px solid rgba(20,184,166,.22);}
-    .pill-d{background:rgba(52,193,123,.16);color:#6EE7B7;border:1px solid rgba(52,193,123,.22);}
-    .pill-p{background:rgba(245,166,35,.16);color:#FCD34D;border:1px solid rgba(245,166,35,.22);}
-
-    /* Domain buttons */
-    .d-btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
-    .d-btn{padding:4px 9px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.04em;}
-    .d-host{background:rgba(20,184,166,.22);color:#2DD4BF;border:1px solid rgba(20,184,166,.28);}
-    .d-cont{background:rgba(99,102,241,.18);color:#A5B4FC;border:1px solid rgba(99,102,241,.24);}
-    .d-conf{background:rgba(245,166,35,.18);color:#FCD34D;border:1px solid rgba(245,166,35,.24);}
-    .d-app{background:rgba(239,68,68,.18);color:#FCA5A5;border:1px solid rgba(239,68,68,.24);}
-
-    /* Target form rows */
-    .t-rows{display:flex;flex-direction:column;gap:5px;margin-top:6px;}
-    .t-row{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;font-size:9.5px;color:rgba(255,255,255,.42);}
-    .t-success{background:rgba(52,193,123,.1);border-color:rgba(52,193,123,.2);color:#6EE7B7;font-size:9px;}
-
-    /* Scan coverage */
-    .scan-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
-    .scan-head-l{font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.28);flex:1;}
-    .scan-head-arr{font-size:9px;color:rgba(255,255,255,.18);}
-    .scan-row{display:flex;align-items:center;gap:10px;}
-    .scan-pct{font-size:15px;font-weight:700;color:var(--c-accent2);}
-    .scan-track{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px;}
-    .scan-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--c-glow),var(--c-accent2));}
-    .scan-note{font-size:9px;color:rgba(255,255,255,.22);}
-
-    /* Toggles */
-    .tgl-rows{display:flex;flex-direction:column;gap:7px;margin-top:6px;}
-    .tgl-row{display:flex;align-items:center;justify-content:space-between;gap:18px;}
-    .tgl-name{font-size:10.5px;color:rgba(255,255,255,.55);}
-    .tgl{width:26px;height:14px;border-radius:7px;position:relative;flex-shrink:0;}
-    .tgl::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;top:2px;}
-    .tgl-on{background:var(--c-accent);}
-    .tgl-on::after{right:2px;}
-    .tgl-off{background:rgba(255,255,255,.18);}
-    .tgl-off::after{left:2px;}
-
-    /* Chip positions — center-right layout (like design system hero) */
-    .hf1{top:17%;left:37%;}
-    .hf2{top:30%;left:53%;}
-    .hf3{top:53%;left:40%;}
-    .hf4{top:8%;right:3%;}
-    .hf5{top:26%;right:3%;}
-    .hf6{top:42%;right:3%;}
-    .hf7{top:57%;right:3%;}
-    .hf8{top:72%;right:3%;}
-
-    /* SECTION SHELL */
-    .s{padding:96px 56px;}
-    .s-alt{background:var(--bg2);}
-    .s-dark{background:var(--c-bg);color:var(--c-soft);}
-    .s-dark2{background:var(--c-bg2);color:var(--c-soft);}
-    .s-label{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
-    .s-label-inv{color:rgba(255,255,255,.32);}
-    .s-h2{font-family:var(--f-display);font-size:clamp(34px,4.5vw,58px);font-weight:400;line-height:1.05;letter-spacing:-.025em;margin-bottom:28px;}
-    .s-h2 em{font-style:italic;color:var(--c-accent);}
-    .s-h2-inv{color:var(--c-soft);}
-    .s-h2-inv em{color:var(--c-accent2);}
-    .s-body{font-size:16px;line-height:1.82;color:var(--ink2);max-width:640px;}
-    .s-body strong{color:var(--ink);font-weight:600;}
-    .s-body-inv{color:rgba(255,255,255,.5);}
-    .s-body-inv strong{color:var(--c-soft);}
-    .divider{width:36px;height:1px;background:var(--c-accent);margin:28px 0;}
-
-    /* LAYOUT */
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-    .two-col-3-2{grid-template-columns:3fr 2fr;}
-
-    /* SIGNALS */
-    .signals-card{background:var(--bg2);border-radius:6px;padding:36px;border:1px solid var(--border);}
-    .signal{margin-bottom:28px;}
-    .signal:last-child{margin-bottom:0;}
-    .signal-num{font-family:var(--f-display);font-size:44px;font-weight:300;color:var(--c-accent);line-height:1;}
-    .signal-desc{font-size:13px;color:var(--muted);margin-top:4px;}
-    .signal-sep{height:1px;background:var(--border);margin:20px 0;}
-
-    /* METHOD CARDS */
-    .methods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:48px;}
-    .method-card{padding:36px 32px;background:var(--bg3);border-radius:3px;}
-    .method-num{font-family:var(--f-display);font-size:48px;font-weight:300;color:rgba(26,18,8,.08);line-height:1;margin-bottom:16px;}
-    .method-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;}
-    .method-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
-
-    /* INSIGHTS */
-    .insights-list{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
-    .insight{display:grid;grid-template-columns:52px 1fr;gap:24px;align-items:start;padding:32px;background:var(--bg2);border-radius:3px;border-left:3px solid transparent;transition:border-color .25s,background .25s;}
-    .insight:hover{border-left-color:var(--c-accent);background:rgba(20,184,166,.04);}
-    .insight-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(26,18,8,.12);line-height:1;padding-top:4px;}
-    .insight-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
-    .insight-body{font-size:14px;color:var(--muted);line-height:1.68;}
-
-    /* PULL QUOTE */
-    .pullquote{padding:72px 56px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .pullquote blockquote{font-family:var(--f-display);font-size:clamp(24px,3.5vw,48px);font-weight:300;line-height:1.25;letter-spacing:-.025em;max-width:920px;}
-    .pullquote blockquote em{font-style:italic;color:var(--c-accent);}
-    .pullquote cite{display:block;margin-top:24px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal;}
-
-    /* HMW */
-    .hmw-list{display:flex;flex-direction:column;gap:12px;margin-top:40px;}
-    .hmw{padding:24px 32px;border:1px solid var(--border);border-radius:4px;display:flex;gap:20px;align-items:flex-start;transition:border-color .25s,background .25s;}
-    .hmw:hover{border-color:var(--c-accent);background:rgba(20,184,166,.04);}
-    .hmw-q{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-accent);flex-shrink:0;padding-top:5px;white-space:nowrap;}
-    .hmw-text{font-family:var(--f-display);font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.01em;}
-
-    /* PROCESS */
-    .process-flow{display:flex;gap:3px;margin-top:48px;overflow-x:auto;}
-    .pf-step{flex:1;min-width:160px;padding:32px 26px;background:var(--bg2);border-radius:3px;position:relative;}
-    .pf-step::after{content:'92';position:absolute;right:-16px;top:32px;font-size:16px;color:var(--muted);z-index:2;}
-    .pf-step:last-child::after{display:none;}
-    .pf-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(26,18,8,.1);line-height:1;margin-bottom:14px;}
-    .pf-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
-    .pf-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
-
-    /* GALLERY */
-    .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;}
-    .gallery-img-wrap{overflow:hidden;border-radius:6px;border:1px solid rgba(20,184,166,.14);background:var(--c-bg2);position:relative;}
-    .gallery-img-wrap img{width:100%;display:block;transition:transform .7s var(--ease);}
-    .gallery-img-wrap:hover img{transform:scale(1.015);}
-    /* Crop top nav bar (ServiceNow logo) — side-by-side size */
-    .gallery-img-wrap.crop-logo{height:clamp(260px,28vw,850);}
-    .gallery-img-wrap.crop-logo img{margin-top:-38px;width:100%;height:auto;}
-    /* Small gallery items (targets, biz criticality) */
-    .gallery-img-wrap.gallery-sm{}
-    .gallery-cap{font-size:11.5px;color:var(--muted);margin-top:10px;letter-spacing:.02em;line-height:1.55;}
-    .gallery-cap strong{color:var(--ink2);font-weight:600;}
-    .gallery-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-accent2);background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.2);border-radius:3px;padding:3px 8px;margin-bottom:10px;}
-
-    /* TARGET FEATURE */
-    .target-feature{background:var(--c-bg);color:var(--c-soft);padding:96px 56px;}
-    .target-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-    .target-screen-wrap{overflow:hidden;border-radius:6px;border:1px solid rgba(20,184,166,.18);}
-    .target-screen-wrap img{width:100%;display:block;}
-
-    /* DECISIONS */
-    .decisions{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
-    .decision{display:grid;grid-template-columns:1fr 1fr;border-radius:4px;overflow:hidden;}
-    .dec-l{padding:40px;background:var(--bg2);}
-    .dec-r{padding:40px;background:var(--bg3);}
-    .dec-num{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-accent);margin-bottom:12px;}
-    .dec-q{font-family:var(--f-display);font-size:25px;font-weight:400;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px;}
-    .dec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
-    .dec-why{font-size:14.5px;line-height:1.72;color:var(--muted);}
-    .dec-why strong{color:var(--ink);font-weight:600;}
-
-    /* OUTCOMES */
-    .outcomes-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:48px;}
-    .outcome-card{padding:40px 32px;background:rgba(255,255,255,.04);border-radius:4px;text-align:center;}
-    .outcome-n{font-family:var(--f-display);font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1;letter-spacing:-.04em;color:var(--c-accent2);margin-bottom:10px;}
-    .outcome-l{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);}
-
-    /* REFLECTION */
-    .refl-list{display:flex;flex-direction:column;margin-top:48px;}
-    .refl{padding:28px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:200px 1fr;gap:40px;}
-    .refl:first-child{border-top:1px solid var(--border);}
-    .refl-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px;}
-    .refl-text{font-size:15.5px;line-height:1.8;color:var(--muted);}
-    .refl-text strong{color:var(--ink);font-weight:600;}
-
-    /* NEXT */
-    .next-section{padding:96px 56px;background:var(--bg2);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    .next-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
-    .next-title{font-family:var(--f-display);font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.03em;margin-bottom:28px;}
-    .next-title em{font-style:italic;color:#7B35ED;}
-    .next-sub{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:32px;}
-    .next-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border:1.5px solid var(--border);border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,gap .25s var(--ease);}
-    .next-btn:hover{background:var(--c-accent);color:#fff;border-color:var(--c-accent);gap:16px;}
-
-    /* GRAIN */
-    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;}
-
-    /* REVEAL */
-    .reveal{opacity:0;transform:translateY(28px);}
-
-    /* RESPONSIVE */
-    @media(max-width:960px){
-      nav,.hero,.s,.pullquote,.next-section,.target-feature{padding-left:24px;padding-right:24px;}
-      .hero-meta-grid{grid-template-columns:repeat(3,1fr);}
-      .hm:nth-child(4),.hm:nth-child(5){display:none;}
-      .two-col,.two-col-3-2,.target-inner{grid-template-columns:1fr;gap:48px;}
-      .methods-grid,.outcomes-row{grid-template-columns:1fr;}
-      .decision{grid-template-columns:1fr;}
-      .refl{grid-template-columns:1fr;gap:8px;}
-      .next-section{grid-template-columns:1fr;}
-      .gallery-grid{grid-template-columns:1fr;}
-      #hero-floats{display:none;}
-    }
-  </style>
-</head>
-<body>
-
-<div id="cur"></div>
-<div id="curf"></div>
-
-<div id="loader">
-  <span class="loader-word">Loading&#8230;</span>
-  <div class="loader-bar"></div>
-</div>
-
-<nav id="nav">
-  <a href="/" class="nav-logo">Yuvrajsinh Jadeja</a>
-  <a href="/#work" class="nav-back">All Work</a>
-</nav>
-
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-scan"></div>
-
-  <!-- FLOATING UI CHIPS -->
-  <div id="hero-floats">
-
-    <!-- hf1: SEVERITY · 4 LEVELS — like VARIANTS+STATES -->
-    <div class="hf hf1" data-depth="0.50">
-      <div class="hfi">
-        <div class="hfi-label">Severity &middot; 4 Levels</div>
-        <div class="sev-badges">
-          <span class="sev-b sb-crit">Critical</span>
-          <span class="sev-b sb-high">High</span>
-          <span class="sev-b sb-med">Medium</span>
-          <span class="sev-b sb-low">Low</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- hf2: UNIFIED RISK DASHBOARD — large card like Design System · Shadcn -->
-    <div class="hf hf2" data-depth="0.42">
-      <div class="hfi" style="min-width:196px;">
-        <div class="hfi-preview">
-          <div class="prev-bars">
-            <div class="prev-bar" style="height:100%;background:rgba(232,69,69,.65);"></div>
-            <div class="prev-bar" style="height:75%;background:rgba(245,166,35,.65);"></div>
-            <div class="prev-bar" style="height:55%;background:rgba(234,179,8,.5);"></div>
-            <div class="prev-bar" style="height:38%;background:rgba(20,184,166,.55);"></div>
-            <div class="prev-bar" style="height:62%;background:rgba(232,69,69,.4);"></div>
-            <div class="prev-bar" style="height:44%;background:rgba(245,166,35,.4);"></div>
-            <div class="prev-bar" style="height:28%;background:rgba(20,184,166,.45);"></div>
-            <div class="prev-bar" style="height:18%;background:rgba(20,184,166,.6);"></div>
-          </div>
-          <div class="prev-divider"></div>
-          <div class="prev-footer">
-            <span class="prev-ft" style="color:rgba(255,255,255,.22);">BU VIEW</span>
-            <span class="prev-ft" style="color:rgba(20,184,166,.55);">4 monitored</span>
-          </div>
-        </div>
-        <div class="hfi-title">Unified Risk Dashboard</div>
-        <div class="hfi-sub">749 vulnerabilities &middot; 4 business units</div>
-      </div>
-    </div>
-
-    <!-- hf3: SCAN COVERAGE — like SPACING chip -->
-    <div class="hf hf3" data-depth="0.58">
-      <div class="hfi" style="min-width:220px;">
-        <div class="scan-head">
-          <span class="scan-head-l">Scan Coverage</span>
-          <span class="scan-head-arr">&#8594;</span>
-        </div>
-        <div class="scan-row">
-          <span class="scan-pct">94%</span>
-          <div class="scan-track"><div class="scan-fill" style="width:94%"></div></div>
-          <span class="scan-note">of assets</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- hf4: RISK METRICS — like COLOUR TOKENS -->
-    <div class="hf hf4" data-depth="0.35">
-      <div class="hfi" style="min-width:206px;">
-        <div class="hfi-label">Risk Metrics</div>
-        <div class="mrows">
-          <div class="mrow"><div class="mrow-sq" style="background:#14B8A6;"></div><span class="mrow-key">mttr</span><span class="mrow-val">--value-12days</span></div>
-          <div class="mrow"><div class="mrow-sq" style="background:#2DD4BF;"></div><span class="mrow-key">scan-coverage</span><span class="mrow-val">--value-94pct</span></div>
-          <div class="mrow"><div class="mrow-sq" style="background:#34C17B;"></div><span class="mrow-key">remediation</span><span class="mrow-val">--value-73pct</span></div>
-          <div class="mrow"><div class="mrow-sq" style="background:#E84545;"></div><span class="mrow-key">sla-breach</span><span class="mrow-val">--value-0</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- hf5: INCIDENT STATUS — like BADGE -->
-    <div class="hf hf5" data-depth="0.52">
-      <div class="hfi">
-        <div class="hfi-label">Incident Status</div>
-        <div class="status-pills">
-          <span class="pill pill-a">Active</span>
-          <span class="pill pill-d">Remediated</span>
-          <span class="pill pill-p">In Progress</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- hf6: VULNERABILITY · 4 DOMAINS — like BUTTON 4 VARIANTS -->
-    <div class="hf hf6" data-depth="0.46">
-      <div class="hfi">
-        <div class="hfi-label">Vulnerability &middot; 4 Domains</div>
-        <div class="d-btns">
-          <span class="d-btn d-host">Host</span>
-          <span class="d-btn d-cont">Container</span>
-          <span class="d-btn d-conf">Config</span>
-          <span class="d-btn d-app">App</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- hf7: TARGET SETTING — like INPUT 4 VARIANTS -->
-    <div class="hf hf7" data-depth="0.56">
-      <div class="hfi" style="min-width:192px;">
-        <div class="hfi-label">Target &middot; 3 Variants</div>
-        <div class="t-rows">
-          <div class="t-row">Reduce P1 vulns by 40%</div>
-          <div class="t-row" style="color:rgba(255,255,255,.22);">Q2 2024 &middot; Engineering BU</div>
-          <div class="t-row t-success">&#10003; Target saved successfully</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- hf8: PLATFORM FEATURES — like TOGGLE -->
-    <div class="hf hf8" data-depth="0.40">
-      <div class="hfi" style="min-width:180px;">
-        <div class="hfi-label">Platform Features</div>
-        <div class="tgl-rows">
-          <div class="tgl-row">
-            <span class="tgl-name">Auto-scan enabled</span>
-            <div class="tgl tgl-on"></div>
-          </div>
-          <div class="tgl-row">
-            <span class="tgl-name">BU Role Access</span>
-            <div class="tgl tgl-on"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- /hero-floats -->
-
-  <div class="hero-eyebrow" style="position:relative;z-index:4;">Vulnerability Management UX &middot; Enterprise Security</div>
-  <h1 class="hero-h1" style="position:relative;z-index:4;">One view.<br><em>Every</em> attack<br>surface.</h1>
-  <div class="hero-meta-grid" style="position:relative;z-index:4;">
-    <div class="hm"><div class="hm-l">My Role</div><div class="hm-v">Lead Product Designer</div></div>
-    <div class="hm"><div class="hm-l">Platform</div><div class="hm-v">Enterprise SaaS</div></div>
-    <div class="hm"><div class="hm-l">Domain</div><div class="hm-v">Security / VulnMgmt</div></div>
-    <div class="hm"><div class="hm-l">Duration</div><div class="hm-v">18 months</div></div>
-    <div class="hm"><div class="hm-l">Outcome</div><div class="hm-v">2&times; faster posture assessment</div></div>
-  </div>
-</section>
-
-<!-- ═══ BRIEF ═══ -->
-<section class="s reveal">
-  <div class="two-col two-col-3-2">
-    <div>
-      <div class="s-label">01 &#8212; The Brief</div>
-      <h2 class="s-h2">Siloed vulnerability reporting. No single picture of <em>risk.</em></h2>
-      <div class="divider"></div>
-      <p class="s-body">Security organizations managing modern infrastructure face a fragmented vulnerability reporting landscape. Dashboards for host vulnerabilities, configuration risks, container security gaps, and application flaws each lived in separate silos &#8212; different severity taxonomies, different reporting cadences, different definitions of &#8220;critical.&#8221;</p>
-      <p class="s-body" style="margin-top:20px;">For vulnerability managers reporting to CISO and CSO leadership, this meant manually reconciling data from across the platform just to answer a single question: <em>what does our attack surface look like right now?</em></p>
-      <p class="s-body" style="margin-top:20px;">The goal: design a <strong>Unified Vulnerability Management Dashboard</strong> &#8212; a single place to understand full security posture across all asset types, organized by business unit, with the ability to set and track remediation targets.</p>
-    </div>
-    <div class="signals-card">
-      <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;">Problem signals from discovery research</div>
-      <div class="signal">
-        <div class="signal-num">Siloed views</div>
-        <div class="signal-desc">Vulnerability data was split across separate dashboards by asset type. Each used its own taxonomy with no way to roll up into a unified posture view.</div>
-      </div>
-      <div class="signal-sep"></div>
-      <div class="signal">
-        <div class="signal-num">&#8764;18 min</div>
-        <div class="signal-desc">Average time to answer &#8220;what is our current attack landscape?&#8221; A question that should take under 60 seconds required manual reconciliation across multiple reporting views.</div>
-      </div>
-      <div class="signal-sep"></div>
-      <div class="signal">
-        <div class="signal-num">No targets</div>
-        <div class="signal-desc">Teams could monitor current vulnerability state, but had no native way to set remediation goals, track progress against them, or surface that progress for leadership.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ DISCOVERY ═══ -->
-<section class="s s-alt reveal">
-  <div class="s-label">02 &#8212; Discovery</div>
-  <div class="two-col">
-    <div>
-      <h2 class="s-h2">The data existed. The <em>context</em> did not.</h2>
-      <div class="divider"></div>
-      <p class="s-body">Security platforms don&#8217;t suffer from data poverty. They suffer from <strong>information architecture poverty</strong>. Every scanner logs accurately within its own domain &#8212; but logs are not decisions. Discovery work with security teams surfaced a problem more organizational than technical.</p>
-      <p class="s-body" style="margin-top:20px;">When vulnerability managers needed to report upward, they were reconciling data across separate reporting views, each with its own definition of severity. <strong>Attack paths don&#8217;t respect dashboard boundaries.</strong> A misconfiguration in a container could expose a host vulnerability, which could be exploited via an application weakness &#8212; and no single view showed that chain.</p>
-    </div>
-    <div>
-      <p class="s-body">Security teams had built elaborate workarounds: spreadsheets, Slack threads, weekly email digests. The core insight arrived early: <strong>vulnerability managers weren&#8217;t asking &#8220;what happened?&#8221;</strong> They were asking &#8220;which team is most exposed, and how fast are they fixing it?&#8221;</p>
-      <p class="s-body" style="margin-top:16px;">No single view answered that question.</p>
-    </div>
-  </div>
-  <div class="methods-grid">
-    <div class="method-card">
-      <div class="method-num">01</div>
-      <div class="method-title">Stakeholder Interviews</div>
-      <div class="method-desc">Structured 60-min sessions with vulnerability managers and CISO/CSO stakeholders. Mapped decision-making workflows, reporting chains, and the exact questions leadership asked that existing views couldn&#8217;t answer.</div>
-    </div>
-    <div class="method-card">
-      <div class="method-num">02</div>
-      <div class="method-title">Workflow Shadowing</div>
-      <div class="method-desc">Observed vulnerability managers conducting their weekly posture reviews end-to-end. Mapped every dashboard-switch, manual reconciliation step, and workaround &#8212; surfacing the real workflow, not the intended one.</div>
-    </div>
-    <div class="method-card">
-      <div class="method-num">03</div>
-      <div class="method-title">Jobs-to-be-Done Analysis</div>
-      <div class="method-desc">Synthesized interview transcripts into core JTBD statements. Identified which jobs the existing reporting landscape supported, partially covered, or failed entirely &#8212; particularly target-setting and BU-level roll-ups.</div>
-    </div>
-    <div class="method-card">
-      <div class="method-num">04</div>
-      <div class="method-title">Competitive Audit</div>
-      <div class="method-desc">Analyzed competing vulnerability management platforms against identified user jobs. Found a consistent gap: no platform organized data by business unit or offered in-product target-setting as a first-class feature.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ INSIGHTS ═══ -->
-<section class="s reveal">
-  <div class="s-label">03 &#8212; What We Learned</div>
-  <h2 class="s-h2">Fragmented data, fragmented decisions &#8212; <em>one unified need.</em></h2>
-  <div class="divider"></div>
-  <p class="s-body">Discovery collapsed into four sharp insights &#8212; each a structural failure of how vulnerability data was organized, not a failure of the data itself.</p>
-  <div class="insights-list">
-    <div class="insight reveal">
-      <div class="insight-n">01</div>
-      <div>
-        <div class="insight-title">Business units &#8212; not asset types &#8212; are the unit of accountability</div>
-        <div class="insight-body">Vulnerability managers don&#8217;t think in terms of host vs. container vs. application. They think in terms of business ownership: which team owns this service, which BU is responsible. Organizing by asset type was the wrong axis for actual decision-making.</div>
-      </div>
-    </div>
-    <div class="insight reveal">
-      <div class="insight-n">02</div>
-      <div>
-        <div class="insight-title">Severity is a local dialect, not a universal language</div>
-        <div class="insight-body">&#8220;Critical&#8221; means different things depending on which scanner produces it. Without normalization, rolling up severity across domains produces numbers nobody trusts &#8212; or that actively mislead leadership.</div>
-      </div>
-    </div>
-    <div class="insight reveal">
-      <div class="insight-n">03</div>
-      <div>
-        <div class="insight-title">Role-based access must follow organizational structure</div>
-        <div class="insight-body">CISOs need the full picture. BU security leads need their domain only. External partners need scoped, time-limited views. Without access following the org hierarchy, teams see either too much or the wrong things.</div>
-      </div>
-    </div>
-    <div class="insight reveal">
-      <div class="insight-n">04</div>
-      <div>
-        <div class="insight-title">Target-setting is the missing workflow</div>
-        <div class="insight-body">Vulnerability management without goals is just monitoring. Security teams needed a way to set remediation targets, track progress, and communicate it to leadership &#8212; a workflow no existing dashboard view supported.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PULL QUOTE ═══ -->
-<div class="pullquote reveal">
-  <blockquote>&#8220;I spend two hours every Monday building a report. The data is all there &#8212; I just have to find it, reconcile it, and explain why the numbers <em>don&#8217;t match.</em> It shouldn&#8217;t be this hard.&#8221;</blockquote>
-  <cite>Vulnerability Manager &#8212; Enterprise Financial Services</cite>
-</div>
-
-<!-- ═══ HMW ═══ -->
-<section class="s s-alt reveal">
-  <div class="s-label">04 &#8212; Design Questions</div>
-  <h2 class="s-h2">From <em>insight</em> to design opportunity.</h2>
-  <p class="s-body">Four research insights became four design questions that shaped every structural and interaction decision in the dashboard.</p>
-  <div class="hmw-list">
-    <div class="hmw reveal"><div class="hmw-q">HMW</div><div class="hmw-text">Give vulnerability managers a single, normalized view of risk across all vulnerability domains &#8212; without losing the precision each scanner provides?</div></div>
-    <div class="hmw reveal"><div class="hmw-q">HMW</div><div class="hmw-text">Organize the dashboard by business unit &#8212; the actual unit of accountability &#8212; while preserving asset-type drill-down for analysts who need it?</div></div>
-    <div class="hmw reveal"><div class="hmw-q">HMW</div><div class="hmw-text">Enable target-setting as a native, first-class workflow so remediation progress is visible in the same place vulnerability data lives?</div></div>
-    <div class="hmw reveal"><div class="hmw-q">HMW</div><div class="hmw-text">Surface the full attack landscape in under 60 seconds while giving CISOs, BU leads, and analysts appropriately scoped, role-matched views?</div></div>
-  </div>
-</section>
-
-<!-- ═══ PROCESS ═══ -->
-<section class="s reveal">
-  <div class="s-label">05 &#8212; Process</div>
-  <h2 class="s-h2">How the design came together.</h2>
-  <div class="process-flow">
-    <div class="pf-step reveal"><div class="pf-n">01</div><div class="pf-title">Audit</div><div class="pf-desc">Mapped existing vulnerability reporting views. Documented data models, severity taxonomies, and user flows side-by-side to surface overlap, contradiction, and gaps.</div></div>
-    <div class="pf-step reveal"><div class="pf-n">02</div><div class="pf-title">Define</div><div class="pf-desc">Established a unified vulnerability taxonomy with security engineering. Mapped org hierarchy to a permissions model. Defined BU as the primary organizational axis.</div></div>
-    <div class="pf-step reveal"><div class="pf-n">03</div><div class="pf-title">Explore</div><div class="pf-desc">Sketched 12 structural concepts across three IA approaches. Tested two medium-fidelity prototypes with vulnerability managers. Gathered signal on hierarchy and target-setting placement.</div></div>
-    <div class="pf-step reveal"><div class="pf-n">04</div><div class="pf-title">Design</div><div class="pf-desc">Built high-fidelity designs across all states: full landscape view, BU drill-down, target-setting flow, and business criticality detail. Every component used the unified severity model.</div></div>
-    <div class="pf-step reveal"><div class="pf-n">05</div><div class="pf-title">Validate</div><div class="pf-desc">Two rounds of usability testing. Iterated on taxonomy label clarity, target-setting form flow, and the distinction between the executive posture view and analyst drill-down.</div></div>
-  </div>
-</section>
-
-<!-- ═══ DESIGN GALLERY ═══ -->
-<section class="s s-dark reveal" style="padding-bottom:72px;">
-  <div class="s-label s-label-inv">06 &#8212; The Design</div>
-  <h2 class="s-h2 s-h2-inv">Unified by business unit. <em>Navigable</em> by risk.</h2>
-  <div class="divider"></div>
-  <p class="s-body s-body-inv" style="max-width:700px;">The dashboard resolves around four design principles: a normalized severity model; BU-level organization as the primary axis; target-setting as a first-class workflow; and role-based access that follows the org hierarchy.</p>
-
-  <div class="gallery-grid">
-    <!-- Row 1: two main screenshots side by side -->
-    <div class="reveal">
-      <div class="gallery-tag">Executive View</div>
-      <div class="gallery-img-wrap crop-logo">
-        <img src="https://raw.githubusercontent.com/Yuvrajsinh03/Media-Gallary/681ced2675b27cfc4f4b79000ec7c3925c5e4ee9/ciso-overview.png" alt="CISO Unified Vulnerability Dashboard overview" loading="lazy">
-      </div>
-      <div class="gallery-cap" style="color:var(--muted);"><strong style="color:rgba(255,255,255,.5);">Security posture overview.</strong> Goals, health of business-critical entities, scan coverage, MTTR, and vulnerability distribution &#8212; all normalized across vulnerability domains.</div>
-    </div>
-    <div class="reveal">
-      <div class="gallery-tag">Operations View</div>
-      <div class="gallery-img-wrap crop-logo">
-        <img src="https://raw.githubusercontent.com/Yuvrajsinh03/Media-Gallary/681ced2675b27cfc4f4b79000ec7c3925c5e4ee9/ciso-operations.png" alt="Operations dashboard risk summary" loading="lazy">
-      </div>
-      <div class="gallery-cap" style="color:var(--muted);"><strong style="color:rgba(255,255,255,.5);">Operations risk summary.</strong> Risk Exposure, Compliance, Security Incidents, Vulnerabilities, and Audits in one operational view &#8212; designed for the vulnerability manager&#8217;s daily workflow.</div>
-    </div>
-
-    <!-- Row 2: Targets + Business Criticality -->
-    <div class="reveal">
-      <div class="gallery-tag">Target Setting</div>
-      <div class="gallery-img-wrap gallery-sm">
-        <img src="https://raw.githubusercontent.com/Yuvrajsinh03/Media-Gallary/681ced2675b27cfc4f4b79000ec7c3925c5e4ee9/ciso-targets-1.png" alt="Setting Targets panel" loading="lazy">
-      </div>
-      <div class="gallery-cap" style="color:var(--muted);"><strong style="color:rgba(255,255,255,.5);">Remediation targets.</strong> Active targets appear inline with the live metrics they track &#8212; progress is visible in the same view where vulnerabilities are monitored.</div>
-    </div>
-    <div class="reveal">
-      <div class="gallery-tag">Detail View</div>
-      <div class="gallery-img-wrap gallery-sm">
-        <img src="https://raw.githubusercontent.com/Yuvrajsinh03/Media-Gallary/681ced2675b27cfc4f4b79000ec7c3925c5e4ee9/Business_Criticality_Modal.png" alt="Business Criticality detail modal" loading="lazy">
-      </div>
-      <div class="gallery-cap" style="color:var(--muted);"><strong style="color:rgba(255,255,255,.5);">Business criticality detail.</strong> Drill-down from the posture overview to entity-level vulnerability metrics, asset criticality scoring, and remediation status for a specific BU or service.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ TARGET SETTING FEATURE ═══ -->
-<section class="target-feature reveal">
-  <div class="target-inner">
-    <div>
-      <div class="s-label s-label-inv">Feature Spotlight</div>
-      <h2 class="s-h2 s-h2-inv">Target-setting: the workflow <em>nobody had</em> but everyone needed.</h2>
-      <div class="divider"></div>
-      <p class="s-body s-body-inv">Every team we spoke with was monitoring vulnerabilities. None had a formal process for setting remediation goals and tracking progress against them. No existing view in the platform had a concept of targets &#8212; just current state.</p>
-      <p class="s-body s-body-inv" style="margin-top:20px;">We designed target-setting as a native, inline feature: visible in the main dashboard, not buried in settings. A vulnerability manager can define a target &#8212; specifying scope, metric, goal value, and review timeline &#8212; and that target appears alongside the live metric it tracks.</p>
-      <p class="s-body s-body-inv" style="margin-top:20px;"><strong style="color:var(--c-soft);">This single feature changed how leadership interacted with the dashboard.</strong> CISOs moved from passive consumers to active goal-setters. Accountability became visible to everyone.</p>
-    </div>
-    <div>
-      <div class="gallery-tag" style="margin-bottom:12px;">Setting a Target</div>
-      <div class="target-screen-wrap">
-        <img src="https://raw.githubusercontent.com/Yuvrajsinh03/Media-Gallary/681ced2675b27cfc4f4b79000ec7c3925c5e4ee9/ciso-targets-1.png" alt="Target Setting panel" loading="lazy">
-      </div>
-      <p class="s-body s-body-inv" style="margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.32);">The Create Target form captures visibility scope, the metric being tracked, the goal value, and the review timeline. Progressive disclosure keeps it lightweight while supporting complex remediation configurations.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ KEY DECISIONS ═══ -->
-<section class="s reveal">
-  <div class="s-label">07 &#8212; Key Design Decisions</div>
-  <h2 class="s-h2">Where the design got <em>hard.</em></h2>
-  <div class="divider"></div>
-  <p class="s-body">Three decisions shaped the architecture of the dashboard more than any other &#8212; each requiring alignment across design, engineering, and security operations.</p>
-  <div class="decisions">
-    <div class="decision reveal">
-      <div class="dec-l">
-        <div class="dec-num">Decision 01</div>
-        <div class="dec-q">Should each domain&#8217;s native severity labels be preserved, or normalized to a unified scale?</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">Security engineers trusted their domain&#8217;s native labels. Leadership wanted a single number. Preserving native labels kept analyst trust; normalizing them enabled meaningful roll-ups. <strong>Both were right.</strong></div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label">What we chose</div>
-        <div class="dec-why"><strong>A weighted cross-domain severity model</strong> mapping each domain&#8217;s taxonomy to a unified 1&#8211;100 risk score. Summary views show one normalized number; drill-down views preserve native labels. Analysts keep their context. Leadership gets comparability.</div>
-      </div>
-    </div>
-    <div class="decision reveal">
-      <div class="dec-l">
-        <div class="dec-num">Decision 02</div>
-        <div class="dec-q">Should the primary axis be asset type or business unit?</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">Asset type is how scanners generate data. Business unit is how organizations assign accountability. <strong>These are fundamentally different hierarchies</strong> &#8212; choosing the wrong default makes the dashboard useful to engineers but useless for remediation decisions.</div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label">What we chose</div>
-        <div class="dec-why"><strong>Business unit as the default primary axis.</strong> Asset type becomes a filter, not the organizing principle. The whole IA was redesigned around org structure. BU leads immediately understood their scope. Asset-type views are available but secondary.</div>
-      </div>
-    </div>
-    <div class="decision reveal">
-      <div class="dec-l">
-        <div class="dec-num">Decision 03</div>
-        <div class="dec-q">Should target-setting live in configuration, or in the main dashboard workflow?</div>
-        <div class="dec-label">The tension</div>
-        <div class="dec-why">Settings-area placement keeps the main dashboard clean. But burying targets in settings signals that goals are an afterthought &#8212; which is exactly the problem we were trying to solve.</div>
-      </div>
-      <div class="dec-r">
-        <div class="dec-label">What we chose</div>
-        <div class="dec-why"><strong>First-class, inline target-setting.</strong> Targets appear alongside the live metrics they track. This placement transformed the feature from a configuration step into a daily workflow &#8212; and drove CISO adoption far faster than expected.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ OUTCOMES ═══ -->
-<section class="s s-dark2 reveal">
-  <div class="s-label s-label-inv">08 &#8212; Outcomes</div>
-  <h2 class="s-h2 s-h2-inv">What the unified view <em>unlocked.</em></h2>
-  <div class="divider"></div>
-  <p class="s-body s-body-inv">Measured against the two core success criteria &#8212; ability to understand attack landscape, and reduction in remediation timeline &#8212; the dashboard delivered on both.</p>
-  <div class="outcomes-row">
-    <div class="outcome-card reveal"><div class="outcome-n">2&times;</div><div class="outcome-l">Faster attack landscape assessment</div></div>
-    <div class="outcome-card reveal"><div class="outcome-n">40%</div><div class="outcome-l">Reduction in remediation timeline &#8212; first quarter post-launch</div></div>
-    <div class="outcome-card reveal"><div class="outcome-n">1</div><div class="outcome-l">Unified view replacing fragmented vulnerability reporting</div></div>
-  </div>
-</section>
-
-<!-- ═══ REFLECTION ═══ -->
-<section class="s reveal">
-  <div class="s-label">09 &#8212; Reflection</div>
-  <h2 class="s-h2">What this project <em>taught</em> me.</h2>
-  <div class="divider"></div>
-  <div class="refl-list">
-    <div class="refl reveal"><div class="refl-label">Taxonomy first</div><div class="refl-text">Before a single pixel was drawn, the team had to agree on what &#8220;critical&#8221; means across vulnerability domains. <strong>Getting the taxonomy right made every subsequent design decision faster and more defensible.</strong></div></div>
-    <div class="refl reveal"><div class="refl-label">Access shapes architecture</div><div class="refl-text">Committing to org-hierarchy-driven role access required rethinking the entire IA. BU became the organizing unit not just for display, but for permissions, ownership, and reporting. <strong>This had to be decided early.</strong></div></div>
-    <div class="refl reveal"><div class="refl-label">Goals unlock adoption</div><div class="refl-text">CISOs stopped being passive dashboard consumers the moment they could set goals in it. Target-setting transformed the product from a monitoring view into a <strong>strategic accountability instrument.</strong></div></div>
-    <div class="refl reveal"><div class="refl-label">Progressive disclosure</div><div class="refl-text">Designing for a CISO skimming for 5 minutes and a vulnerability manager investigating for 5 hours in one interface required very careful hierarchy. <strong>The answer was progressive disclosure at every level.</strong></div></div>
-  </div>
-</section>
-
-<!-- ═══ NEXT ═══ -->
-<div class="next-section">
-  <div>
-    <div class="next-label">Next Case Study</div>
-    <h2 class="next-title">Party<br><em>Plan</em></h2>
-    <p class="next-sub">Designing a social trip-planning app that makes group decisions actually enjoyable &#8212; from destination polls to cost splits, all in one place.</p>
-    <a href="/case-study/partyplan" class="next-btn">View Case Study &#8594;</a>
-  </div>
-  <div style="border-radius:6px;overflow:hidden;">
-    <img src="https://raw.githubusercontent.com/Yuvrajsinh03/yuvrajsinh-portfolio/main/PP1.png" alt="Party Plan app screens" style="border-radius:6px;width:100%;" loading="lazy">
-  </div>
-</div>
-
+html{scroll-behavior:smooth}header{position:sticky;top:12px}
+main:before{mask-image:linear-gradient(black 75%,transparent)}
+footer{position:relative;isolation:isolate;overflow:hidden;margin-top:44px}
+.view{position:relative;width:100%;aspect-ratio:1536/508;background-image:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/riverside.png);background-size:100% 201.575%;background-position:50% top;mask-image:linear-gradient(transparent,#000 27%)}
+.dark .view{background-position:50% bottom}
+footer h2{position:absolute;left:0;right:0;width:var(--studio-width);margin-inline:auto;text-align:left;top:28%;font:750 clamp(30px,3.25vw,64px)/1.09 Manrope,sans-serif;letter-spacing:-.059em}
+footer h2 em{display:block}
+#up{display:grid;place-items:center;position:fixed;bottom:20px;right:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:50%;width:44px;height:44px;z-index:10;box-shadow:0 5px 22px #092e3526}
+#up[hidden]{display:none}
+@media(min-width:1850px){footer h2{font-size:min(2.7vw,62px)}}
+@media(max-width:960px){footer h2{font-size:3.7vw}}
+@media(max-width:680px){footer{padding-top:95px;margin-top:68px}footer h2{top:0;font-size:clamp(26px,7.5vw,41px)}.view{width:170%;margin-left:-63%;mask-image:linear-gradient(transparent,#000 29%)}#up{right:13px;bottom:13px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><body><header id="nav7"><a class="return7" href="/">← Back to studio</a><button id="toggle7" aria-label="Case study chapters" aria-expanded="false" aria-controls="menu7"><span id="chapter7">Overview</span><svg class="ui19 lines19" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5H21M7 12H21M11 19H21"/></svg><svg class="ui19 close19" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button><nav id="menu7" aria-label="Chapters"><a href="#problem">Invite</a><a href="#field10">Discovery</a><a href="#decisions">Decisions</a><a href="#journey17">Booking</a><a href="#gallery10">Designs</a><a href="#outcomes">Outcomes</a></nav><div class="meter7"><span></span><b id="value7">0%</b></div><button id="mode12" aria-label="Toggle dark theme"><svg class="ui19 sun19" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg><svg class="ui19 moon19" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3 9 9 0 1 0 20.7 14.2Z"/></svg></button></header>
+<main><section><div><label>ServiceNow　 /　 CISO Dashboard</label><h1>Risk is down.<br><em>But where is<br>it rising?</em></h1><p id=copy>I designed ServiceNow’s CISO dashboard to help security leaders spot where risk was growing and vulnerability managers trace it back to the affected systems.</p><div class=meta><b>Lead Product Designer</b><span>Security Operations</span></div><button class=jump>Read the brief ↓</button></div><div><div id=demo></div><figcaption>Select a business unit and switch roles to explore the same findings · Sample data</figcaption></div></section></main>
+<style>
+#brief{width:min(88%,1170px);margin:auto;padding:clamp(42px,6vw,88px) 0 30px;border-top:1px solid var(--line);scroll-margin-top:80px}
+#brief h2{font:750 clamp(34px,3.6vw,52px)/1.1 Manrope;letter-spacing:-.055em;margin:16px 0 24px}
+#brief p{font-size:16px;max-width:670px}
+.brintro{display:grid;grid-template-columns:1.9fr 1fr;gap:8%;align-items:end}
+.brintro aside{border-left:2px solid var(--accent);padding-left:22px;color:var(--mut);font-size:14px;line-height:1.7}
+.brintro b{display:block;color:var(--ink);margin-bottom:6px}
+.brstage{background:radial-gradient(#69998933 .8px,transparent 1px) 0 0/14px 14px,linear-gradient(135deg,#69ac991f,#9ac57720);margin:38px auto 16px;padding:clamp(22px,3vw,44px);border:1px solid var(--line);border-radius:20px}
+.brstage .tabs{border:1px solid var(--line);background:var(--card)}
+.brstage .tabs .on{background:var(--ink);color:var(--bg)}
+#papers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.paper{background:var(--card);border:1px solid var(--line);box-shadow:0 9px 17px #142f3510;border-radius:13px;padding:18px 14px;font-size:13px}
+.paper h3{font:700 16px Inter;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.paper svg{color:var(--accent);width:18px;height:18px}
+.paper .total{display:flex;align-items:baseline;gap:8px;margin:14px 5px 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.paper big{font-size:32px}.paper small{font-size:11px}
+.brline{display:flex;align-items:center;padding:8px;gap:5px;color:var(--mut);border-radius:6px}
+.brline b{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+.brline.focus,.paper.selected .total{color:var(--accent);font-weight:600}.brline.focus{background:var(--chip)}
+.paper.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.brresult{display:flex;align-items:center;gap:18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+#brief .brresult p{font-size:14px;line-height:1.6}.brresult strong{font:700 24px Space;white-space:nowrap;letter-spacing:-.04em}
+.brresult b{display:block;color:var(--ink)}
+#brief .source{font-size:12px;color:var(--mut)}
+@media(max-width:960px){#brief{width:min(89%,610px)}.brintro{grid-template-columns:1fr;gap:22px}#papers{grid-template-columns:1fr 1fr}.brstage .flex{gap:16px}.brresult{align-items:start;flex-direction:column;gap:8px}}
+@media(max-width:560px){.brstage{padding:15px 10px;border-radius:12px;margin-top:26px}#papers{gap:7px;margin:16px 0}.paper{padding:11px 6px;border-radius:8px;font-size:11px}.paper h3{font-size:12px;gap:4px}.paper svg{width:14px}.paper .total{margin:8px 4px;gap:4px;padding-bottom:7px}.paper big{font-size:24px}.paper small{font-size:9px}.brline{padding:5px 4px}.brstage .tabs{width:100%}.brstage .tabs button{font-size:11px}.brstage .flex{padding:0 3px;gap:10px}.brresult strong{font-size:20px}.brresult{padding:14px 4px 0}#brief p{font-size:15px}.brstage h3{font-size:17px}}
+</style>
+<article id="brief"><div class=brintro><div><label>01　 /　 The brief</label><h2>Four reports. <em>One question.</em><br>Which team needs help?</h2><p>ServiceNow reported vulnerabilities in hosts, applications, containers and configurations separately. When a CISO asked how Payments was doing, a vulnerability manager had to find the team in each report and piece together an answer.</p></div>
+<aside><b>My role</b>I worked with ServiceNow’s product manager and engineers to design the full CISO dashboard. We wanted leaders to see where to direct resources and managers to track whether fixes were keeping pace.</aside></div>
+<div class=brstage><div class=flex><h3>Critical findings <small>　June</small></h3><div class=tabs aria-label="Group critical findings"><button>By report</button><button>By business unit</button></div></div>
+<div id=papers></div><div class=brresult aria-live=polite></div></div>
+<p class=source>Fictional example. Switch views to see the same 96 findings grouped two ways.</p>
+</article><style>
+@font-face{font-family:Pen;src:url(https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/caveat.ttf)}
+#discovery{width:min(88%,1170px);margin:50px auto 80px;padding-top:72px;border-top:1px solid var(--line);scroll-margin-top:74px}
+#discovery h2{font:750 clamp(34px,3.6vw,52px)/1.1 Manrope;letter-spacing:-.055em;margin:17px 0 22px}
+#discovery p{font-size:16px;max-width:790px}
+#board{margin:34px 0 12px;background:radial-gradient(#aecfc51f 1px,transparent 1px) 0 0/17px 17px,#0c3238;border-radius:19px;color:white;padding:32px}
+#board .flex{gap:14px}#board .tabs{background:#062429;color:#cde2df}#board .tabs .on{background:#cbf8ac;color:#123632}
+#board h3{font:600 19px Space;letter-spacing:-.03em}
+#sheet{min-height:305px;display:grid;align-content:center;padding:24px 1% 10px}
+#sheet.unsorted{grid-template-columns:repeat(4,1fr);gap:20px}
+.slip{background:#fafbf4;color:#18393a;font:600 16px/1.25 Inter;min-height:106px;padding:18px;border-radius:5px;box-shadow:1px 5px 10px #031e2590;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transform:rotate(-1.2deg)}
+.slip:nth-child(even){transform:rotate(1.3deg)}.slip:nth-child(3n){transform:rotate(-.4deg)}
+.slip svg{width:23px;height:23px;color:#277063}
+.slip.new{background:#d1f9ad}.slip .sliphead{all:unset;display:flex;justify-content:space-between;align-items:center}
+#board .hand{font:22px Pen;color:#d1f9ad;text-align:center;padding:6px 0}
+.slip i{font:19px Pen}
+.order{display:grid;grid-template-columns:28% 1fr;align-items:center;gap:12px;border-bottom:1px solid #ffffff21;padding:13px 0;font-size:14px}
+.order:last-child{border:0}.order span{display:flex;gap:6px;flex-wrap:wrap}.order b{font-size:13px;font-weight:500;padding:8px 12px;background:#edf7f6;color:#123634;border-radius:6px}.order b.new{background:#d1f9ad}
+#discovery .source{font-size:12px}
+#why{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-top:44px}
+#why h3{font:700 21px Manrope;letter-spacing:-.04em;margin:0 0 12px}
+#why p{font-size:14px}#why>div{display:flex;flex-direction:column}
+.sample{margin-bottom:22px;border:1px solid var(--line);padding:19px;border-radius:14px;background:var(--card);min-height:188px;font-size:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.sample strong{font:700 16px Space}.sample big{font-size:28px}.sample .tag{font-size:11px}
+.sample .meterline{display:grid;grid-template-columns:90px 1fr 36px;gap:9px;align-items:center;font-size:12px}
+.meterline .track{margin:0}.meterline b{text-align:right}.meterline:not(:nth-child(2)) .track div{background:#819f9c}
+.sample .notice{line-height:1.55;border-left:2px solid var(--danger);padding-left:12px}
+@media(max-width:960px){#discovery{width:min(89%,610px);padding-top:44px}#sheet.unsorted{grid-template-columns:1fr 1fr;gap:13px}#board{padding:20px}#why{grid-template-columns:1fr;gap:32px}.sample{margin-bottom:14px}.order{grid-template-columns:1fr;gap:8px}#sheet{min-height:460px}.slip{min-height:92px;font-size:14px;padding:12px}}
+@media(max-width:520px){#board{padding:16px 12px;border-radius:12px}#board .tabs{width:100%}#sheet.unsorted{gap:10px}.slip{font-size:12px;min-width:0;padding:10px;min-height:92px}.slip i{font-size:15px}.slip svg{width:18px}.order b{font-size:11px;padding:6px}.order{font-size:13px}.order span{gap:4px}#discovery p{font-size:15px}#board .hand{font-size:19px}}
+</style>
+<article id="discovery"><label>02　 /　 Discovery</label>
+<h2>What deserves the <em>first five seconds?</em></h2>
+<p>I interviewed CISOs and vulnerability managers about how they reviewed security posture. A CISO needed to know whether the organisation was meeting its goals. A vulnerability manager needed to explain what had changed and where to act.</p>
+<p style="margin-top:14px">I brought those findings to ServiceNow’s product manager. We sorted dashboard metrics together to decide what people should see first. During that exercise, I proposed two additions, <b>My Goals</b> and <b>Insights</b>.</p>
+<div id=board><div class=flex><h3>Prioritising the dashboard</h3><div class=tabs role=group aria-label="Card sorting exercise"><button>Metric cards</button><button>Final hierarchy</button></div></div>
+<div id=sheet aria-live=polite></div><div class=hand></div></div>
+<p class=source>Reconstruction of the card sort. The highlighted cards show my two proposals.</p>
+<div id=why>
+<div><div class=sample><div class=flex><strong>My Goals</strong><span class=tag>In progress</span></div><div>Reduce remediation time to 10 days</div><div class=flex><big>18 days</big><small>Started at 24 days</small></div><div class=track><div style="width:43%"></div></div><small>Payments · Review on 30 September</small></div><h3>A reason to come back</h3><p>I put goals first so leaders could return to the commitments they’d made, check progress and follow up with the team responsible.</p></div>
+<div><div class=sample><div class=flex><strong>Insights</strong><span class="tag risk">Needs attention</span></div><div class=notice><b>Payments rose by 12 critical findings</b><br>Its count rose from 30 to 42 while the organisation’s total fell by 24.</div><small>January to June · Critical findings</small></div><h3>A change worth a closer look</h3><p>I paired Insights with the overview. As live metrics changed, the dashboard automatically surfaced observations that a company-wide total could hide.</p></div>
+<div><div class=sample><strong>Mean time to remediate</strong><div class=meterline>Payments<div class=track><div style="width:90%"></div></div><b>18 d</b></div><div class=meterline>Industry peers<div class=track><div style="width:60%"></div></div><b>12 d</b></div><div class=meterline>Global<div class=track><div style="width:75%"></div></div><b>15 d</b></div><small>Lower is better · June</small></div><h3>Context for each metric</h3><p>Further down, I placed industry and global benchmarks beside individual metrics. Teams could see how they compared with similar organisations and the wider field.</p></div>
+</div><p class=source style="margin-top:22px">Illustrative dashboard components with fictional values and benchmarks.</p></article>
 <script>
-/* CURSOR */
-const cur=document.getElementById('cur'),curf=document.getElementById('curf');
-let mx=0,my=0,fx=0,fy=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-document.querySelectorAll('a,button').forEach(el=>{
-  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
-  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
-});
-(function tick(){fx+=(mx-fx)*.12;fy+=(my-fy)*.12;curf.style.left=fx+'px';curf.style.top=fy+'px';requestAnimationFrame(tick);})();
-
-/* LOADER */
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),900));
-
-/* NAV SCROLL */
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60),{passive:true});
-
-/* GSAP REVEALS */
-gsap.registerPlugin(ScrollTrigger);
-document.querySelectorAll('.reveal').forEach(el=>{
-  gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'}});
-});
-
-/* HERO REVEAL */
-gsap.from('.hero-eyebrow',{opacity:0,y:20,duration:1.2,delay:.3,ease:'expo.out'});
-gsap.from('.hero-h1',{opacity:0,y:40,duration:1.4,delay:.5,ease:'expo.out'});
-gsap.from('.hero-meta-grid .hm',{opacity:0,y:16,duration:1,stagger:.08,delay:.9,ease:'expo.out'});
-
-/* HERO FLOATING CHIPS */
-(function initFloats(){
-  const floats=document.querySelectorAll('.hf');
-  if(!floats.length||window.innerWidth<=1100)return;
-  gsap.to(floats,{opacity:1,duration:1.4,stagger:.18,ease:'expo.out',delay:1.1});
-  floats.forEach((el,i)=>{
-    gsap.to(el,{y:`+=${7+(i%3)*5}`,duration:3.4+i*.55,repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.38});
-  });
-  let ptx=0,pty=0;
-  document.addEventListener('mousemove',e=>{ptx=e.clientX;pty=e.clientY;});
-  (function raf(){
-    requestAnimationFrame(raf);
-    const cx=window.innerWidth/2,cy=window.innerHeight/2;
-    floats.forEach(el=>{
-      const d=parseFloat(el.dataset.depth||'.5');
-      gsap.to(el,{x:(ptx-cx)*d*.025,duration:1.5,ease:'power2.out',overwrite:'auto'});
-    });
-  })();
-})();
-
-/* OUTCOME COUNTERS */
-document.querySelectorAll('.outcome-n').forEach((el,i)=>{
-  const data=[{n:2,s:'×'},{n:40,s:'%'},{n:1,s:''}];
-  if(!data[i])return;
-  el.textContent='0'+data[i].s;
-  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,
-    onEnter:()=>{
-      const t=performance.now();
-      const end=data[i].n,sx=data[i].s;
-      (function step(now){
-        const p=Math.min((now-t)/1200,1),e=1-Math.pow(1-p,3);
-        el.textContent=Math.floor(end*e)+sx;
-        if(p<1)requestAnimationFrame(step);
-      })(t);
-    }
-  });
-});
+;(()=>{
+const names=['Scan coverage','My Goals','Critical services','Remediation time','Breach impact','Posture rating','Insights','Vulnerabilities']
+const paths=['M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 12l3 3 5-6','M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12L22 2M18 2v4h4','M3 3h18v7H3zM3 14h18v7H3zM6 6h3m-3 11h3','M12 3a9 9 0 1 0 .01 0M12 7v6l4 2','M3 20V9h4v11zm7 0V4h4v16zm7 0v-7h4v7z','M3 18a10 10 0 1 1 18 0M12 15l5-6','M2 12h5l3-8 4 16 3-8h5','M12 3L2 21h20zM12 9v5m0 2v2']
+const sheet=document.querySelector('#sheet'),btn=document.querySelectorAll('#board button')
+function sort(i){
+btn.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j);b.onclick=()=>sort(j)})
+sheet.className=i?'sorted':'unsorted'
+sheet.innerHTML=i?[['01　Check commitments',1],['02　Read the overview',5,4,6],['03　Locate exposure',2],['04　Compare metrics',0,7,3]].map(([h,...a])=>'<div class=order>'+h+'<span>'+a.map(j=>'<b class="'+([1,6].includes(j)?'new':'')+'">'+names[j]+'</b>').join('')+'</span></div>').join(''):names.map((n,j)=>'<div class="slip '+([1,6].includes(j)?'new':'')+'"><div class=sliphead><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="'+paths[j]+'"/></svg>'+([1,6].includes(j)?'<i>+ proposed</i>':'')+'</div>'+n+'</div>').join('')
+document.querySelector('#board .hand').textContent=i?'Goals first. Insights alongside the overview.':'Which of these would you look at first?'
+}sort(0)
+})()
 </script>
-</body>
-</html>
+<style>
+#architecture{width:min(88%,1170px);margin:0 auto 85px;padding-top:72px;border-top:1px solid var(--line);scroll-margin-top:74px}
+#architecture h2{font:750 clamp(34px,3.6vw,52px)/1.1 Manrope;letter-spacing:-.055em;margin:16px 0 22px}
+#architecture p{max-width:745px;font-size:16px}
+#architecture .archstage{margin:36px 0 15px;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 36px #092e350a}
+.archbar{display:flex;align-items:center;justify-content:space-between;padding:18px 3%;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.archbar .on{background:var(--ink);color:var(--bg)}
+.archbody{display:grid;grid-template-columns:48% 52%}
+.archmap{padding:36px 9%;background:radial-gradient(#67978335 .85px,transparent 1px) 0 0/15px 15px,linear-gradient(120deg,#69ac9921,#9ac5771c)}
+.archmap button,.aroot,.abranch{display:flex;gap:10px;align-items:center;position:relative;font:600 14px Inter;padding:14px;border:1px solid var(--line);background:var(--card);border-radius:11px;width:100%;text-align:left;min-height:54px}
+.archmap svg,.archbar svg{width:19px;height:19px;flex:none;vertical-align:middle}
+.archmap b{margin-left:auto;font:700 18px Space}
+.aroot{background:#10383c;color:white;border-color:#10383c}.aroot b{color:#c8f3a4}
+.archmap #atree{min-height:326px;display:grid;align-content:center}.twig{padding-left:36px;position:relative}
+.twig>*{margin-top:14px}
+.twig>*:before{content:"";position:absolute;left:-19px;top:-16px;width:18px;height:calc(50% + 16px);border-left:1.5px solid #79a39b;border-bottom:1.5px solid #79a39b;border-bottom-left-radius:9px}
+.twig>*:not(:last-child):after{content:"";position:absolute;left:-19px;top:0;height:100%;border-left:1.5px solid #79a39b}
+.archmap button[aria-pressed=true]{border-color:var(--accent);background:var(--chip);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.archmap button:hover{border-color:var(--accent)}
+.archinfo{padding:36px 8%}
+.archinfo h3{font:750 26px Manrope;letter-spacing:-.04em;margin:5px 0 15px}
+.archperson{display:flex;gap:12px;align-items:center;font-size:14px}
+.archperson i{font:700 14px Space;border-radius:50%;background:var(--chip);color:var(--accent);width:42px;height:42px;display:grid;place-items:center}
+.archperson small{display:block}
+.archchart{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.archchart .flex{margin-bottom:10px;font-size:14px}
+.archchart big{font-size:28px}
+.archmetric{display:grid;grid-template-columns:108px 1fr 24px;gap:12px;align-items:center;font-size:13px;padding:8px 0}
+.archmetric .track{margin:0}.archmetric b{text-align:right}
+#architecture .archnote{font:600 23px/1.2 Pen;color:var(--accent);margin-top:25px}
+#architecture .archcaption{font-size:12px;color:var(--mut);max-width:none}
+#architecture .archfoot{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:36px}
+#architecture .archfoot p{margin-top:10px;font-size:15px}
+@media(max-width:960px){#architecture{width:min(89%,610px);padding-top:44px}.archbody,#architecture .archfoot{grid-template-columns:1fr;gap:0}.archmap,.archinfo,.archbar{padding:22px}#architecture .archfoot{gap:25px}}
+@media(max-width:540px){.archbar .tabs{width:100%}.archbar,.archinfo,.archmap{padding:16px}.archmap #atree{min-height:286px}.twig{padding-left:23px}.twig>*:before{left:-13px;width:12px}.twig>*:not(:last-child):after{left:-13px}.archmap button,.aroot,.abranch{font-size:12px;min-height:46px;padding:9px;gap:6px}.archmap b{font-size:15px}.archmetric{grid-template-columns:96px 1fr 20px}.archinfo h3{font-size:23px}#architecture .archstage{border-radius:13px}#architecture p{font-size:15px}}
+</style>
+<article id=architecture><label>03　 /　 Information architecture</label>
+<h2>Who owns <em>the next step?</em></h2>
+<p>Payments had 42 critical findings. Which service needed attention first? A vulnerability manager still needed to see which services were affected and who could act. I used business ownership to organise the overview and kept the technical breakdown inside each service.</p>
+<div class=archstage>
+<div class=archbar><strong>Service ownership</strong><div class=tabs role=group aria-label="Access perspective"><button>Organisation</button><button>Payments lead</button></div></div>
+<div class=archbody><div class=archmap><div id=atree></div><p class=archnote id=hintArch></p></div><div class=archinfo aria-live=polite id=ainfo></div></div></div>
+<p class=archcaption>Select a service to explore its findings. This example uses fictional services, owners and access rules.</p>
+<div class=archfoot><div><h3>Keep the scope clear</h3><p>A CISO can compare teams across the organisation. A business unit lead starts with the services in their remit. Switching to the Payments lead’s view keeps the selected service in place.</p></div><div><h3>Keep the evidence close</h3><p>I placed the owner beside the service details so a manager could see who to contact without losing the breakdown across hosts, applications, containers and configuration.</p></div></div></article>
+<script>
+;(()=>{
+const root=document.querySelector('#architecture'),el=x=>root.querySelector(x),allA=x=>Array.from(root.querySelectorAll(x))
+const items=[['Payment gateway','Maya Shah',[8,6,3,1]],['Card processing','Eli Chen',[6,4,2,2]],['Settlement','Nora Patel',[4,2,3,1]]]
+const icons=['M3 21h18M6 21V3h12v18M9 7h2m2 0h2M9 11h2m2 0h2M10 21v-5h4v5','M9 3h6v6H9zM3 16h6v5H3zM15 16h6v5h-6zM12 9v4M6 16v-3h12v3','M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10']
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>',sum=a=>a.reduce((x,y)=>x+y,0)
+let local=0,active=0
+function select(i){
+active=i
+allA('#atree button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+const [name,owner,nums]=items[i],n=sum(nums)
+el('#ainfo').innerHTML='<label>Business service</label><h3>'+name+'</h3><div class=archperson><i>'+owner.split(' ').map(x=>x[0]).join('')+'</i><div><b>'+owner+'</b><small>Service owner · Payments</small></div></div><div class=archchart><div class=flex><b>Critical findings</b><big>'+n+'</big></div>'+nums.map((v,j)=>'<div class=archmetric>'+['Hosts','Applications','Containers','Configuration'][j]+'<div class=track><div style="width:'+v*10+'%"></div></div><b>'+v+'</b></div>').join('')+'</div><p class=archnote>'+n+' of the 42 findings in Payments</p>'
+}
+function draw(k){
+local=k
+allA('.archbar button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===k);b.classList.toggle('on',j===k);b.onclick=()=>draw(j)})
+let org='<div class=aroot>'+icon(0)+'Organisation<b>96</b></div><div class=twig>'
+el('#atree').innerHTML=(local?'':org)+'<div class="'+(local?'aroot':'abranch')+'">'+icon(1)+'Payments<b>42</b></div>'+(local?'':'</div>')+'<div class=twig style="margin-left:'+(local?'0':'7%')+'">'+items.map(([t,o,a])=>'<button>'+icon(2)+t+'<b>'+sum(a)+'</b></button>').join('')+'</div>'
+el('#hintArch').textContent=local?'Only services owned by Payments are visible.':'One of four business units, expanded.'
+allA('#atree button').forEach((b,i)=>b.onclick=()=>select(i));select(active)
+}
+draw(0)
+})()
+</script>
+
+<style>
+#dashboard{width:min(88%,1170px);margin:0 auto 85px;padding-top:72px;border-top:1px solid var(--line);scroll-margin-top:74px}
+#dashboard h2{font:750 clamp(34px,3.6vw,52px)/1.1 Manrope;letter-spacing:-.055em;margin:16px 0 22px}
+#dashboard>p{max-width:760px}
+.dwin{background:var(--card);border:1px solid var(--line);border-radius:19px;overflow:hidden;margin:34px 0 14px;box-shadow:0 14px 36px #092e350a;font:500 14px/1.5 Inter}
+.dstrip{background:#073c41;color:white;display:flex;align-items:center;justify-content:space-between;padding:19px 3%;gap:12px;flex-wrap:wrap}
+.dstrip b{font:700 18px Manrope}
+.dstrip span{color:#cbf299;font-size:13px}
+.darea{display:grid;grid-template-columns:1.7fr 1fr}
+.dplot,.dside{padding:clamp(18px,3vw,38px);min-width:0}
+.dplot{border-right:1px solid var(--line)}
+.dwin strong{display:block;font:750 20px Manrope;letter-spacing:-.035em}
+.dwin small{display:block;font:500 13px/1.55 Inter;margin-top:5px}
+.dwin svg{width:100%;display:block;margin:21px 0 0;color:var(--ink);overflow:visible}
+.dwin .dkey{display:flex;flex-wrap:wrap;gap:15px;font-size:12px}
+.dkey span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:6px}
+.dkey span+span:before{background:#d48a36}
+.dside output{font:750 40px Manrope;letter-spacing:-.05em}
+.dside input{width:100%;accent-color:var(--accent);margin:14px 0;cursor:pointer}
+.dside div{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.dside button{border-radius:30px;font:600 13px Inter;padding:12px 18px;background:var(--ink);color:var(--bg);margin-top:18px}
+.dwin footer{display:none}
+#dashboard .dnote{font:500 13px/1.6 Inter}
+@media(max-width:800px){.darea{grid-template-columns:1fr}.dplot{border:0;border-bottom:1px solid var(--line)}.dwin .dkey{gap:10px}.dwin svg{margin:15px 0}.dstrip{padding:18px}}
+</style>
+<article id=dashboard><label>04　 /　 Dashboard</label>
+<h2>Faster. <em>Fast enough?</em></h2>
+<p>Payments cut its average time to fix vulnerabilities from 24 days to 18. That sounded encouraging until we put it beside the team’s 10-day goal. I brought the trend, benchmarks and target together so a CISO and a vulnerability manager could discuss the same gap.</p>
+<div class=dwin><div class=dstrip><b>Payments　 /　 Remediation</b><span>My goals　 •　 Review 30 September</span></div>
+<div class=darea><div class=dplot><strong>Mean time to remediate</strong><small>January – June　 ·　 Days　 ·　 Lower is better</small>
+<svg viewBox="0 0 520 246" role=img aria-label="Payments fell from 24 to 18 days. Industry peers average 12 days and the global benchmark is 15.">
+<defs><linearGradient id=dshade x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".11"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<g font-size="16" fill="currentColor" id=dgrid></g>
+<path d="M42 36L118 50 194 43 270 64 346 71 422 78V204H42Z" fill="url(#dshade)"/>
+<g stroke="currentColor" opacity=".55" stroke-dasharray="3 4"><path d="M42 99H422M42 120H422"/></g>
+<g fill="currentColor" font-size="15"><text x="432" y="104">Global</text><text x="432" y="125">Peers</text></g>
+<path d="M42 36L118 50 194 43 270 64 346 71 422 78" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<g fill="var(--accent)" font-size="18" font-weight="700"><circle cx="42" cy="36" r="5"/><circle cx="422" cy="78" r="5"/><text x="42" y="21">24</text><text x="412" y="62">18</text></g>
+<g id=dgoal><path d="M42 0H422" stroke="#d48a36" stroke-width="2.5" stroke-dasharray="8 4"/><circle cx="42" r="4" fill="#d48a36"/></g></svg>
+<div class=dkey><span>Payments</span><span id=dlegend></span></div></div>
+<div class=dside><strong>Set a team target</strong><small>Payments · All service owners</small><output id=dnum for=drange></output><input id=drange aria-label="Target in days" type=range min=5 max=20 value=10>
+<small>Industry peers　 <b>12 days</b>　 /　 Global　 <b>15 days</b></small>
+<div aria-live=polite><b id=dgap></b><small id=dtext></small></div>
+<button type=button id=dsave>Save target</button></div></div></div>
+<p class=dnote>Try changing the target. This simplified example uses fictional data. Changes last until you reload.</p>
+</article>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),r=get('drange'),save=get('dsave')
+get('dgrid').innerHTML=[0,10,20].map(n=>'<text x="3" y="'+(209-n*7)+'">'+n+'</text><path stroke="currentColor" opacity=".1" d="M42 '+(204-n*7)+'H422"/>').join('')+['Jan','Feb','Mar','Apr','May','Jun'].map((m,i)=>'<text text-anchor="middle" x="'+(42+i*76)+'" y="232">'+m+'</text>').join('')
+let saved=10
+function draw(){
+const n=+r.value,g=18-n
+get('dgoal').setAttribute('transform','translate(0 '+(204-n*7)+')')
+get('dnum').textContent=n+' days'
+get('dlegend').textContent=(saved===n?'Target':'Preview')+' · '+n+' days'
+get('dgap').textContent=g>0?g+' day'+(g===1?'':'s')+' above target':g===0?'On target':'Ahead of target by '+(-g)+' day'+(g===-1?'':'s')
+get('dtext').textContent='Payments is still 6 days slower than industry peers and 3 days slower than the global average.'
+save.textContent=saved===n?'Target saved':'Save target';save.disabled=saved===n
+}
+r.oninput=draw;save.onclick=()=>{saved=+r.value;draw()};draw()
+})()
+</script>
+<style>
+#vg{width:min(88%,1170px);margin:0 auto 78px;padding-top:65px;border-top:1px solid var(--line);scroll-margin-top:80px}
+#vg h2{font:750 clamp(34px,3.6vw,52px)/1.1 Manrope;letter-spacing:-.055em;margin:14px 0}
+.vbar,.vbuttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vbar button{font:600 14px Inter;border:1px solid var(--line);border-radius:32px;padding:12px 17px;background:var(--card);color:var(--ink)}
+.vbar button:hover{border-color:var(--accent)}
+.vbar small{display:block;font:400 14px/1.5 Inter;margin-top:5px}
+#vg #prints17{position:relative;display:block;overflow:hidden;border-radius:16px;aspect-ratio:2.12;touch-action:pan-y pinch-zoom;background:radial-gradient(#7771cb30 .8px,transparent 1px) 0 0/16px 16px,linear-gradient(125deg,var(--chip),var(--card))}
+#vg #prints17 button{display:none;position:absolute;top:50%;transform:translateY(-50%);background:none;padding:0;border:0;cursor:pointer;user-select:none}
+#vg #prints17 .center18{display:block;left:17%;width:66%;cursor:zoom-in}
+#vg #prints17 :is(.left18,.right18){display:block;width:56%;opacity:.63}
+#vg #prints17 .left18{left:-41%}
+#vg #prints17 .right18{left:85%}
+#vg #prints17 :is(.left18,.right18):hover{opacity:.95}
+#prints17 img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px #27276520;pointer-events:none}
+#prints17 span{display:none}
+.controls18,.arrows18,#info18{display:flex;align-items:center;gap:14px}
+.controls18{justify-content:space-between;margin-top:18px}
+.arrows18{white-space:nowrap;font:500 13px Inter;font-variant-numeric:tabular-nums}
+.arrows18 button{padding:0;width:44px;height:44px;font-size:20px}
+#info18{font:400 14px/1.45 Inter;color:#59627c}
+#info18 strong{font:600 18px 'Space Grotesk';color:#191931}
+
+#vg #prints17{aspect-ratio:1.79;margin:18px 0}
+#vg #prints17 button{height:90%}
+#vg #prints17 img{width:auto;max-width:100%;max-height:100%;margin:auto}
+#vg #prints17 :is(.left18,.right18){height:78%;display:flex;align-items:center}
+#vg #prints17 .left18{justify-content:flex-end}
+#vg #info18,#vg #info18 strong{color:var(--ink)}
+#vg #info18 strong{font-family:Manrope}
+#vg .note17{max-width:none;font:400 13px/1.6 Inter;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+#vg .arrows18 button{border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink)}
+#vg .arrows18 button:hover{border-color:var(--accent)}
+@media(max-width:760px){#vg #prints17{aspect-ratio:1.15}#vg #prints17 .center18{width:84%;left:8%}#vg #prints17 .left18{left:-50%}#vg #prints17 .right18{left:94%}.controls18{display:grid;grid-template-columns:1fr}#info18{display:grid;gap:3px;min-height:70px}.arrows18{justify-content:space-between}}
+</style><article id=vg><label>Visual design</label><div class=vbar><h2>Inside the <em>CISO dashboard.</em></h2><button id=open18>View all 4 screens ↗</button></div>
+<div id=prints17 role=region aria-label="Dashboard screenshots" aria-roledescription=carousel tabindex=0><button><img draggable="false" alt="Full dashboard" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/dashboard.png"></button><button><img draggable="false" alt="Business service details" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/service.png"></button><button><img draggable="false" alt="Setting targets" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/targets.png"></button><button><img draggable="false" alt="Security operations" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/operations.png"></button></div>
+<div class=controls18><div id=info18 aria-live=polite></div><div class=arrows18><button aria-label="Previous screen">←</button><span></span><button aria-label="Next screen">→</button></div></div>
+<p class=note17>Original project screens. The data shown here differs from the illustrative Payments example above.</p><dialog id="light17" aria-labelledby="name17"><div class="head17"><strong id="name17"></strong><button aria-label="Previous screen">←</button><button aria-label="Next screen">→</button><button>Zoom in</button><button aria-label="Close gallery">Close ×</button></div><div id="zoom17" tabindex="0"><img alt=""></div></dialog></article><style>body:has(#light17[open]){overflow:hidden}
+#light17{padding:0;border:0;border-radius:14px;width:96vw;height:94dvh;max-width:96vw;max-height:94dvh;margin:auto;background:#181a2d;color:white;overflow:hidden}
+#light17::backdrop{background:#090a1bd9}
+#light17[open]{display:flex;flex-direction:column}
+.head17{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap;font:500 15px Inter}
+#name17{margin-right:auto}
+.head17 button{font:500 14px Inter;padding:10px 14px;color:white;border-radius:8px;border:1px solid #ffffff38;background:#ffffff0c;cursor:pointer;min-height:42px}
+.head17 button:hover{background:#4843ca}
+#zoom17{overflow:auto;min-height:0;flex:1}
+#zoom17 img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;max-width:none}
+#zoom17.big img{width:max(1600px,155%);height:auto;cursor:zoom-out}
+@media(max-width:980px){#prints17{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){#name17{width:100%;font-size:14px}.head17{gap:6px;padding:10px}.head17 button{padding:8px 11px}#zoom17.big img{width:1300px}}
+@media(max-width:600px){#prints17{grid-template-columns:1fr;gap:26px}#prints17 span{margin-top:10px}#gallery10 .note17{margin-top:0}}
+</style>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),d=get('light17'),p=get('zoom17'),img=p.querySelector('img'),cards=[...get('prints17').children],buttons=d.querySelectorAll('button')
+let n=0
+function zoom(on,x=.5,y=.5){p.classList.toggle('big',on);buttons[2].textContent=on?'Fit screen':'Zoom in';p.scrollLeft=on?x*p.scrollWidth-p.clientWidth/2:0;p.scrollTop=on?y*p.scrollHeight-p.clientHeight/2:0}
+function pick(i){n=(i+cards.length)%cards.length;let source=cards[n].firstElementChild;p.classList.toggle("longview",n===0);img.src=source.src;img.alt=source.alt;get('name17').textContent=(n+1)+' / '+cards.length+' · '+source.alt;zoom(false);if(!n){p.scrollTop=0;p.scrollLeft=0}}
+
+const rail=get('prints17'),controls=document.querySelector('.arrows18'),notes=["Overview, benchmarks and security metrics · Open to scroll","Findings by asset type and service owner","Visibility, target value and review dates","Risk, compliance, incidents, vulnerabilities and audits"],wrap=i=>(i+cards.length)%cards.length
+let active=0,point=null,ignore=0
+function show(i){
+active=wrap(i)
+cards.forEach((card,j)=>{
+card.className=j===active?'center18':j===wrap(active-1)?'left18':j===wrap(active+1)?'right18':''
+card.tabIndex=j===active?0:-1
+card.setAttribute('aria-label',(j===active?'Enlarge ':'Show ')+card.children[0].alt)
+if(card.className)card.children[0].loading='eager'
+})
+get('info18').innerHTML='<strong>'+cards[active].children[0].alt+'</strong>'+notes[active]
+controls.children[1].textContent=String(active+1).padStart(2,'0')+' / 04'
+}
+function openAt(i){d.showModal();pick(i);buttons[3].focus()}
+cards.forEach((card,i)=>card.onclick=()=>{if(performance.now()<ignore)return;i===active?openAt(i):show(i)})
+controls.firstElementChild.onclick=()=>show(active-1)
+controls.lastElementChild.onclick=()=>show(active+1)
+get('open18').onclick=()=>openAt(active)
+d.onclose=()=>show(n)
+rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();rail.focus({preventScroll:true});show(active+(e.key==='ArrowRight'?1:-1))}}
+rail.onpointerdown=e=>{if(e.isPrimary){point=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)}}
+rail.onpointercancel=()=>point=null
+rail.onpointerup=e=>{if(!point)return;let dx=e.clientX-point[0],dy=e.clientY-point[1];point=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){ignore=performance.now()+300;show(active+(dx<0?1:-1))}}
+show(active)
+buttons[0].onclick=()=>pick(n-1);buttons[1].onclick=()=>pick(n+1);buttons[2].onclick=()=>zoom(!p.classList.contains("big"),.5,n?.5:(p.scrollTop+p.clientHeight/2)/p.scrollHeight);buttons[3].onclick=()=>d.close()
+img.onclick=e=>{if(!n){zoom(!p.classList.contains("big"),e.offsetX/img.clientWidth,e.offsetY/img.clientHeight);return}let w=Math.min(p.clientWidth,p.clientHeight*img.naturalWidth/img.naturalHeight),h=w*img.naturalHeight/img.naturalWidth;zoom(!p.classList.contains('big'),.5+(e.offsetX-p.clientWidth/2)/w,.5+(e.offsetY-p.clientHeight/2)/h)}
+d.onkeydown=e=>{if(!p.classList.contains('big')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(n+(e.key==='ArrowLeft'?-1:1))}}
+})()
+</script><style>
+#outcomes,.more7{width:min(88%,1170px);margin:auto;border-top:1px solid var(--line);padding:68px 0;scroll-margin-top:72px}
+#outcomes h2,.more7 h2{font:750 clamp(34px,3.6vw,52px)/1.1 Manrope;letter-spacing:-.055em;margin:16px 0 26px}
+#outcomes p,.more7 p{font:400 16px/1.65 Inter;max-width:760px;margin:0}
+.ores,.pair7,.oref{display:grid;grid-template-columns:1fr 1fr}
+.ores{margin:34px 0 22px;background:#073c41;color:white;padding:32px 4%;border-radius:18px}
+.ores>div+div,.pair7 a+a{border-left:1px solid #ffffff42;padding-left:8%}
+.ores b{display:block;color:#cbf299;font:750 clamp(50px,5vw,76px)/1.1 Manrope;letter-spacing:-.06em;margin-bottom:12px}
+.ores strong{font:650 20px Manrope}
+.ores small{display:block;font:400 14px/1.6 Inter;margin-top:6px;color:#d3e7e6}
+#outcomes .obase{font-size:14px;max-width:850px}
+.oref{margin-top:48px;grid-template-columns:32% 1fr;gap:3%;border-top:1px solid var(--line);padding-top:34px}
+.oref h3{font:750 26px/1.2 Manrope;letter-spacing:-.04em;margin:0}
+.more7 h2{font-size:clamp(29px,3vw,41px)}
+.more7 h2 i{font-style:normal;color:var(--accent)}
+.pair7 a{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:5%;text-decoration:none;color:var(--ink);padding:20px 7% 20px 0}
+.pair7 a+a{border-color:var(--line);padding-right:0}
+.pair7 img{width:100%;display:block}
+.pair7 h3{font:700 23px Manrope;letter-spacing:-.04em;margin:0 0 10px}
+
+.pair7 p{font-size:15px}
+.pair7 ul{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0 0}
+.pair7 li{font:500 11px Inter;border-radius:15px;padding:5px 9px;background:var(--chip)}
+
+.pair7 .piece img{transition:transform .35s;filter:drop-shadow(0 9px 7px #49290b1a)}
+.pair7 .project:is(:hover,:focus-visible) img{transform:translateY(-5px) rotate(3deg)}
+.pair7 .thought{display:block;position:relative;margin-top:19px;color:var(--accent);font:400 20px/1.1 Pen;font-synthesis:none;opacity:0;transition:opacity .25s}
+.pair7 .thought svg{width:42px;position:absolute;right:101%;bottom:5px}
+.pair7 .project:is(:hover,:focus-visible) .thought{opacity:1}
+@media(hover:none){.pair7 .thought{opacity:1}}
+@media(max-width:810px){.pair7 .thought{opacity:1;font-size:18px}.pair7 .thought svg{width:30px}}
+@media(prefers-reduced-motion:reduce){.pair7 .piece img,.pair7 .thought{transition:none}}
+
+@media(max-width:810px){.pair7,.oref,.ores{grid-template-columns:1fr;gap:20px}.pair7 a+a,.ores>div+div{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.ores>div+div{border-color:#ffffff42}.ores{padding:24px}.pair7 a{padding:0;grid-template-columns:29% 1fr}.pair7 h3{font-size:20px}.more7,#outcomes{padding:46px 0}.oref{margin-top:28px}.pair7 p{font-size:14px}}
+</style>
+<article id=outcomes><label>05　 /　 Outcomes</label>
+<h2>A faster read on <em>risk.</em></h2>
+<p>Before the redesign, assessing the organisation’s exposure took about 18 minutes on average. Security teams had to piece together four reports. The dashboard gave CISOs and vulnerability managers a shared starting point for deciding where to focus.</p>
+<div class=ores><div><b>2×</b><strong>Faster assessment</strong><small>Teams assessed exposure in half the time, according to project reporting.</small></div><div><b>40%</b><strong>Shorter remediation timeline</strong><small>Reported in the first quarter after launch</small></div></div>
+<p class=obase>Our design goal was to make the overall picture clear in under a minute. The 2× improvement refers to the overall assessment. It doesn’t establish whether teams reached that one-minute goal.</p>
+<div class=oref><h3>What I’d test next</h3><p>I’d give a CISO and a vulnerability manager the same scenario we started with. Overall risk has fallen, but Payments is getting worse. Can both spot the change in under a minute? Then I’d ask each to name the service owner they’d call and explain why. That second answer would tell me whether the dashboard helped them agree on what to do next.</p></div></article>
+<div class=more7><h2>More from <i>the workbench.</i></h2><div class=pair7><a class="project" href="/case-study/customer-onboarding-flow"><div class="piece"><img loading="lazy" decoding="async" alt="" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/onboarding.svg"></div><div class="summary"><h3>Compliance Onboarding Flow</h3><p>I led UX for a flow that brings document collection, verification, screening and risk assessment together.</p><ul><li>Fintech</li><li>B2B SaaS</li><li>AI workflows</li></ul><span class="thought"><svg aria-hidden="true" viewBox="0 0 75 45" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 38C48 42 21 34 7 6M4 20Q5 11 7 5Q14 9 21 13"/></svg>Where does an analyst step in?</span></div></a><a class="project" href="/case-study/design-system"><div class="piece"><img loading="lazy" decoding="async" alt="" src="https://cdn.jsdelivr.net/gh/Yuvrajsinh03/Media-Gallary@bcf0ceb759eef01a9c95442c640f46797e629426/ciso-v3/design-system.svg"></div><div class="summary"><h3>Design System</h3><p>I built a shared component library from scratch so teams could reuse patterns across the platform.</p><ul><li>B2B</li><li>Design systems</li></ul><span class="thought"><svg aria-hidden="true" viewBox="0 0 75 45" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 38C48 42 21 34 7 6M4 20Q5 11 7 5Q14 9 21 13"/></svg>How do you scale consistency?</span></div></a></div></div>
+<script>
+const q=x=>document.querySelector(x),all=x=>[...document.querySelectorAll(x)],demo=q('#demo')
+const units=['Payments','Cloud','Retail','Corporate'],counts=[42,28,17,9],initial=[30,37,29,24],types=['Hosts','Applications','Containers','Config.'],detail=[[18,12,8,4],[9,8,7,4],[7,5,3,2],[3,2,3,1]],trend=[[30,32,31,38,37,42],[37,36,37,32,30,28],[29,26,28,22,23,17],[24,19,17,14,11,9]]
+let unit=0,role=0
+function city(){
+let svg='<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#bafaff" opacity=".24"/></pattern></defs><rect width="560" height="325" fill="url(#dots)"/>'
+let pt=(x,y)=>[280+(x-y)*31,92+(x+y)*14]
+for(let i=0;i<=8;i++)for(let a of [0,1])svg+='<path d="M'+pt(a?i:0,a?0:i)+'L'+pt(a?i:8,a?8:i)+'" stroke="#72b3ae" opacity=".3"/>'
+for(let n=0;n<=14;n++)for(let x=0;x<8;x++){let y=n-x;if(y<0||y>7)continue
+let k=x<4?(y<4?1:0):(y<4?2:3),[a,b]=pt(x+.5,y+.5),j=(x%4)*4+y%4,l=Math.floor(counts[k]/16)+(((j*7+3)%16)<counts[k]%16?1:0),h=5+l*23+((j*13+k*7)%17-8)*Math.min(1,l),c=k===unit?['#d2ffad','#94d781','#508c70']:['#8fd3c9','#428f8a','#216268']
+svg+='<g transform="translate('+a+' '+b+')" data-unit="'+k+'" style="cursor:pointer"><title>'+units[k]+' · '+counts[k]+' critical findings</title><path fill="'+c[1]+'" d="M-25 0v-'+h+'l25 11v'+h+'z"/><path fill="'+c[2]+'" d="M25 0v-'+h+'l-25 11v'+h+'z"/><path fill="'+c[0]+'" d="M-25 -'+h+'l25 -11 25 11-25 11z"/>'
+for(let t=4;t<h;t+=5)svg+='<path stroke="#062f33" opacity=".48" fill="none" d="M-25 -'+t+'l25 11 25 -11"/>'
+svg+='</g>'}
+return '<svg class=map viewBox="0 0 560 325" aria-label="Illustrative city, grouped by business unit">'+svg+'</svg>'}
+function change(d){return '<small class="'+(d>0?'bad':'good')+'">'+(d>0?'↑ ':'↓ ')+Math.abs(d)+' since January</small>'}
+function paint(){
+let a=role?trend[unit]:[120,113,113,106,101,96],diff=a[5]-a[0],points=a.map((v,i)=>(3+i*20)+','+(35-(v-Math.min(...a))/(Math.max(...a)-Math.min(...a))*30)).join(' ')
+demo.innerHTML='<div class="panel city"><div class="flex top"><span class=kicker>Security posture</span><div class=tabs><button>CISO</button><button>Vulnerability manager</button></div></div><div class=numbers aria-live=polite><big>'+a[5]+'</big><div><strong>'+(role?units[unit]+' · ':'')+'Critical findings</strong>'+change(diff)+'</div><svg class=spark viewBox="0 0 108 40"><polyline fill="none" stroke="'+(diff>0?'#ffb691':'#bef8a1')+'" stroke-width="2.5" points="'+points+'"/></svg></div>'+city()+'<div class=districts>'+units.map((x,i)=>'<button>'+x+'<b>'+counts[i]+'</b></button>').join('')+'</div><div class=bottom>'+(role?'<div class=breakdown>'+types.map((t,i)=>'<div><small>'+t+'</small><b>'+detail[unit][i]+'</b><div class=track><div style="width:'+detail[unit][i]/counts[unit]*100+'%"></div></div></div>').join('')+'</div>':'<div><b>'+units[unit]+'</b>'+change(counts[unit]-initial[unit])+'</div><button class=inspect>Investigate →</button>')+'</div></div>'
+function group(sel,val,fn){all(sel).forEach((b,i)=>{b.classList.toggle('on',val===i);b.setAttribute('aria-pressed',i===val);b.onclick=()=>{fn(i);paint();all(sel)[i].focus({preventScroll:true})}})}
+group('.city .tabs button',role,i=>role=i);group('.districts button',unit,i=>unit=i)
+q('.map').onclick=e=>{let g=e.target.closest('g');if(g){unit=+g.dataset.unit;paint()}}
+if(!role)q('.inspect').onclick=()=>{role=1;paint();all('.city .tabs button')[1].focus({preventScroll:true})}
+}
+
+
+const chapters=['Brief','Discovery','Architecture','Dashboard','Outcomes']
+const anchors=chapters.map(x=>'#'+x.toLowerCase())
+q('nav').innerHTML=chapters.map((x,i)=>'<a href="'+anchors[i]+'">'+x+'</a>').join('')
+function openDetail(i){q('nav').classList.remove('open');q('#toggle7').setAttribute('aria-expanded',false);q(anchors[i]).scrollIntoView()}
+function markChapter(){let index=anchors.findLastIndex(a=>q(a).getBoundingClientRect().top<=Math.max(150,innerHeight*.25));all('nav a').forEach((a,i)=>{a.classList.toggle('on',index===i);if(index===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+addEventListener('scroll',markChapter,{passive:true});markChapter()
+all('nav a').forEach((b,i)=>b.onclick=e=>{e.preventDefault();openDetail(i)})
+q('.jump').onclick=()=>openDetail(0);q('#toggle7').onclick=()=>q('#toggle7').setAttribute('aria-expanded',q('nav').classList.toggle('open'));q('#mode12').onclick=()=>q('#mode12').setAttribute('aria-label',document.body.classList.toggle('dark')?'Switch to light mode':'Switch to dark mode')
+paint()
+;(()=>{
+const labels=['Hosts','Applications','Containers','Configuration']
+const icons=['M3 3h18v7H3zM3 14h18v7H3zM6 6h3M6 17h3','M3 4h18v16H3zM3 9h18M6 6.5h1','M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10','M3 7h6m4 0h8M3 17h11m4 0h3M9 4h4v6H9zM14 14h4v6h-4z']
+function pivot(byUnit){
+all('#brief button').forEach((el,i)=>{el.setAttribute('aria-pressed',i===byUnit);el.classList.toggle('on',i===byUnit);el.onclick=()=>pivot(i)})
+q('#papers').innerHTML=(byUnit?units:labels).map((name,i)=>{
+const values=byUnit?detail[i]:detail.map(a=>a[i])
+return '<div class="paper '+(byUnit&&i===0?'selected':'')+'"><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="'+(byUnit?'M3 21h18M6 21V3h12v18M9 7h2m2 0h2M9 11h2m2 0h2M10 21v-5h4v5':icons[i])+'"/></svg>'+name+'</h3><div class=total><big>'+values.reduce((a,b)=>a+b)+'</big><small>critical findings</small></div>'+values.map((x,j)=>'<div class="brline '+(!byUnit&&j===0?'focus':'')+'">'+(byUnit?labels:units)[j]+'<b>'+x+'</b></div>').join('')+'</div>'
+}).join('')
+q('.brresult').innerHTML=byUnit?'<strong>Payments　42 of 96</strong><p><b>Payments has the most critical findings.</b>Its count rose from 30 to 42 while the organisation’s fell from 120 to 96.</p>':'<strong>18 + 12 + 8 + 4 = 42</strong><p><b>That gives us the total for Payments.</b>To compare teams, the manager had to repeat the calculation for each business unit.</p>'
+}
+pivot(0)
+})()
+</script><footer><div class=view aria-hidden=true></div><h2>For everyone else,<em>just another day.</em></h2></footer><button id=up aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11L12 4L19 11"/></svg></button><script>
+function trackFooter(){let pct=Math.min(100,Math.round(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));q('#value7').textContent=pct+'%';q('.meter7 span').style.cssText='border:0;background:conic-gradient(var(--accent) '+pct+'%, var(--line) 0);mask:radial-gradient(closest-side,transparent 64%,black 66%)';q('#up').hidden=pct<65}
+q('#up').onclick=()=>scrollTo(0,0);addEventListener('scroll',trackFooter);addEventListener('resize',trackFooter);trackFooter()
+</script></body></html><style>#vg #prints17 button:first-child img{width:100%;height:100%;object-fit:cover;object-position:top}#zoom17.longview:not(.big) img{width:100%;height:auto}#zoom17.longview{background:white;overscroll-behavior:contain}</style>
