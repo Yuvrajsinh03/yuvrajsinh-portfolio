@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Party Plan — Case Study · Yuvrajsinh Jadeja</title>
+  <meta name="description" content="Designing the end-to-end experience for a group travel marketplace — from discovery to the morning of the trip. 1M+ users, 4.2★ App Store.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#F7F4FF;
+      --bg2:#EDE7FF;
+      --bg3:#E3D9FF;
+      --ink:#1C0A3C;
+      --ink2:#3D2866;
+      --muted:#8B79AF;
+      --accent:#7B35ED;
+      --border:rgba(28,10,60,.10);
+      --f-display:'Space Grotesk',Georgia,serif;
+      --f-body:'DM Sans',system-ui,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;overflow-x:hidden;cursor:none;}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+
+    /* CURSOR */
+    #cur{position:fixed;width:9px;height:9px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s;}
+    #cur.big{width:44px;height:44px;background:transparent;border:1.5px solid var(--accent);}
+    #curf{position:fixed;width:32px;height:32px;border:1px solid rgba(123,53,237,.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+    /* LOADER */
+    #loader{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;align-items:center;justify-content:center;}
+    #loader.out{opacity:0;pointer-events:none;transition:opacity .7s var(--ease);}
+    .loader-word{font-family:var(--f-display);font-size:clamp(36px,7vw,80px);font-weight:300;font-style:italic;color:var(--bg);letter-spacing:-.04em;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border-color .4s;}
+    nav.scrolled{background:rgba(247,244,255,.93);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:var(--f-display);font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--bg);transition:color .3s;}
+    nav.scrolled .nav-logo{color:var(--ink);}
+    .nav-back{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(247,244,255,.65);transition:color .2s,gap .2s var(--ease);}
+    nav.scrolled .nav-back{color:var(--muted);}
+    .nav-back::before{content:'←';}
+    .nav-back:hover{color:var(--accent);gap:14px;}
+
+    /* HERO */
+    .hero{min-height:100svh;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 56px 72px;position:relative;overflow:hidden;}
+    .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(247,244,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(247,244,255,.03) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
+    .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 20%,rgba(123,53,237,.18) 0%,transparent 55%),radial-gradient(ellipse at 15% 75%,rgba(123,53,237,.10) 0%,transparent 50%);}
+    .hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+    .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
+    .hero-h1{font-family:var(--f-display);font-size:clamp(60px,9vw,136px);font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--bg);margin-bottom:48px;max-width:1100px;}
+    .hero-h1 em{font-style:italic;color:var(--accent);}
+    .hero-meta-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(247,244,255,.1);border-radius:4px;overflow:hidden;max-width:920px;}
+    .hm{padding:18px 22px;border-right:1px solid rgba(247,244,255,.08);}
+    .hm:last-child{border-right:none;}
+    .hm-l{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,255,.3);margin-bottom:5px;}
+    .hm-v{font-size:13.5px;font-weight:500;color:rgba(247,244,255,.8);}
+    .hero-cover{margin-top:56px;border-radius:6px;overflow:hidden;border:1px solid rgba(247,244,255,.08);}
+    .hero-cover img{width:100%;max-height:560px;object-fit:cover;object-position:top;}
+
+    /* SECTION SHELL */
+    .s{padding:96px 56px;}
+    .s-alt{background:var(--bg2);}
+    .s-dark{background:var(--ink);color:var(--bg);}
+    .s-label{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+    .s-label-inv{color:rgba(247,244,255,.38);}
+    .s-h2{font-family:var(--f-display);font-size:clamp(34px,4.5vw,58px);font-weight:400;line-height:1.05;letter-spacing:-.025em;margin-bottom:28px;}
+    .s-h2 em{font-style:italic;color:var(--accent);}
+    .s-h2-inv{color:var(--bg);}
+    .s-h2-inv em{color:#C4A0FF;}
+    .s-body{font-size:16px;line-height:1.82;color:var(--ink2);max-width:640px;}
+    .s-body strong{color:var(--ink);font-weight:600;}
+    .s-body-inv{color:rgba(247,244,255,.6);}
+    .s-body-inv strong{color:var(--bg);}
+    .divider{width:36px;height:1px;background:var(--accent);margin:28px 0;}
+
+    /* LAYOUT */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+    .two-col-3-2{grid-template-columns:3fr 2fr;}
+
+    /* PROBLEM SIGNALS CARD */
+    .signals-card{background:var(--bg2);border-radius:6px;padding:36px;border:1px solid var(--border);}
+    .signals-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+    .signal{margin-bottom:28px;}
+    .signal:last-child{margin-bottom:0;}
+    .signal-num{font-family:var(--f-display);font-size:44px;font-weight:300;color:var(--accent);line-height:1;}
+    .signal-desc{font-size:13px;color:var(--muted);margin-top:4px;}
+    .signal-sep{height:1px;background:var(--border);margin:20px 0;}
+
+    /* METHOD CARDS */
+    .methods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:48px;}
+    .method-card{padding:36px 32px;background:var(--bg3);border-radius:3px;}
+    .method-num{font-family:var(--f-display);font-size:48px;font-weight:300;color:rgba(28,10,60,.1);line-height:1;margin-bottom:16px;}
+    .method-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;}
+    .method-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+    /* INSIGHT CARDS */
+    .insights-list{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
+    .insight{display:grid;grid-template-columns:52px 1fr;gap:24px;align-items:start;padding:32px;background:var(--bg2);border-radius:3px;border-left:3px solid transparent;transition:border-color .25s,background .25s;}
+    .insight:hover{border-left-color:var(--accent);background:rgba(123,53,237,.04);}
+    .insight-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(28,10,60,.14);line-height:1;padding-top:4px;}
+    .insight-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
+    .insight-body{font-size:14px;color:var(--muted);line-height:1.68;}
+
+    /* PULL QUOTE */
+    .pullquote{padding:72px 56px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .pullquote blockquote{font-family:var(--f-display);font-size:clamp(24px,3.5vw,48px);font-weight:300;line-height:1.25;letter-spacing:-.025em;max-width:920px;}
+    .pullquote blockquote em{font-style:italic;color:var(--accent);}
+    .pullquote cite{display:block;margin-top:24px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal;}
+
+    /* HMW */
+    .hmw-list{display:flex;flex-direction:column;gap:12px;margin-top:40px;}
+    .hmw{padding:24px 32px;border:1px solid var(--border);border-radius:4px;display:flex;gap:20px;align-items:flex-start;transition:border-color .25s,background .25s;}
+    .hmw:hover{border-color:var(--accent);background:rgba(123,53,237,.03);}
+    .hmw-q{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);flex-shrink:0;padding-top:5px;white-space:nowrap;}
+    .hmw-text{font-family:var(--f-display);font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.01em;}
+
+    /* IDEATION */
+    .ideation-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+    .ideo-row{display:flex;align-items:center;gap:12px;font-size:14px;}
+    .ideo-x{color:var(--accent);font-weight:700;font-size:16px;flex-shrink:0;}
+    .ideo-check{color:#5E35B1;font-weight:700;font-size:16px;flex-shrink:0;}
+    .ideo-pass{color:var(--muted);}
+    .ideo-pass strong{color:var(--ink);font-weight:600;}
+
+    /* PROCESS FLOW */
+    .process-flow{display:flex;gap:3px;margin-top:48px;overflow-x:auto;}
+    .pf-step{flex:1;min-width:160px;padding:32px 26px;background:var(--bg2);border-radius:3px;position:relative;}
+    .pf-step::after{content:'→';position:absolute;right:-16px;top:32px;font-size:16px;color:var(--muted);z-index:2;}
+    .pf-step:last-child::after{display:none;}
+    .pf-n{font-family:var(--f-display);font-size:40px;font-weight:300;color:rgba(28,10,60,.1);line-height:1;margin-bottom:14px;}
+    .pf-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
+    .pf-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
+
+    /* DECISIONS */
+    .decisions{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
+    .decision{display:grid;grid-template-columns:1fr 1fr;border-radius:4px;overflow:hidden;}
+    .dec-l{padding:40px;background:var(--bg2);}
+    .dec-r{padding:40px;background:var(--bg3);}
+    .dec-num{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+    .dec-q{font-family:var(--f-display);font-size:25px;font-weight:400;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px;}
+    .dec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+    .dec-why{font-size:14.5px;line-height:1.72;color:var(--muted);}
+    .dec-why strong{color:var(--ink);font-weight:600;}
+
+    /* SCREENS */
+    .screens-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:48px;}
+    .screen-item{background:var(--bg3);border-radius:4px;overflow:hidden;}
+    .screen-item img{width:100%;aspect-ratio:4/3;object-fit:contain;object-position:top;}
+    .screen-cap{padding:20px 24px;background:var(--bg2);}
+    .screen-cap-title{font-size:14px;font-weight:600;margin-bottom:4px;}
+    .screen-cap-desc{font-size:12.5px;color:var(--muted);line-height:1.55;}
+
+    /* OUTCOMES */
+    .outcomes-row{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:48px;}
+    .outcome-card{padding:40px 32px;background:rgba(247,244,255,.07);border-radius:4px;text-align:center;}
+    .outcome-n{font-family:var(--f-display);font-size:clamp(40px,5.5vw,72px);font-weight:300;line-height:1;letter-spacing:-.04em;color:#C4A0FF;margin-bottom:10px;}
+    .outcome-l{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,244,255,.4);}
+
+    /* REFLECTION */
+    .refl-list{display:flex;flex-direction:column;margin-top:48px;}
+    .refl{padding:28px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:200px 1fr;gap:40px;}
+    .refl:first-child{border-top:1px solid var(--border);}
+    .refl-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px;}
+    .refl-text{font-size:15.5px;line-height:1.8;color:var(--muted);}
+    .refl-text strong{color:var(--ink);font-weight:600;}
+
+    /* NEXT PROJECT */
+    .next-section{padding:96px 56px;background:var(--bg2);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .next-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+    .next-title{font-family:var(--f-display);font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.03em;margin-bottom:28px;}
+    .next-title em{font-style:italic;color:var(--accent);}
+    .next-sub{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:32px;}
+    .next-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border:1.5px solid var(--border);border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,gap .25s var(--ease);}
+    .next-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent);gap:16px;}
+    .next-img{border-radius:6px;overflow:hidden;}
+    .next-img img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.85);}
+
+    /* ── FLOATING UI CHIPS ── */
+    #hero-floats{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+    .hf{position:absolute;opacity:0;will-change:transform;user-select:none;}
+    .hf-inner{
+      background:rgba(28,10,60,.78);
+      border:1px solid rgba(123,53,237,.28);
+      border-radius:10px;
+      backdrop-filter:blur(14px) saturate(160%);
+      box-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+      padding:14px 16px;
+      font-family:var(--f-body);
+      color:rgba(247,244,255,.85);
+      font-size:12px;
+      line-height:1.5;
+      white-space:nowrap;
+    }
+    /* positions */
+    .hf-group   { top:12%; right:7%;  }
+    .hf-poll    { top:22%; right:38%; }
+    .hf-booking { top:33%; right:20%; }
+    .hf-split   { top:48%; right:8%;  }
+    .hf-notif   { top:26%; right:6%;  }
+    .hf-board   { top:58%; right:32%; }
+    .hf-rating  { top:16%; right:55%; }
+    .hf-tag     { top:40%; right:44%; }
+    /* internals */
+    .hf-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+    .hf-row:last-child{margin-bottom:0;}
+    .hf-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(196,160,255,.65);margin-bottom:8px;}
+    .hf-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:10px;font-weight:600;}
+    .hf-pill-primary{background:#7B35ED;color:white;}
+    .hf-pill-ghost{background:rgba(247,244,255,.07);border:1px solid rgba(247,244,255,.14);color:rgba(247,244,255,.6);}
+    .hf-pill-done{background:rgba(94,53,177,.2);border:1px solid rgba(123,53,237,.35);color:#C4A0FF;}
+    .hf-avatar{width:20px;height:20px;border-radius:50%;flex-shrink:0;}
+    .hf-vote-bar{height:4px;border-radius:2px;background:rgba(247,244,255,.12);margin-top:3px;overflow:hidden;}
+    .hf-vote-fill{height:100%;border-radius:2px;background:var(--accent,#7B35ED);}
+    .hf-star{color:#C4A0FF;font-size:11px;letter-spacing:1px;}
+    .hf-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+    @media(max-width:1100px){ #hero-floats{ display:none; } }
+
+    /* GRAIN */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;}
+
+    /* RESPONSIVE */
+    @media(max-width:960px){
+      nav,.hero,.s,.pullquote,.next-section{padding-left:28px;padding-right:28px;}
+      .hero-meta-grid{grid-template-columns:repeat(3,1fr);}
+      .two-col,.two-col-3-2{grid-template-columns:1fr;gap:48px;}
+      .methods-grid,.screens-grid,.outcomes-row{grid-template-columns:1fr;}
+      .decision{grid-template-columns:1fr;}
+      .refl{grid-template-columns:1fr;gap:8px;}
+      .next-section{grid-template-columns:1fr;}
+      .process-flow{gap:3px;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curf"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <span class="loader-word">Party Plan</span>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-logo">Yuvrajsinh Jadeja</a>
+  <a href="/#work" class="nav-back">All Work</a>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <!-- ── FLOATING UI CHIPS ── -->
+  <div id="hero-floats">
+
+    <!-- Group size filter -->
+    <div class="hf hf-group" data-depth="0.4">
+      <div class="hf-inner">
+        <div class="hf-label">Group Size</div>
+        <div class="hf-row">
+          <span class="hf-pill hf-pill-ghost">2–4</span>
+          <span class="hf-pill hf-pill-primary">5–10</span>
+          <span class="hf-pill hf-pill-ghost">10+</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group poll votes -->
+    <div class="hf hf-poll" data-depth="0.55">
+      <div class="hf-inner">
+        <div class="hf-label">Group Poll · 6 votes</div>
+        <div class="hf-row" style="justify-content:space-between;gap:24px;">
+          <span style="font-size:11px;color:rgba(247,244,255,.7);">Rooftop Brunch</span>
+          <span style="font-size:11px;color:#C4A0FF;font-weight:600;">4</span>
+        </div>
+        <div class="hf-vote-bar"><div class="hf-vote-fill" style="width:67%"></div></div>
+        <div class="hf-row" style="justify-content:space-between;gap:24px;margin-top:6px;">
+          <span style="font-size:11px;color:rgba(247,244,255,.4);">Sunset Cruise</span>
+          <span style="font-size:11px;color:rgba(247,244,255,.4);">2</span>
+        </div>
+        <div class="hf-vote-bar"><div class="hf-vote-fill" style="width:33%;background:rgba(123,53,237,.45)"></div></div>
+      </div>
+    </div>
+
+    <!-- Booking step progress -->
+    <div class="hf hf-booking" data-depth="0.7">
+      <div class="hf-inner">
+        <div class="hf-label">Booking · Step 2 of 3</div>
+        <div class="hf-row">
+          <span class="hf-pill hf-pill-done">✓ Experience</span>
+          <span class="hf-pill hf-pill-primary">Payment</span>
+          <span class="hf-pill hf-pill-ghost">Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Split cost chip -->
+    <div class="hf hf-split" data-depth="0.5">
+      <div class="hf-inner">
+        <div class="hf-label">Split Cost</div>
+        <div class="hf-row">
+          <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:300;color:#C4A0FF;line-height:1;">$42</span>
+          <span style="font-size:11px;color:rgba(247,244,255,.4);">per person · 8 guests</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="hf hf-notif" data-depth="0.35">
+      <div class="hf-inner" style="padding:10px 14px;">
+        <div class="hf-row" style="gap:10px;">
+          <div class="hf-dot" style="background:#7B35ED;"></div>
+          <span style="font-size:11px;color:rgba(247,244,255,.75);">Priya voted for <strong style="color:#C4A0FF;">Rooftop Brunch</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip board card -->
+    <div class="hf hf-board" data-depth="0.6">
+      <div class="hf-inner">
+        <div class="hf-label">Trip Board</div>
+        <div class="hf-row" style="gap:12px;">
+          <span style="font-size:11px;color:rgba(247,244,255,.7);">Rooftop Brunch + Wine</span>
+          <span class="hf-pill hf-pill-done" style="font-size:9px;padding:2px 8px;">Saved</span>
+        </div>
+        <div class="hf-row" style="gap:12px;">
+          <span style="font-size:11px;color:rgba(247,244,255,.4);">Museum Night Tour</span>
+          <span class="hf-pill hf-pill-ghost" style="font-size:9px;padding:2px 8px;">+Add</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating -->
+    <div class="hf hf-rating" data-depth="0.3">
+      <div class="hf-inner" style="padding:10px 16px;">
+        <div class="hf-row" style="gap:10px;">
+          <span class="hf-star">★★★★★</span>
+          <span style="font-size:11px;color:rgba(247,244,255,.55);">4.2 · 2,400 reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capacity tag -->
+    <div class="hf hf-tag" data-depth="0.65">
+      <div class="hf-inner" style="padding:10px 14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(196,160,255,.65);">Capacity</span>
+          <span style="font-size:12px;color:rgba(247,244,255,.6);">Up to 12 guests</span>
+          <div class="hf-dot" style="background:#7B35ED;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /hero-floats -->
+
+  <div class="hero-eyebrow" id="h-eye">Consumer Travel &nbsp;·&nbsp; Group Experiences</div>
+  <h1 class="hero-h1" id="h-title">
+    Party<br>
+    <em>Plan</em>
+  </h1>
+  <div class="hero-meta-grid" id="h-meta">
+    <div class="hm"><div class="hm-l">My Role</div><div class="hm-v">Sole Product Designer</div></div>
+    <div class="hm"><div class="hm-l">Duration</div><div class="hm-v">2025</div></div>
+    <div class="hm"><div class="hm-l">Platform</div><div class="hm-v">iOS · Android · Web</div></div>
+    <div class="hm"><div class="hm-l">Team</div><div class="hm-v">1 Designer · 4 Eng · 1 PM</div></div>
+    <div class="hm"><div class="hm-l">Tools</div><div class="hm-v">Figma · Miro · Loom</div></div>
+  </div>
+  <div class="hero-cover" id="h-cover">
+    <img src="https://raw.githubusercontent.com/Yuvrajsinh03/yuvrajsinh-portfolio/c70d60115a03af381c2b309debe2dc18433ab28c/PP1.png" alt="Party Plan — Group Travel App">
+  </div>
+</section>
+
+<!-- ═══════════════ THE BRIEF ═══════════════ -->
+<section class="s">
+  <div class="two-col two-col-3-2">
+    <div>
+      <p class="s-label">The Brief</p>
+      <h2 class="s-h2">Group travel had a coordination problem. Nobody had designed for the group as the primary user.</h2>
+      <div class="divider"></div>
+      <p class="s-body">A consumer travel startup was building a <strong>group experiences marketplace</strong> — bachelorette weekends, birthday trips, girls' getaways. They had supply: 3,000+ curated experiences across 50+ cities. What they didn't have was a product that actually solved the group planning problem.</p>
+      <br>
+      <p class="s-body">Existing platforms — Viator, Airbnb Experiences, GetYourGuide — were built for one person deciding for themselves. Groups were an afterthought: no size filters, no shared decision tools, no coordination layer. The back-and-forth happened in WhatsApp, and it was exhausting.</p>
+      <br>
+      <p class="s-body">I was brought in as the <strong>sole designer</strong> to design the full product — web marketplace and iOS/Android app — from a blank Figma file.</p>
+    </div>
+    <div>
+      <div class="signals-card">
+        <p class="signals-label">Market signals</p>
+        <div class="signal">
+          <div class="signal-num">$5B+</div>
+          <div class="signal-desc">US bachelorette travel market size in 2024</div>
+        </div>
+        <div class="signal-sep"></div>
+        <div class="signal">
+          <div class="signal-num">0 of 5</div>
+          <div class="signal-desc">major competitors with built-in group coordination tools</div>
+        </div>
+        <div class="signal-sep"></div>
+        <div class="signal" style="margin-bottom:0;">
+          <div class="signal-num">67%</div>
+          <div class="signal-desc">of users said "deciding what to do" was harder than booking it</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DISCOVERY ═══════════════ -->
+<section class="s s-alt">
+  <p class="s-label">01 · Discovery</p>
+  <h2 class="s-h2" style="max-width:700px;">I spent three weeks watching how real friend groups plan trips. It was messier than I expected.</h2>
+  <p class="s-body">Before designing a single screen, I needed to understand the actual group planning process — not the idealised version, but the real one: the WhatsApp threads, the poll screenshots, the friend who never responds. The research was qualitative and deliberately messy.</p>
+  <div class="methods-grid">
+    <div class="method-card">
+      <div class="method-num">01</div>
+      <div class="method-title">Diary Studies</div>
+      <div class="method-desc">Asked 12 women to document a real group trip they were planning over 3 weeks. Every tool they used, every decision point, every frustration — logged via Loom video and voice notes. Raw material, not recall.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-num">02</div>
+      <div class="method-title">Group Interview Sessions</div>
+      <div class="method-desc">Ran 5 sessions with full friend groups (not individuals). Watched how they negotiated decisions together. Who deferred. Who drove. Who vetoed. Group dynamics change everything about how a decision actually gets made.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-num">03</div>
+      <div class="method-title">Competitive Audit</div>
+      <div class="method-desc">Booked experiences on Airbnb, Viator, GetYourGuide, and ClassPass for a group of 6 as a group. Documented every friction point. The drop-offs, the workarounds, the moments we had to leave the product to continue planning.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-num">04</div>
+      <div class="method-title">WhatsApp Thread Analysis</div>
+      <div class="method-desc">With consent, analysed 8 real planning threads. Categorised every message type: suggestions, questions, votes, confirmations, confusion. The patterns revealed which decisions needed in-product support and which didn't.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SYNTHESIS ═══════════════ -->
+<section class="s">
+  <p class="s-label">02 · Synthesis</p>
+  <h2 class="s-h2">Four truths that changed what I was designing.</h2>
+  <p class="s-body">The diary studies and group sessions produced over 200 observations. After affinity mapping across two sessions, four insights kept coming up — and each one had direct consequences for the product.</p>
+  <div class="insights-list">
+    <div class="insight">
+      <div class="insight-n">01</div>
+      <div>
+        <div class="insight-title">There's always one person doing 80% of the planning work.</div>
+        <div class="insight-body">Every group has an organiser. They carry the cognitive load — researching options, chasing responses, making the booking. Existing products gave them no support and no status. Designing for the organiser as a first-class user, not a generic visitor, was the first design unlock.</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">02</div>
+      <div>
+        <div class="insight-title">Group decisions stall not because of disagreement, but because of silence.</div>
+        <div class="insight-body">Most planning threads didn't fail because friends had conflicting preferences — they stalled because not everyone responded. One non-answer could freeze a decision for days. The product needed a coordination mechanic that surfaced consensus without requiring everyone to actively engage at the same moment.</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">03</div>
+      <div>
+        <div class="insight-title">The biggest purchase question is always: "will this work for our group size?"</div>
+        <div class="insight-body">Every experience listing I tested buried group size compatibility. Users had to scroll or click into a detail page to find out if an experience even accepted their group. This was the single biggest source of drop-off — users who left to "check if it works for 9 people" rarely came back.</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-n">04</div>
+      <div>
+        <div class="insight-title">The "day of the trip" experience was completely undesigned territory.</div>
+        <div class="insight-body">Every competitor focused on pre-trip: browse, book, done. But users described the day of the experience as a second planning crisis — finding the venue, sharing tickets, managing the group arriving at different times. Nobody had designed for this moment. There was a product gap at the very end of the journey.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PULL QUOTE ═══════════════ -->
+<div class="pullquote">
+  <blockquote>
+    "I end up doing everything. I find it, I share it, I chase everyone for money, I make the booking. By the time we actually <em>go</em>, I'm exhausted."
+  </blockquote>
+  <cite>— Trip organiser, diary study participant, planning a bachelorette for 11 people</cite>
+</div>
+
+<!-- ═══════════════ DEFINE / HMW ═══════════════ -->
+<section class="s s-alt">
+  <p class="s-label">03 · Define</p>
+  <h2 class="s-h2">Turning research into design opportunities.</h2>
+  <p class="s-body">With four clear insights, I reframed the problem as a set of "How Might We" questions. These became the brief every feature had to pass before I committed pixels to it.</p>
+  <div class="hmw-list">
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">make the organiser feel supported and visible — not just another anonymous user — so they stay motivated through the full planning journey?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">collect group opinions without requiring everyone to be online at the same time — and surface consensus even when not everyone responds?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">surface group-size compatibility before the user clicks into an experience — so they never waste time on something that won't work for their group?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">design for the day of the trip — when people are nervous, rushed, and looking at their phone — as a distinct product moment?</span>
+    </div>
+    <div class="hmw">
+      <span class="hmw-q">HMW</span>
+      <span class="hmw-text">let the group booking flow feel like a shared experience — not one person filling a form on behalf of everyone else?</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ IDEATION ═══════════════ -->
+<section class="s">
+  <p class="s-label">04 · Ideation</p>
+  <h2 class="s-h2">The concepts I explored — and the ones that didn't survive testing.</h2>
+  <div class="two-col">
+    <div>
+      <p class="s-body">I ran two ideation rounds. The first was divergent — no constraints, 40+ concepts across web and mobile, including some that were clearly too ambitious for a Series A product team of 4 engineers.</p>
+      <br>
+      <p class="s-body">The second round was convergent: <strong>every concept had to solve a specific research insight</strong>, work within the existing tech stack, and be testable with a prototype in a week. That constraint killed a lot of things that felt exciting but weren't grounded in a real user problem.</p>
+      <br>
+      <p class="s-body">I tested 6 core concepts via Maze with 28 participants across two rounds. The group poll mechanic emerged as the most viral and most usable — users started sharing poll links with their friends before we'd even added it to the product brief.</p>
+      <div class="divider" style="margin-top:32px;"></div>
+      <div class="ideation-list">
+        <div class="ideo-row"><span class="ideo-x">×</span><span class="ideo-pass">In-app group chat (redundant with WhatsApp; ignored in testing)</span></div>
+        <div class="ideo-row"><span class="ideo-x">×</span><span class="ideo-pass">AI-curated group itinerary builder (too much trust required, too early)</span></div>
+        <div class="ideo-row"><span class="ideo-x">×</span><span class="ideo-pass">Split payment via Stripe (valuable, but deferred — out of scope for v1)</span></div>
+        <div class="ideo-row"><span class="ideo-check">✓</span><span class="ideo-pass"><strong>Group size filter as primary search dimension</strong></span></div>
+        <div class="ideo-row"><span class="ideo-check">✓</span><span class="ideo-pass"><strong>Shareable group poll with async voting</strong></span></div>
+        <div class="ideo-row"><span class="ideo-check">✓</span><span class="ideo-pass"><strong>Day-of mode: simplified checklist view for experience day</strong></span></div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--bg2);border-radius:6px;padding:36px;border:1px solid var(--border);">
+        <p style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;">Concept testing results</p>
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-display);font-size:36px;font-weight:300;color:var(--accent);line-height:1;">78%</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">task completion on group poll flow (first test round)</div>
+        </div>
+        <div style="height:1px;background:var(--border);margin:20px 0;"></div>
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-display);font-size:36px;font-weight:300;color:var(--accent);line-height:1;">94%</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">would share a poll link with their group (unprompted)</div>
+        </div>
+        <div style="height:1px;background:var(--border);margin:20px 0;"></div>
+        <div>
+          <div style="font-family:var(--f-display);font-size:36px;font-weight:300;color:var(--accent);line-height:1;">2 rounds</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">of prototype testing, 28 participants across both</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROCESS FLOW ═══════════════ -->
+<section class="s s-alt">
+  <p class="s-label">04b · Product Flow</p>
+  <h2 class="s-h2">The redesigned group planning journey.</h2>
+  <p class="s-body" style="max-width:600px;">The product flow mapped onto five distinct moments — each with a different emotional state, different device context, and different design challenge.</p>
+  <div class="process-flow">
+    <div class="pf-step">
+      <div class="pf-n">01</div>
+      <div class="pf-title">Discover</div>
+      <div class="pf-desc">Group size + vibe filters surface the right experiences instantly. No dead ends from capacity mismatches. Size compatibility shown in the card.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">02</div>
+      <div class="pf-title">Group Poll</div>
+      <div class="pf-desc">Organiser pins 2–4 experiences, shares a poll link. Friends vote async — no account needed. Consensus surfaces automatically when a clear winner emerges.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">03</div>
+      <div class="pf-title">Detail + Book</div>
+      <div class="pf-desc">Group size pre-filled from poll data. Three questions front-loaded: group size, dietary needs, accessibility. No redundant form-filling.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">04</div>
+      <div class="pf-title">Pre-Trip</div>
+      <div class="pf-desc">Countdown, confirmation details, and share-to-group summary. All the context the organiser needs to brief the group without leaving the app.</div>
+    </div>
+    <div class="pf-step">
+      <div class="pf-n">05</div>
+      <div class="pf-title">Day-Of Mode</div>
+      <div class="pf-desc">Address, time, tickets, emergency contact — all above the fold. One-handed, 8am, everyone's rushing. Designed for the moment, not the screen.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ KEY DECISIONS ═══════════════ -->
+<section class="s">
+  <p class="s-label">05 · Design Decisions</p>
+  <h2 class="s-h2">Four decisions that shaped the product.</h2>
+  <p class="s-body">There were hundreds of decisions across web and mobile. These four had the most debate, the most testing iterations, and the most measurable downstream effect.</p>
+  <div class="decisions">
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 01</div>
+        <div class="dec-q">Group size as the primary filter — not category or price</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">The initial product spec had category (spa, outdoor, food) as the top-level filter — standard marketplace logic. But research showed group size was the first disqualifier. <strong>Users didn't care if an experience was "outdoor" if it only accepted 6 people and their group was 11.</strong> We were filtering by the wrong dimension first.</div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">Making group size the lead filter reduced catalogue overwhelm and eliminated the dead-end pattern (click → love it → doesn't fit group → back). It also gave us a data signal we hadn't had before: groups told us their size upfront, which pre-filled everything downstream — poll, booking form, capacity check.</div>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 02</div>
+        <div class="dec-q">No account required to vote in a group poll</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">Engineering wanted account-gated voting — easier to track, less anonymous, cleaner data model. Product instinct said friction kills participation. <strong>If voting required sign-up, the organiser would be chasing friends to create accounts instead of getting actual votes.</strong> The whole mechanic would collapse.</div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">Anonymous link voting meant a poll link shared in WhatsApp could collect 8 votes in 20 minutes — no app download, no sign-up. The acquisition loop was built into the mechanic itself: friends who voted saw the full app and often returned to browse independently. Virality came from the right design decision, not a growth hack.</div>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 03</div>
+        <div class="dec-q">The "Add to Trip Board" CTA appeared after the confidence signals, not before</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">Standard e-commerce convention: CTA above the fold. PMs wanted it prominent and early. But user research was clear — group buyers had three questions before they'd consider booking: <strong>Is this right for our size? What's included? Can we modify it?</strong> Adding to a trip board before those were answered felt premature.</div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">The detail page front-loaded the three confidence questions in a structured accordion. "Add to Trip Board" appeared sticky at the bottom only after users scrolled past those answers — not before. In Maze testing, add-to-board rates went from 34% to 61% when we made this change. Sequencing the CTA after confidence rather than before anxiety was the difference.</div>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="dec-l">
+        <div class="dec-num">Decision 04</div>
+        <div class="dec-q">Day-Of mode as a distinct app state — not a deep-linked screen</div>
+        <div class="dec-label">The tension</div>
+        <div class="dec-why">Engineering proposed a deep link to the booking confirmation page for "day-of" use. It worked technically. But <strong>confirmation pages are designed for post-purchase reassurance, not for one-handed use at 8am when everyone's getting ready.</strong> They had too much information and the wrong information hierarchy for the actual moment.</div>
+      </div>
+      <div class="dec-r">
+        <div class="dec-label" style="margin-bottom:8px;">Why it mattered</div>
+        <div class="dec-why">Day-Of mode was a separate app state — triggered automatically on the morning of a booked experience. It showed: address (with one-tap Maps open), start time, ticket QR, emergency contact for the provider, and a single "Share with Group" button. Five pieces of information, ruthlessly prioritised. Everything above the fold. Session data showed 74% of groups used it on experience day.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FINAL DESIGN ═══════════════ -->
+<section class="s s-alt">
+  <p class="s-label">06 · The Design</p>
+  <h2 class="s-h2">What shipped.</h2>
+  <p class="s-body">The product shipped in two releases — Mobile application first, web platform 2 months later considering importance of mobile application before anything to make business up and running.</p>
+  <div class="screens-grid">
+    <div class="screen-item">
+      <img src="https://raw.githubusercontent.com/Yuvrajsinh03/yuvrajsinh-portfolio/c70d60115a03af381c2b309debe2dc18433ab28c/PP1.png" alt="Party Plan — Discovery Screen">
+      <div class="screen-cap">
+        <div class="screen-cap-title">Mobile App Overview</div>
+      </div>
+    </div>
+    <div class="screen-item">
+      <img src="https://raw.githubusercontent.com/Yuvrajsinh03/yuvrajsinh-portfolio/764e6968867cb8357d4d5dcddbbbe61f9c9eafd8/PP_Web.png" alt="Party Plan — Day-Of Mode">
+      <div class="screen-cap">
+        <div class="screen-cap-title">Party Plan - Website</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ OUTCOMES ═══════════════ -->
+<section class="s s-dark">
+  <p class="s-label s-label-inv">07 · Outcomes</p>
+  <h2 class="s-h2 s-h2-inv" style="max-width:680px;">A year after launch — the numbers that came back.</h2>
+  <div class="outcomes-row">
+    <div class="outcome-card">
+      <div class="outcome-n">1M+</div>
+      <div class="outcome-l">Users in year one</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-n">4.2★</div>
+      <div class="outcome-l">App Store rating</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-n">88%</div>
+      <div class="outcome-l">Customer satisfaction</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-n">4×</div>
+      <div class="outcome-l">YoY user growth</div>
+    </div>
+  </div>
+  <p class="s-body s-body-inv" style="margin-top:48px;"><strong>The group poll feature became the most-shared mechanic</strong> — users organically sent poll links to friends, generating acquisition loops the team hadn't planned for. Virality emerged from solving the right design problem, not from a growth feature bolted on after launch. The Series A was raised following these results.</p>
+</section>
+
+<!-- ═══════════════ REFLECTION ═══════════════ -->
+<section class="s">
+  <p class="s-label">08 · Reflection</p>
+  <h2 class="s-h2">What I learned building consumer at scale.</h2>
+  <div class="refl-list">
+    <div class="refl">
+      <div class="refl-label">What worked</div>
+      <div class="refl-text">The decision to prioritise group size as the primary filter was the most impactful single design move on the project. It reframed every subsequent decision — booking flow, poll mechanic, capacity logic — because it was grounded in the real first question users had, not the conventional marketplace hierarchy. <strong>When you get the first filter right, everything else gets easier.</strong></div>
+    </div>
+    <div class="refl">
+      <div class="refl-label">What I'd do differently</div>
+      <div class="refl-text">I'd involve the "reluctant friend" archetype earlier — the person in every group who doesn't engage with planning but whose eventual sign-off is required. I designed primarily for the organiser and the engaged participant. The passive member was an afterthought whose behaviour pattern I only understood fully after the poll mechanic launched and we saw how rarely they voted.</div>
+    </div>
+    <div class="refl">
+      <div class="refl-label">The uncomfortable truth</div>
+      <div class="refl-text"><strong>The best design decision on this project wasn't a screen.</strong> It was choosing not to build a group chat. We got out of the way and let people use WhatsApp, where they already were. Knowing what not to build is the hardest skill in product design — and the most valuable. Research gave us that answer before we got attached to the idea.</div>
+    </div>
+    <div class="refl">
+      <div class="refl-label">Domain lesson</div>
+      <div class="refl-text">Consumer users don't read interfaces — they feel them. The shift from B2B UX to consumer was a genuine deprogramming. <strong>In enterprise design, the UI conveys information. In consumer design, it conveys mood.</strong> Delight isn't a nice-to-have in the group travel category — it's a product requirement. The first screen sets the emotional expectation for the entire trip.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEXT PROJECT ═══════════════ -->
+<div class="next-section">
+  <div>
+    <p class="next-label">Next Project</p>
+    <h2 class="next-title">Customer <em>Onboarding</em> Flow</h2>
+    <p class="next-sub">Redesigning the most friction-heavy moment in financial products — the moment a user decides if they trust you enough to hand over their identity. 41% fewer errors, 34% more throughput.</p>
+    <a href="/case-study/customer-onboarding-flow" class="next-btn">View Case Study →</a>
+  </div>
+  <div class="next-img">
+    <img src="https://github.com/Yuvrajsinh03/Media-Gallary/blob/main/2.png?raw=true" alt="Customer Onboarding Flow">
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cur'), curf = document.getElementById('curf');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function loop(){ fx+=(mx-fx)*.11; fy+=(my-fy)*.11; curf.style.left=fx+'px'; curf.style.top=fy+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(() => {
+    loader.classList.add('out');
+    setTimeout(() => loader.remove(), 700);
+    gsap.from('#h-eye',   { y:30, opacity:0, duration:.9,  ease:'expo.out', delay:.1  });
+    gsap.from('#h-title', { y:50, opacity:0, duration:1.1, ease:'expo.out', delay:.2  });
+    gsap.from('#h-meta',  { y:30, opacity:0, duration:.9,  ease:'expo.out', delay:.45 });
+    gsap.from('#h-cover', { y:40, opacity:0, duration:1,   ease:'expo.out', delay:.6  });
+
+    /* ── FLOATING CHIPS ── */
+    const floats = document.querySelectorAll('.hf');
+    if (floats.length && window.innerWidth > 1100) {
+      gsap.to(floats, {
+        opacity: 1, duration: 1.4, stagger: 0.18,
+        ease: 'expo.out', delay: 0.5
+      });
+      floats.forEach((el, i) => {
+        const yAmt = 10 + (i % 3) * 7;
+        const dur  = 3.8 + (i * 0.65);
+        const xAmt = 4 + (i % 2) * 3;
+        gsap.to(el, {
+          y: `+=${yAmt}`, x: `+=${xAmt}`,
+          duration: dur, repeat: -1, yoyo: true,
+          ease: 'sine.inOut', delay: i * 0.35
+        });
+      });
+      let rafId;
+      document.addEventListener('mousemove', e => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const cx = window.innerWidth / 2;
+          const cy = window.innerHeight / 2;
+          const dx = (e.clientX - cx) / cx;
+          const dy = (e.clientY - cy) / cy;
+          floats.forEach(el => {
+            const depth = parseFloat(el.dataset.depth || '0.5');
+            gsap.to(el, {
+              x: `+=${dx * depth * 26}`,
+              y: `+=${dy * depth * 14}`,
+              duration: 1.4, ease: 'power2.out',
+              overwrite: 'auto'
+            });
+          });
+        });
+      });
+    }
+  }, 600);
+});
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({
+  start: 80,
+  onEnter:     () => nav.classList.add('scrolled'),
+  onLeaveBack: () => nav.classList.remove('scrolled')
+});
+
+/* ── SCROLL REVEALS ── */
+const revealItems = gsap.utils.toArray('.s-label,.s-h2,.s-body,.divider,.pullquote blockquote,.pullquote cite,.next-label,.next-title,.next-sub,.next-btn,.next-img,.signals-card,.pf-step');
+revealItems.forEach(el => {
+  gsap.from(el, {
+    y:28, opacity:0, duration:.85, ease:'expo.out',
+    scrollTrigger:{ trigger:el, start:'top 88%', toggleActions:'play none none none' }
+  });
+});
+
+/* ── STAGGER: METHOD CARDS ─
+/* ── STAGGER: METHOD CARDS ── */
+gsap.utils.toArray('.methods-grid').forEach(grid => {
+  gsap.from(grid.querySelectorAll('.method-card'), {
+    y:36, opacity:0, duration:.8, stagger:.1, ease:'expo.out',
+    scrollTrigger:{ trigger:grid, start:'top 85%' }
+  });
+});
+
+/* ── STAGGER: INSIGHTS ── */
+gsap.utils.toArray('.insights-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.insight'), {
+    y:30, opacity:0, duration:.75, stagger:.1, ease:'expo.out',
+    scrollTrigger:{ trigger:list, start:'top 85%' }
+  });
+});
+
+/* ── STAGGER: HMW ── */
+gsap.utils.toArray('.hmw-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.hmw'), {
+    y:24, opacity:0, duration:.7, stagger:.09, ease:'expo.out',
+    scrollTrigger:{ trigger:list, start:'top 85%' }
+  });
+});
+
+/* ── STAGGER: DECISIONS ── */
+gsap.utils.toArray('.decisions').forEach(el => {
+  gsap.from(el.querySelectorAll('.decision'), {
+    y:32, opacity:0, duration:.8, stagger:.12, ease:'expo.out',
+    scrollTrigger:{ trigger:el, start:'top 85%' }
+  });
+});
+
+/* ── STAGGER: SCREENS ── */
+gsap.utils.toArray('.screens-grid').forEach(grid => {
+  gsap.from(grid.querySelectorAll('.screen-item'), {
+    y:36, opacity:0, duration:.8, stagger:.1, ease:'expo.out',
+    scrollTrigger:{ trigger:grid, start:'top 85%' }
+  });
+});
+
+/* ── OUTCOMES ── */
+gsap.utils.toArray('.outcomes-row').forEach(row => {
+  gsap.from(row.querySelectorAll('.outcome-card'), {
+    y:40, opacity:0, scale:.96, duration:.9, stagger:.12, ease:'expo.out',
+    scrollTrigger:{ trigger:row, start:'top 80%' }
+  });
+});
+
+/* ── REFLECTION ── */
+gsap.utils.toArray('.refl-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.refl'), {
+    y:24, opacity:0, duration:.75, stagger:.1, ease:'expo.out',
+    scrollTrigger:{ trigger:list, start:'top 85%' }
+  });
+});
+</script>
+</body>
+</html>
